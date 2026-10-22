@@ -1,0 +1,54 @@
+'use client';
+
+import React, { useState } from 'react';
+import { siteConfig } from '@/config/site';
+import { InteractivePointerGlow } from '@/components/ui/AnimatedBackgrounds';
+import { Navbar } from '@/components/Navbar';
+import { HeroSection } from '@/components/HeroSection';
+import { ProblemSection } from '@/components/ProblemSection';
+import { ServicesSection } from '@/components/ServicesSection';
+import { UseCasesSection } from '@/components/UseCasesSection';
+import { ProcessSection } from '@/components/ProcessSection';
+import { WorkflowDemo } from '@/components/WorkflowDemo';
+import { WhyTNVCoreSection } from '@/components/WhyTNVCoreSection';
+import { PricingSection } from '@/components/PricingSection';
+import { FAQSection } from '@/components/FAQSection';
+import { ContactSection } from '@/components/ContactSection';
+
+export function LandingPageClient() {
+  const [selectedService, setSelectedService] = useState<string>(
+    'AI Workflow Automation'
+  );
+
+  const handleBookCall = () => {
+    if (siteConfig.integrations.bookingUrl) {
+      window.open(siteConfig.integrations.bookingUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    setSelectedService('General Discovery Inquiry');
+    const contactSection = document.getElementById('contact');
+    contactSection?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <>
+      <InteractivePointerGlow />
+      <Navbar onSelectService={setSelectedService} />
+      <main id="main-content">
+        <HeroSection onBookCall={handleBookCall} />
+        <ProblemSection />
+        <ServicesSection onSelectService={setSelectedService} />
+        <WorkflowDemo />
+        <UseCasesSection />
+        <ProcessSection />
+        <WhyTNVCoreSection />
+        <PricingSection onSelectTier={setSelectedService} />
+        <FAQSection />
+        <ContactSection
+          selectedService={selectedService}
+          onSelectService={setSelectedService}
+        />
+      </main>
+    </>
+  );
+}
