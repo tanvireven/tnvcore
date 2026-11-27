@@ -1,16 +1,26 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Sparkles, ArrowUpRight } from 'lucide-react';
+import { Menu, X, Sparkles, ArrowUpRight, Globe } from 'lucide-react';
 import { siteConfig } from '@/config/site';
+import { useLanguage } from '@/components/LanguageProvider';
 
 interface NavbarProps {
   onSelectService?: (serviceName: string) => void;
 }
 
 export function Navbar({ onSelectService }: NavbarProps) {
+  const { lang, toggleLang, t } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  const navItems = [
+    { label: t.nav.services, href: '#services' },
+    { label: t.nav.workflows, href: '#workflows' },
+    { label: t.nav.pricing, href: '#pricing' },
+    { label: t.nav.contact, href: '#contact' },
+    { label: lang === 'bn' ? 'আমাদের সম্পর্কে' : 'About & Security', href: '#governance' },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -50,7 +60,7 @@ export function Navbar({ onSelectService }: NavbarProps) {
       >
         {/* Brand Wordmark with Animated Gradient Core */}
         <a
-          href="#"
+          href="/#"
           className="group flex items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
           aria-label="TNVCore Home"
         >
@@ -84,7 +94,7 @@ export function Navbar({ onSelectService }: NavbarProps) {
 
         {/* Desktop Navigation Links with Animated Gradient Underline */}
         <nav aria-label="Primary Navigation" className="hidden md:flex md:items-center md:gap-7">
-          {siteConfig.navigation.map((item) => (
+          {navItems.map((item) => (
             <a
               key={item.href}
               href={`/${item.href}`}
@@ -99,23 +109,43 @@ export function Navbar({ onSelectService }: NavbarProps) {
           ))}
         </nav>
 
-        {/* Desktop Gradient CTA */}
-        <div className="hidden md:flex md:items-center">
+        {/* Desktop Language Switcher + Gradient CTA */}
+        <div className="hidden md:flex md:items-center md:gap-3">
+          <button
+            type="button"
+            onClick={toggleLang}
+            aria-label="Switch language between English and Bangla"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-[#22D3EE]/60 hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
+          >
+            <Globe className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
+            <span>{lang === 'en' ? 'বাংলা' : 'EN'}</span>
+          </button>
+
           <button
             type="button"
             onClick={handlePrimaryCTA}
             className="animated-gradient-btn inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold text-white shadow-[0_0_24px_rgba(139,92,246,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_32px_rgba(34,211,238,0.65)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
           >
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{siteConfig.hero.primaryCta}</span>
+            <span>{t.nav.cta}</span>
             {siteConfig.integrations.bookingUrl && (
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             )}
           </button>
         </div>
 
-        {/* Mobile Menu Trigger */}
-        <div className="flex md:hidden">
+        {/* Mobile Controls: Language Toggle + Menu Trigger */}
+        <div className="flex items-center gap-2 md:hidden">
+          <button
+            type="button"
+            onClick={toggleLang}
+            aria-label="Switch language between English and Bangla"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-2.5 py-2 text-xs font-semibold text-slate-200 hover:bg-white/10"
+          >
+            <Globe className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
+            <span>{lang === 'en' ? 'বাংলা' : 'EN'}</span>
+          </button>
+
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -141,7 +171,7 @@ export function Navbar({ onSelectService }: NavbarProps) {
           className="mx-auto mt-2 max-w-7xl rounded-2xl border border-white/15 bg-[#080B1A]/95 p-5 shadow-2xl backdrop-blur-2xl md:hidden"
         >
           <ul className="space-y-1.5">
-            {siteConfig.navigation.map((item) => (
+            {navItems.map((item) => (
               <li key={item.href}>
                 <a
                   href={`/${item.href}`}
@@ -160,7 +190,7 @@ export function Navbar({ onSelectService }: NavbarProps) {
               className="animated-gradient-btn flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-white shadow-lg"
             >
               <Sparkles className="h-4 w-4" aria-hidden="true" />
-              <span>{siteConfig.hero.primaryCta}</span>
+              <span>{t.nav.cta}</span>
             </button>
           </div>
         </nav>

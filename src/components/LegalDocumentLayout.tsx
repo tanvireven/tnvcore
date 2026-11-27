@@ -12,17 +12,23 @@ import {
 } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { useLanguage } from '@/components/LanguageProvider';
 import type { LegalSection } from '@/config/legal';
 
 interface LegalDocumentLayoutProps {
   badge: string;
+  bnBadge?: string;
   title: string;
+  bnTitle?: string;
   subtitle: string;
+  bnSubtitle?: string;
   effectiveDate: string;
   lastUpdatedDate: string;
   alternateLinkHref: string;
   alternateLinkLabel: string;
+  bnAlternateLinkLabel?: string;
   sections: LegalSection[];
+  bnSections?: LegalSection[];
 }
 
 function renderWithHighlightedPlaceholders(text: string) {
@@ -44,14 +50,29 @@ function renderWithHighlightedPlaceholders(text: string) {
 
 export function LegalDocumentLayout({
   badge,
+  bnBadge,
   title,
+  bnTitle,
   subtitle,
+  bnSubtitle,
   effectiveDate,
   lastUpdatedDate,
   alternateLinkHref,
   alternateLinkLabel,
+  bnAlternateLinkLabel,
   sections,
+  bnSections,
 }: LegalDocumentLayoutProps) {
+  const { lang } = useLanguage();
+  const isBn = lang === 'bn';
+
+  const activeBadge = isBn && bnBadge ? bnBadge : badge;
+  const activeTitle = isBn && bnTitle ? bnTitle : title;
+  const activeSubtitle = isBn && bnSubtitle ? bnSubtitle : subtitle;
+  const activeAlternateLabel =
+    isBn && bnAlternateLinkLabel ? bnAlternateLinkLabel : alternateLinkLabel;
+  const activeSections = isBn && bnSections ? bnSections : sections;
+
   // Only display the amber review notice if a bracketed [PLACEHOLDER] still exists
   const hasUnresolvedPlaceholders = useMemo(() => {
     const bracketRegex = /\[[^\]]+\]/;
@@ -61,14 +82,14 @@ export function LegalDocumentLayout({
     ) {
       return true;
     }
-    return sections.some(
+    return activeSections.some(
       (sec) =>
         sec.paragraphs.some((p) => bracketRegex.test(p)) ||
         (sec.bullets && sec.bullets.some((b) => bracketRegex.test(b))) ||
         (sec.closingParagraphs &&
           sec.closingParagraphs.some((cp) => bracketRegex.test(cp)))
     );
-  }, [effectiveDate, lastUpdatedDate, sections]);
+  }, [effectiveDate, lastUpdatedDate, activeSections]);
 
   return (
     <div id="top" className="min-h-screen bg-[#080B1A] text-[#F8FAFC]">
@@ -88,7 +109,9 @@ export function LegalDocumentLayout({
               className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-3.5 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-[#22D3EE]/50 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
             >
               <ArrowLeft className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
-              <span>Back to TNVCore Home</span>
+              <span>
+                {isBn ? 'TNVCore হোম পেজে ফিরে যান' : 'Back to TNVCore Home'}
+              </span>
             </Link>
 
             <Link
@@ -96,36 +119,36 @@ export function LegalDocumentLayout({
               className="inline-flex items-center gap-2 rounded-xl border border-[#8B5CF6]/40 bg-[#8B5CF6]/15 px-3.5 py-2 text-xs font-semibold text-[#C4B5FD] transition-colors hover:border-[#22D3EE] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
             >
               <Scale className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{alternateLinkLabel}</span>
+              <span>{activeAlternateLabel}</span>
             </Link>
           </div>
 
           <div className="mt-8 max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#22D3EE]/35 bg-[#22D3EE]/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#22D3EE] uppercase">
               <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{badge}</span>
+              <span>{activeBadge}</span>
             </span>
 
             <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-              {title}
+              {activeTitle}
             </h1>
             <p className="mt-4 text-base leading-relaxed text-slate-300">
-              {subtitle}
+              {activeSubtitle}
             </p>
 
             {/* Effective & Last Updated Metadata */}
             <dl className="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-white/10 bg-[#050711]/80 p-4 text-xs sm:grid-cols-2">
               <div>
-                <dt className="font-semibold text-slate-400 uppercase tracking-wider">
-                  Effective Date
+                <dt className="font-semibold tracking-wider text-slate-400 uppercase">
+                  {isBn ? 'কার্যকর তারিখ (Effective Date)' : 'Effective Date'}
                 </dt>
                 <dd className="mt-1 font-medium text-slate-200">
                   {renderWithHighlightedPlaceholders(effectiveDate)}
                 </dd>
               </div>
               <div>
-                <dt className="font-semibold text-slate-400 uppercase tracking-wider">
-                  Last Updated
+                <dt className="font-semibold tracking-wider text-slate-400 uppercase">
+                  {isBn ? 'সর্বশেষ হালনাগাদ (Last Updated)' : 'Last Updated'}
                 </dt>
                 <dd className="mt-1 font-medium text-slate-200">
                   {renderWithHighlightedPlaceholders(lastUpdatedDate)}
@@ -169,16 +192,16 @@ export function LegalDocumentLayout({
           {/* Table of Contents Sidebar */}
           <aside className="lg:col-span-4">
             <nav
-              aria-label="Table of Contents"
-              className="lg:sticky lg:top-24 rounded-2xl border border-white/10 bg-[#0B0F26]/90 p-5 backdrop-blur-md"
+              aria-label={isBn ? 'সূচিপত্র' : 'Table of Contents'}
+              className="rounded-2xl border border-white/10 bg-[#0B0F26]/90 p-5 backdrop-blur-md lg:sticky lg:top-24"
             >
               <div className="flex items-center gap-2 border-b border-white/10 pb-3 text-xs font-bold tracking-wider text-[#22D3EE] uppercase">
                 <List className="h-4 w-4" aria-hidden="true" />
-                <span>Table of Contents</span>
+                <span>{isBn ? 'সূচিপত্র' : 'Table of Contents'}</span>
               </div>
 
               <ol className="mt-3 max-h-[65vh] space-y-1.5 overflow-y-auto pr-1 text-xs">
-                {sections.map((sec) => (
+                {activeSections.map((sec) => (
                   <li key={sec.id}>
                     <a
                       href={`#${sec.id}`}
@@ -199,7 +222,7 @@ export function LegalDocumentLayout({
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#22D3EE] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
                 >
                   <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Back to Top</span>
+                  <span>{isBn ? 'উপরে ফিরে যান' : 'Back to Top'}</span>
                 </a>
               </div>
             </nav>
@@ -208,7 +231,7 @@ export function LegalDocumentLayout({
           {/* Document Body */}
           <div className="lg:col-span-8">
             <div className="max-w-3xl space-y-10">
-              {sections.map((section) => (
+              {activeSections.map((section) => (
                 <section
                   key={section.id}
                   id={section.id}
@@ -229,7 +252,7 @@ export function LegalDocumentLayout({
                     ))}
 
                     {section.bullets && section.bullets.length > 0 && (
-                      <ul className="space-y-2.5 pl-1 pt-1">
+                      <ul className="space-y-2.5 pt-1 pl-1">
                         {section.bullets.map((bullet, idx) => (
                           <li key={idx} className="flex items-start gap-2.5">
                             <span
@@ -256,7 +279,7 @@ export function LegalDocumentLayout({
                       className="inline-flex items-center gap-1 text-xs font-medium text-slate-400 transition-colors hover:text-[#22D3EE] focus:outline-none focus-visible:underline"
                     >
                       <ArrowUp className="h-3 w-3" aria-hidden="true" />
-                      <span>Back to Top</span>
+                      <span>{isBn ? 'উপরে ফিরে যান' : 'Back to Top'}</span>
                     </a>
                   </div>
                 </section>

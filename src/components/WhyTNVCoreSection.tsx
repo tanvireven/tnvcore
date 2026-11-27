@@ -2,13 +2,109 @@
 
 import React from 'react';
 import { ShieldCheck, FileCheck2, Wrench, Activity } from 'lucide-react';
-import { siteConfig, type DifferentiatorItem } from '@/config/site';
 import {
   RevealOnScroll,
   GradientBorderCard,
 } from '@/components/ui/AnimatedBackgrounds';
+import { useLanguage } from '@/components/LanguageProvider';
+import type { Lang } from '@/config/translations';
 
-function DifferentiatorIcon({ name }: { name: DifferentiatorItem['iconName'] }) {
+type DifferentiatorIconName = 'ShieldCheck' | 'FileCheck2' | 'Wrench' | 'Activity';
+
+interface DifferentiatorItem {
+  iconName: DifferentiatorIconName;
+  subtitle: string;
+  title: string;
+  description: string;
+}
+
+const whyTnvCoreContent: Record<
+  Lang,
+  {
+    eyebrow: string;
+    headline: string;
+    subheadline: string;
+    orbitalLabel: string;
+    items: DifferentiatorItem[];
+  }
+> = {
+  en: {
+    eyebrow: 'Why TNVCore',
+    headline: 'Full-Stack Engineering Meets Human-Supervised AI.',
+    subheadline:
+      'Unlike generic third-party bot wrappers or isolated freelance gigs, TNVCore delivers unified web systems, real-time KPI dashboards, and secure automation built around your actual operations.',
+    orbitalLabel: 'Hybrid AI · Human Oversight',
+    items: [
+      {
+        iconName: 'ShieldCheck',
+        subtitle: 'Security & Governance',
+        title: 'RBAC, AES-256 & Audit Logs',
+        description:
+          'Strict role-based access control, TLS 1.3 and AES-256 encryption, daily encrypted cloud backups, and registered-doctor oversight for clinical workflows.',
+      },
+      {
+        iconName: 'FileCheck2',
+        subtitle: 'Hybrid AI Architecture',
+        title: 'Local GPU + Cloud Failover',
+        description:
+          'Routine Bangla, Banglish, and lab OCR tasks run on dedicated hybrid infrastructure with multi-provider API failover—keeping latency and monthly costs low.',
+      },
+      {
+        iconName: 'Wrench',
+        subtitle: 'Zero Disruption',
+        title: 'Built Around Your Tools',
+        description:
+          'We integrate directly with your existing Excel workbooks, Google Sheets, POS, and CRM—no forced platform migrations or third-party bot lock-in.',
+      },
+      {
+        iconName: 'Activity',
+        subtitle: 'Unified Stack',
+        title: 'Web + AI + KPI Analytics',
+        description:
+          'One accountable engineering partner handling your full-stack Next.js/Python portals, WhatsApp/Web automation, and executive financial dashboards.',
+      },
+    ],
+  },
+  bn: {
+    eyebrow: 'কেন TNVCore সেরা',
+    headline: 'ফুল-স্ট্যাক সফটওয়্যার ও হিউম্যান-সুপারভাইজড AI-এর সমন্বয়',
+    subheadline:
+      'সাধারণ থার্ড-পার্টি চ্যাটবট বা বিচ্ছিন্ন গিগের বদলে TNVCore আপনার প্রতিষ্ঠানের জন্য নিজস্ব ব্যাকএন্ড, নিরাপদ ওয়েব পোর্টাল এবং রিয়েল-টাইম KPI ড্যাশবোর্ডের পূর্ণাঙ্গ সমাধান তৈরি করে।',
+    orbitalLabel: 'হাইব্রিড AI · হিউম্যান তত্ত্বাবধান',
+    items: [
+      {
+        iconName: 'ShieldCheck',
+        subtitle: 'নিরাপত্তা ও গভর্ন্যান্স',
+        title: 'RBAC, AES-256 ও অডিট লগ',
+        description:
+          'রোগী ও ব্যবসার তথ্যের সুরক্ষায় রোল-বেজড অ্যাক্সেস কন্ট্রোল (RBAC), AES-256 ও TLS 1.3 এনক্রিপশন, দৈনিক এনক্রিপ্টেড ব্যাকআপ এবং ক্লিনিক্যাল রিপোর্টে নিবন্ধিত চিকিৎসকের তত্ত্বাবধান।',
+      },
+      {
+        iconName: 'FileCheck2',
+        subtitle: 'হাইব্রিড AI আর্কিটেকচার',
+        title: 'লোকাল GPU ও ক্লাউড ফেইলওভার',
+        description:
+          'বাংলা, Banglish ও ল্যাব রিপোর্ট OCR প্রসেসিংয়ের জন্য হাইব্রিড লোকাল ও ক্লাউড আর্কিটেকচার ব্যবহার করায় খরচ থাকে সাশ্রয়ী এবং সেবা থাকে নিরবচ্ছিন্ন।',
+      },
+      {
+        iconName: 'Wrench',
+        subtitle: 'সহজ ইন্টিগ্রেশন',
+        title: 'আপনার বর্তমান টুলের সাথে যুক্ত',
+        description:
+          'পুরোনো সফটওয়্যার বাদ না দিয়েই আপনার বিদ্যমান Excel, Google Sheets, POS ও CRM-এর সাথে সরাসরি অটোমেশন ও রিয়েল-টাইম ড্যাশবোর্ড সংযুক্ত করা হয়।',
+      },
+      {
+        iconName: 'Activity',
+        subtitle: 'সমন্বিত সলিউশন',
+        title: 'ওয়েব + AI + KPI ড্যাশবোর্ড',
+        description:
+          'কাস্টম Next.js/Python ওয়েব অ্যাপ্লিকেশন, ২৪/৭ হোয়াটসঅ্যাপ ও ফেসবুক অটোমেশন এবং বিক্রয় ও লাভ-ক্ষতির ড্যাশবোর্ড—সবকিছু এক জায়গায়।',
+      },
+    ],
+  },
+};
+
+function DifferentiatorIcon({ name }: { name: DifferentiatorIconName }) {
   switch (name) {
     case 'ShieldCheck':
       return <ShieldCheck className="h-5 w-5 text-[#22D3EE]" aria-hidden="true" />;
@@ -22,6 +118,9 @@ function DifferentiatorIcon({ name }: { name: DifferentiatorItem['iconName'] }) 
 }
 
 export function WhyTNVCoreSection() {
+  const { lang } = useLanguage();
+  const content = whyTnvCoreContent[lang];
+
   return (
     <section
       id="why-tnvcore"
@@ -37,13 +136,13 @@ export function WhyTNVCoreSection() {
           {/* Left Column: Editorial Typography + Animated Orbital Core Visual */}
           <RevealOnScroll className="lg:col-span-5">
             <span className="inline-flex items-center rounded-full border border-[#22D3EE]/35 bg-[#22D3EE]/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#22D3EE] uppercase">
-              Why TNVCore
+              {content.eyebrow}
             </span>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:leading-[1.1]">
-              {siteConfig.whyTnvCore.headline}
+              {content.headline}
             </h2>
             <p className="mt-5 text-base leading-relaxed text-slate-300">
-              {siteConfig.whyTnvCore.subheadline}
+              {content.subheadline}
             </p>
 
             {/* Abstract Animated Human + AI Core SVG */}
@@ -88,7 +187,7 @@ export function WhyTNVCoreSection() {
                   <circle cx="100" cy="100" r="6" fill="#FFFFFF" />
                 </svg>
                 <span className="pointer-events-none absolute bottom-2 text-[11px] font-bold tracking-widest text-slate-300 uppercase">
-                  AI Speed · Human Judgment
+                  {content.orbitalLabel}
                 </span>
               </div>
             </div>
@@ -96,7 +195,7 @@ export function WhyTNVCoreSection() {
 
           {/* Right Column: 4 Differentiator Cards */}
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-7">
-            {siteConfig.whyTnvCore.items.map((item, idx) => (
+            {content.items.map((item, idx) => (
               <RevealOnScroll key={item.title} delayMs={idx * 100}>
                 <GradientBorderCard className="h-full p-7">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5">

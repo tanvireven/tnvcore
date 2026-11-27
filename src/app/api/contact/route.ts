@@ -67,68 +67,29 @@ export async function POST(request: Request) {
       }
     }
 
-   // 2. If CONTACT_WEBHOOK_URL (Google Apps Script) is configured, use it
+    // 2. If CONTACT_WEBHOOK_URL (Google Apps Script / n8n / Make) is configured, use it
     if (hasWebhook && webhookUrl) {
       const hookResponse = await fetch(webhookUrl.trim(), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        redirect: 'follow',
         body: JSON.stringify({
           source: 'tnvcore-website',
           submittedAt,
-          receiverEmail: 'tnvcore@gmail.com',
+          receiverEmail: contactEmail,
           inquiry: parsed.data,
         }),
       });
 
-      const rawText = await hookResponse.text();
-      let hookData: {
-        ok?: boolean;
-        error?: string;
-        sheetError?: string | null;
-        ownerEmailError?: string | null;
-      } | null = null;
-
-      try {
-        hookData = JSON.parse(rawText);
-      } catch {
-        // Google returned an HTML page (usually a Sign-In page because "Who has access" is not set to "Anyone")
-        console.error('Apps Script returned non-JSON:', rawText.slice(0, 300));
-        return NextResponse.json(
-          {
-            ok: false,
-            code: 'WEBHOOK_AUTH_ERROR',
-            message:
-              'Google Apps Script returned an HTML page instead of JSON. Check that your Web App deployment has "Who has access" set to "Anyone" and that CONTACT_WEBHOOK_URL ends in /exec.',
-          },
-          { status: 502 }
-        );
-      }
-
-      if (hookResponse.ok && hookData?.ok) {
+      if (hookResponse.ok) {
         return NextResponse.json(
           {
             ok: true,
             message:
-              'Thank you! Your inquiry has been logged and delivered to tnvcore@gmail.com.',
+              `Thank you! Your inquiry has been logged and delivered to ${contactEmail}.`,
           },
           { status: 200 }
         );
       }
-
-      console.error('Apps Script reported failure:', hookData);
-      return NextResponse.json(
-        {
-          ok: false,
-          code: 'WEBHOOK_FAILED',
-          message:
-            hookData?.error ||
-            hookData?.ownerEmailError ||
-            hookData?.sheetError ||
-            'Google Apps Script failed to process the inquiry.',
-        },
-        { status: 502 }
-      );
     }
 
     // 3. Zero-Config Default: Deliver directly to the contact email via FormSubmit AJAX.

@@ -5,12 +5,14 @@ import { siteConfig } from '@/config/site';
 import { InteractivePointerGlow } from '@/components/ui/AnimatedBackgrounds';
 import { Navbar } from '@/components/Navbar';
 import { HeroSection } from '@/components/HeroSection';
+import { PromoBannerSlider } from '@/components/PromoBannerSlider';
 import { ProblemSection } from '@/components/ProblemSection';
 import { ServicesSection } from '@/components/ServicesSection';
 import { UseCasesSection } from '@/components/UseCasesSection';
 import { ProcessSection } from '@/components/ProcessSection';
 import { WorkflowDemo } from '@/components/WorkflowDemo';
 import { WhyTNVCoreSection } from '@/components/WhyTNVCoreSection';
+import { GovernanceSection } from '@/components/GovernanceSection';
 import { PricingSection } from '@/components/PricingSection';
 import { FAQSection } from '@/components/FAQSection';
 import { ContactSection } from '@/components/ContactSection';
@@ -36,12 +38,16 @@ export function LandingPageClient() {
       <Navbar onSelectService={setSelectedService} />
       <main id="main-content">
         <HeroSection onBookCall={handleBookCall} />
+        <PromoBannerSlider onSelectService={setSelectedService} />
         <ProblemSection />
         <ServicesSection onSelectService={setSelectedService} />
-        <WorkflowDemo />
+        <div id="workflows" className="scroll-mt-20">
+          <WorkflowDemo />
+        </div>
         <UseCasesSection />
         <ProcessSection />
         <WhyTNVCoreSection />
+        <GovernanceSection />
         <PricingSection onSelectTier={setSelectedService} />
         <FAQSection />
         <ContactSection

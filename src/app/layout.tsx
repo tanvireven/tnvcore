@@ -1,12 +1,20 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Inter, Hind_Siliguri } from 'next/font/google';
 import { siteConfig } from '@/config/site';
+import { LanguageProvider } from '@/components/LanguageProvider';
 import './globals.css';
 
 const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-inter',
+});
+
+const hindSiliguri = Hind_Siliguri({
+  subsets: ['bengali', 'latin'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  variable: '--font-bangla',
 });
 
 export const metadata: Metadata = {
@@ -41,11 +49,11 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} scroll-smooth motion-reduce:scroll-auto`}
+      className={`${inter.variable} ${hindSiliguri.variable} scroll-smooth motion-reduce:scroll-auto`}
     >
       <body
         suppressHydrationWarning
-        className="min-h-screen bg-[#080B1A] font-sans text-[#F8FAFC] antialiased selection:bg-[#8B5CF6]/30 selection:text-[#22D3EE] overflow-x-hidden"
+        className="min-h-screen overflow-x-hidden bg-[#080B1A] font-sans text-[#F8FAFC] antialiased selection:bg-[#8B5CF6]/30 selection:text-[#22D3EE]"
       >
         <a
           href="#main-content"
@@ -53,7 +61,7 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

@@ -1,5 +1,9 @@
 ﻿@import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-inter), var(--font-bangla), ui-sans-serif, system-ui, sans-serif;
+}
+
 :root {
   --bg-midnight: #080b1a;
   --bg-indigo: #131136;
@@ -21,6 +25,19 @@ body {
   background-color: #080b1a;
   color: #f8fafc;
   overflow-x: hidden;
+}
+
+/* Bangla Typography Polish */
+html[lang='bn'] body {
+  font-family: var(--font-bangla), var(--font-inter), sans-serif;
+  line-height: 1.65;
+}
+
+html[lang='bn'] h1,
+html[lang='bn'] h2,
+html[lang='bn'] h3 {
+  letter-spacing: 0 !important;
+  line-height: 1.28;
 }
 
 /* 1. Continuously Shifting Multi-Stop Mesh Gradient */

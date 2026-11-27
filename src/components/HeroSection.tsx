@@ -11,14 +11,16 @@ import {
   ListChecks,
   BarChart3,
 } from 'lucide-react';
-import { siteConfig } from '@/config/site';
 import { AnimatedAurora, ParticleField } from '@/components/ui/AnimatedBackgrounds';
+import { useLanguage } from '@/components/LanguageProvider';
 
 interface HeroSectionProps {
   onBookCall: () => void;
 }
 
 export function HeroSection({ onBookCall }: HeroSectionProps) {
+  const { lang, t } = useLanguage();
+
   return (
     <section className="animated-mesh-bg relative -mt-20 flex min-h-[94vh] items-center overflow-hidden pt-28 pb-20 sm:pt-32 sm:pb-28">
       <AnimatedAurora variant="hero" />
@@ -40,19 +42,19 @@ export function HeroSection({ onBookCall }: HeroSectionProps) {
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-[#22D3EE]" />
               </span>
               <span className="text-xs font-semibold tracking-widest text-slate-200 uppercase">
-                {siteConfig.hero.eyebrow}
+                {t.hero.eyebrow}
               </span>
             </div>
 
             <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:leading-[1.08]">
-              {siteConfig.hero.headlinePrefix}{' '}
+              {t.hero.headlinePrefix}{' '}
               <span className="animated-gradient-text block sm:inline">
-                {siteConfig.hero.headlineHighlight}
+                {t.hero.headlineHighlight}
               </span>
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              {siteConfig.hero.supportingParagraph}
+              {t.hero.supportingParagraph}
             </p>
 
             {/* Primary & Secondary CTAs */}
@@ -63,7 +65,7 @@ export function HeroSection({ onBookCall }: HeroSectionProps) {
                 className="animated-gradient-btn group inline-flex items-center justify-center gap-2.5 rounded-xl px-7 py-4 text-sm font-semibold text-white shadow-[0_0_30px_rgba(139,92,246,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_42px_rgba(34,211,238,0.75)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
               >
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
-                <span>{siteConfig.hero.primaryCta}</span>
+                <span>{t.hero.primaryCta}</span>
                 <ArrowRight
                   className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
                   aria-hidden="true"
@@ -74,7 +76,7 @@ export function HeroSection({ onBookCall }: HeroSectionProps) {
                 href="#services"
                 className="inline-flex items-center justify-center rounded-xl border border-white/20 bg-white/6 px-7 py-4 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#22D3EE]/60 hover:bg-white/12 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
               >
-                {siteConfig.hero.secondaryCta}
+                {t.hero.secondaryCta}
               </a>
             </div>
 
@@ -83,7 +85,7 @@ export function HeroSection({ onBookCall }: HeroSectionProps) {
               aria-label="Core service principles"
               className="mt-10 grid grid-cols-1 gap-3 border-t border-white/10 pt-7 sm:grid-cols-3"
             >
-              {siteConfig.hero.trustStatements.map((statement) => (
+              {t.hero.trustStatements.map((statement) => (
                 <li
                   key={statement}
                   className="flex items-center gap-2.5 text-xs font-medium text-slate-200 sm:text-sm"
@@ -120,11 +122,11 @@ export function HeroSection({ onBookCall }: HeroSectionProps) {
                     <span className="h-2.5 w-2.5 rounded-full bg-[#22D3EE]" />
                   </span>
                   <span className="text-xs font-semibold tracking-wider text-slate-200 uppercase">
-                    Live Operations Orchestrator
+                    {lang === 'bn' ? 'লাইভ অপারেশনস অর্কেস্ট্রেটর' : 'Live Operations Orchestrator'}
                   </span>
                 </div>
                 <span className="rounded-full border border-[#22D3EE]/30 bg-[#22D3EE]/10 px-3 py-0.5 text-[11px] font-medium text-[#22D3EE]">
-                  Illustrative System Flow
+                  {lang === 'bn' ? 'স্বয়ংক্রিয় সিস্টেম ফ্লো' : 'Illustrative System Flow'}
                 </span>
               </div>
 
@@ -160,77 +162,85 @@ export function HeroSection({ onBookCall }: HeroSectionProps) {
 
                 {/* Layered Floating Nodes */}
                 <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                  {/* Panel 1: Incoming Lead */}
+                  {/* Panel 1 */}
                   <div className="animate-float-slow rounded-2xl border border-white/15 bg-[#080B1A]/85 p-4 backdrop-blur-xl">
                     <div className="flex items-center justify-between">
                       <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#22D3EE] uppercase">
                         <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>01 · Incoming Lead</span>
+                        <span>{lang === 'bn' ? '০১ · ইনকামিং রিকোয়েস্ট' : '01 · Incoming Lead'}</span>
                       </span>
                       <span className="h-2 w-2 rounded-full bg-[#22D3EE] shadow-[0_0_10px_#22D3EE]" />
                     </div>
                     <p className="mt-2 text-sm font-bold text-white">
-                      Web Form Inquiry Captured
+                      {lang === 'bn' ? 'ওয়েব / হোয়াটসঅ্যাপ / ক্লিনিক ইনটেক' : 'Web Form Inquiry Captured'}
                     </p>
                     <p className="mt-1 text-xs text-slate-400">
-                      Payload received &amp; schema verified in real time
+                      {lang === 'bn'
+                        ? 'রিয়েল-টাইমে ডাটা ভেরিফাই ও লগ করা হয়'
+                        : 'Payload received & schema verified in real time'}
                     </p>
                   </div>
 
-                  {/* Panel 2: AI Processing */}
+                  {/* Panel 2 */}
                   <div className="animate-float-delayed rounded-2xl border border-[#8B5CF6]/40 bg-[#131136]/85 p-4 backdrop-blur-xl sm:mt-6">
                     <div className="flex items-center justify-between">
                       <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#8B5CF6] uppercase">
                         <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>02 · AI Processing</span>
+                        <span>{lang === 'bn' ? '০২ · এআই প্রসেসিং' : '02 · AI Processing'}</span>
                       </span>
                       <span className="rounded-full bg-[#8B5CF6]/20 px-2 py-0.5 text-[10px] font-semibold text-[#C4B5FD]">
-                        Enriched
+                        {lang === 'bn' ? 'হাইব্রিড এআই' : 'Enriched'}
                       </span>
                     </div>
                     <p className="mt-2 text-sm font-bold text-white">
-                      Classification &amp; Deduplication
+                      {lang === 'bn' ? 'বাংলা / Banglish এআই ও OCR' : 'Classification & Deduplication'}
                     </p>
                     <p className="mt-1 text-xs text-slate-300">
-                      Intent scored, fields normalized &amp; checked by rules
+                      {lang === 'bn'
+                        ? 'অর্ডার কনফার্ম, লিড স্কোরিং ও রিপোর্ট প্রসেস'
+                        : 'Intent scored, fields normalized & checked by rules'}
                     </p>
                   </div>
 
-                  {/* Panel 3: CRM Update */}
+                  {/* Panel 3 */}
                   <div className="animate-float-delayed rounded-2xl border border-[#3B82F6]/35 bg-[#080B1A]/85 p-4 backdrop-blur-xl">
                     <div className="flex items-center justify-between">
                       <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#60A5FA] uppercase">
                         <Database className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>03 · CRM Update</span>
+                        <span>{lang === 'bn' ? '০৩ · ডাটাবেস ও সিআরএম' : '03 · CRM & DB Sync'}</span>
                       </span>
                       <span className="rounded-full bg-[#3B82F6]/20 px-2 py-0.5 text-[10px] font-semibold text-[#93C5FD]">
                         Synced
                       </span>
                     </div>
                     <p className="mt-2 text-sm font-bold text-white">
-                      Pipeline &amp; Contact Created
+                      {lang === 'bn' ? 'ইনভেন্টরি, বিলিং ও পাইপলাইন' : 'Pipeline & Contact Created'}
                     </p>
                     <p className="mt-1 text-xs text-slate-400">
-                      Zero manual copy-pasting across tools
+                      {lang === 'bn'
+                        ? 'ম্যানুয়াল কপি-পেস্ট ছাড়াই অটো আপডেট'
+                        : 'Zero manual copy-pasting across tools'}
                     </p>
                   </div>
 
-                  {/* Panel 4: Automated Task */}
+                  {/* Panel 4 */}
                   <div className="animate-float-slow rounded-2xl border border-[#EC4899]/35 bg-[#131136]/85 p-4 backdrop-blur-xl sm:mt-6">
                     <div className="flex items-center justify-between">
                       <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#F472B6] uppercase">
                         <ListChecks className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>04 · Automated Task</span>
+                        <span>{lang === 'bn' ? '০৪ · অটো ডেলিভারি' : '04 · Automated Action'}</span>
                       </span>
                       <span className="rounded-full bg-[#EC4899]/20 px-2 py-0.5 text-[10px] font-semibold text-[#FBCFE8]">
-                        VA Verified
+                        {lang === 'bn' ? 'ভেরিফায়েড' : 'QA Verified'}
                       </span>
                     </div>
                     <p className="mt-2 text-sm font-bold text-white">
-                      Follow-Up Brief Assigned
+                      {lang === 'bn' ? 'হোয়াটসঅ্যাপ PDF ও ফলো-আপ' : 'Follow-Up & PDF Dispatch'}
                     </p>
                     <p className="mt-1 text-xs text-slate-300">
-                      Human specialist reviews exceptions &amp; prep notes
+                      {lang === 'bn'
+                        ? 'ল্যাব রিপোর্ট, ইনভয়েস ও ট্র্যাকিং মেসেজ'
+                        : 'Automated alerts with human-in-the-loop QA'}
                     </p>
                   </div>
                 </div>
@@ -241,31 +251,39 @@ export function HeroSection({ onBookCall }: HeroSectionProps) {
                     <div className="flex items-center gap-2">
                       <BarChart3 className="h-4 w-4 text-[#22D3EE]" aria-hidden="true" />
                       <span className="text-xs font-bold tracking-wider text-white uppercase">
-                        05 · Analytics &amp; Executive Report
+                        {lang === 'bn'
+                          ? '০৫ · রিয়েল-টাইম KPI ও এক্সিকিউটিভ রিপোর্ট'
+                          : '05 · Analytics & Executive Report'}
                       </span>
                     </div>
                     <span className="text-[11px] text-slate-400">
-                      Real-Time Operational Telemetry (Illustrative)
+                      {lang === 'bn' ? 'লাইভ অপারেশনাল টেলিমেট্রি' : 'Real-Time Operational Telemetry'}
                     </span>
                   </div>
 
                   <div className="mt-3 grid grid-cols-3 gap-2.5">
                     <div className="rounded-xl border border-white/10 bg-white/4 p-2.5">
-                      <p className="text-[11px] text-slate-400">Workflow State</p>
+                      <p className="text-[11px] text-slate-400">
+                        {lang === 'bn' ? 'সিস্টেম স্ট্যাটাস' : 'Workflow State'}
+                      </p>
                       <p className="mt-0.5 text-xs font-bold text-[#22D3EE]">
-                        Active &amp; Monitored
+                        {lang === 'bn' ? '২৪/৭ সচল' : 'Active & Monitored'}
                       </p>
                     </div>
                     <div className="rounded-xl border border-white/10 bg-white/4 p-2.5">
-                      <p className="text-[11px] text-slate-400">CRM Hygiene</p>
+                      <p className="text-[11px] text-slate-400">
+                        {lang === 'bn' ? 'নিরাপত্তা' : 'Security'}
+                      </p>
                       <p className="mt-0.5 text-xs font-bold text-[#C4B5FD]">
-                        100% Standardized
+                        RBAC · AES-256
                       </p>
                     </div>
                     <div className="rounded-xl border border-white/10 bg-white/4 p-2.5">
-                      <p className="text-[11px] text-slate-400">Human Oversight</p>
+                      <p className="text-[11px] text-slate-400">
+                        {lang === 'bn' ? 'তত্ত্বাবধান' : 'Oversight'}
+                      </p>
                       <p className="mt-0.5 text-xs font-bold text-[#F472B6]">
-                        On-Loop QA
+                        {lang === 'bn' ? 'হিউম্যান QA' : 'On-Loop QA'}
                       </p>
                     </div>
                   </div>
