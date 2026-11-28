@@ -1,6 +1,5 @@
 import { ImageResponse } from 'next/og';
 
-export const runtime = 'edge';
 export const alt =
   'TNVCore — AI Workflow Automation, Healthcare Web Suite & KPI Dashboards';
 export const size = {
