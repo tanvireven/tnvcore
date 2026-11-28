@@ -1,43 +1,134 @@
-import type { Metadata } from 'next';
-import { Inter, Hind_Siliguri } from 'next/font/google';
-import { siteConfig } from '@/config/site';
-import { LanguageProvider } from '@/components/LanguageProvider';
+import type { Metadata, Viewport } from 'next';
+import { Plus_Jakarta_Sans, Hind_Siliguri } from 'next/font/google';
 import './globals.css';
+import { LanguageProvider } from '@/components/LanguageProvider';
+import { contactEmail } from '@/config/contact';
 
-const inter = Inter({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-sans',
   display: 'swap',
-  variable: '--font-inter',
 });
 
 const hindSiliguri = Hind_Siliguri({
   subsets: ['bengali', 'latin'],
   weight: ['400', '500', '600', '700'],
+  variable: '--font-bengali',
   display: 'swap',
-  variable: '--font-bangla',
 });
 
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://www.tnvcore.com'
+).replace(/\/$/, '');
+
+export const viewport: Viewport = {
+  themeColor: '#080B1A',
+  colorScheme: 'dark',
+  width: 'device-width',
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
-  title: siteConfig.seo.title,
-  description: siteConfig.seo.description,
-  metadataBase: new URL(siteConfig.seo.siteUrl),
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: 'TNVCore — AI Workflow Automation, Healthcare Web Suite & KPI Dashboards',
+    template: '%s | TNVCore',
+  },
+  description:
+    'TNVCore builds 24/7 Bangla, English & Banglish AI agents, Healthcare Web Suites with automated WhatsApp PDF lab reports, and real-time B2B financial KPI dashboards.',
+  applicationName: 'TNVCore',
+  authors: [{ name: 'Md Tanvir Hossain', url: siteUrl }],
+  creator: 'Md Tanvir Hossain',
+  publisher: 'TNVCore',
+  keywords: [
+    'TNVCore',
+    'AI Workflow Automation Bangladesh',
+    'Bangla AI Chatbot',
+    'Banglish AI Agent',
+    'Healthcare Web Suite Bangladesh',
+    'Diagnostic Center Lab Report Software',
+    'WhatsApp PDF Lab Report Automation',
+    'Real-Time KPI Dashboard',
+    'B2B Automation & BI',
+    'Custom SaaS Next.js Bangladesh',
+  ],
+  alternates: {
+    canonical: './',
+  },
   openGraph: {
-    title: siteConfig.seo.title,
-    description: siteConfig.seo.description,
-    url: siteConfig.seo.siteUrl,
-    siteName: siteConfig.name,
-    locale: 'en_US',
     type: 'website',
+    locale: 'en_US',
+    alternateLocale: ['bn_BD'],
+    url: siteUrl,
+    siteName: 'TNVCore',
+    title: 'TNVCore — AI Workflow Automation, Healthcare Web Suite & KPI Dashboards',
+    description:
+      'Production-grade AI agents, clinic & diagnostic management software with automated WhatsApp PDF reports, and real-time financial KPI dashboards.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: siteConfig.seo.title,
-    description: siteConfig.seo.description,
+    title: 'TNVCore — AI Automation, Healthcare Web Suite & KPI Dashboards',
+    description:
+      '24/7 multilingual AI agents, automated WhatsApp PDF lab reports for clinics, and real-time B2B KPI dashboards.',
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
+  category: 'Technology',
+};
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${siteUrl}/#organization`,
+      name: 'TNVCore',
+      url: siteUrl,
+      email: contactEmail,
+      description:
+        'Software engineering and AI automation company specializing in multilingual AI agents, Healthcare Web Suites, custom SaaS portals, and real-time KPI dashboards.',
+      founder: {
+        '@type': 'Person',
+        name: 'Md Tanvir Hossain',
+        jobTitle: 'Founder & Principal Engineer',
+      },
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Chowdala',
+        addressLocality: 'Gomastapur, Chapainawabganj',
+        addressRegion: 'Rajshahi Division',
+        addressCountry: 'BD',
+      },
+      areaServed: ['BD', 'US', 'GB', 'CA', 'AU'],
+      knowsAbout: [
+        'AI Workflow Automation',
+        'Multilingual Natural Language Processing (Bangla, English, Banglish)',
+        'Healthcare Clinic & Diagnostic Management Software',
+        'Real-Time Business Intelligence & Financial KPI Dashboards',
+        'Full-Stack Next.js & Python Web Applications',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: siteUrl,
+      name: 'TNVCore',
+      publisher: {
+        '@id': `${siteUrl}/#organization`,
+      },
+      inLanguage: ['en', 'bn'],
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -48,19 +139,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={`${inter.variable} ${hindSiliguri.variable} scroll-smooth motion-reduce:scroll-auto`}
+      className={`${plusJakarta.variable} ${hindSiliguri.variable} scroll-smooth`}
     >
-      <body
-        suppressHydrationWarning
-        className="min-h-screen overflow-x-hidden bg-[#080B1A] font-sans text-[#F8FAFC] antialiased selection:bg-[#8B5CF6]/30 selection:text-[#22D3EE]"
-      >
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:rounded-xl focus:bg-[#8B5CF6] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
-        >
-          Skip to main content
-        </a>
+      <body className="min-h-screen bg-[#080B1A] font-sans text-[#F8FAFC] antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
+          }}
+        />
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
