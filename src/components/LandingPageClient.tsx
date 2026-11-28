@@ -16,6 +16,7 @@ import { GovernanceSection } from '@/components/GovernanceSection';
 import { PricingSection } from '@/components/PricingSection';
 import { FAQSection } from '@/components/FAQSection';
 import { ContactSection } from '@/components/ContactSection';
+import { ProductShowcaseSection } from '@/components/ProductShowcaseSection';
 
 export function LandingPageClient() {
   const [selectedService, setSelectedService] = useState<string>(
@@ -44,6 +45,7 @@ export function LandingPageClient() {
         <div id="workflows" className="scroll-mt-20">
           <WorkflowDemo />
         </div>
+        <ProductShowcaseSection />
         <UseCasesSection />
         <ProcessSection />
         <WhyTNVCoreSection />
