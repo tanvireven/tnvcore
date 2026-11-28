@@ -11,7 +11,7 @@ export interface BannerSlide {
 }
 
 export interface LocalizedService {
-  id: string;
+  id: 'ai-workflow-automation' | 'healthcare-web-suite' | 'custom-enterprise-saas';
   badge: string;
   title: string;
   description: string;
@@ -65,7 +65,7 @@ export const translations = {
           'Connect your CRM, spreadsheets, and POS systems into automated pipelines with zero manual data entry.',
         ctaLabel: 'View B2B Packages',
         ctaHref: '#pricing',
-        accentGradient: 'from-[#8B5CF6] via-[#3B82F6] to-[#22D3EE]',
+        accentGradient: 'from-[#536A8A] via-[#526F8D] to-[#287E83]',
       },
       {
         id: 'en-slide-2',
@@ -75,7 +75,7 @@ export const translations = {
           'Online appointment booking, digital prescriptions, and instant WhatsApp/Email PDF lab report delivery.',
         ctaLabel: 'Explore Healthcare Suite',
         ctaHref: '#services',
-        accentGradient: 'from-[#22D3EE] via-[#3B82F6] to-[#8B5CF6]',
+        accentGradient: 'from-[#287E83] via-[#526F8D] to-[#536A8A]',
       },
       {
         id: 'en-slide-3',
@@ -85,7 +85,7 @@ export const translations = {
           'Scalable Next.js and Python applications with RBAC permissions, audit logs, and payment gateway integrations.',
         ctaLabel: 'Discuss Your Architecture',
         ctaHref: '#contact',
-        accentGradient: 'from-[#EC4899] via-[#8B5CF6] to-[#22D3EE]',
+        accentGradient: 'from-[#2563EB] via-[#536A8A] to-[#287E83]',
       },
     ] satisfies BannerSlide[],
     services: [
@@ -101,7 +101,7 @@ export const translations = {
           '24/7 AI Support & Sales Agents (English, Bangla, Banglish)',
           'E-commerce Order, Inventory & Courier Automation',
         ],
-        accentGradient: 'from-[#8B5CF6] via-[#3B82F6] to-[#22D3EE]',
+        accentGradient: 'from-[#536A8A] via-[#526F8D] to-[#287E83]',
         featured: true,
       },
       {
@@ -116,7 +116,7 @@ export const translations = {
           'Auto PDF Lab Report Delivery via WhatsApp & Email',
           'Real-Time Billing, Doctor Commissions & Pharmacy Stock',
         ],
-        accentGradient: 'from-[#22D3EE] to-[#3B82F6]',
+        accentGradient: 'from-[#287E83] to-[#526F8D]',
         featured: true,
       },
       {
@@ -131,7 +131,7 @@ export const translations = {
           'Payment Gateway & Third-Party API Integrations',
           'AES-256 & TLS 1.3 Encrypted Cloud Architecture',
         ],
-        accentGradient: 'from-[#EC4899] to-[#8B5CF6]',
+        accentGradient: 'from-[#2563EB] to-[#536A8A]',
         featured: false,
       },
     ] satisfies LocalizedService[],
@@ -207,7 +207,7 @@ export const translations = {
           'অনলাইন সিরিয়াল বুকিং, ডাক্তারদের প্রেসক্রিপশন জেনারেটর, ফার্মেসি স্টক এবং অটোমেটিক PDF ল্যাব রিপোর্ট ডেলিভারি।',
         ctaLabel: 'হেলথকেয়ার প্যাকেজ দেখুন',
         ctaHref: '#pricing',
-        accentGradient: 'from-[#22D3EE] via-[#3B82F6] to-[#8B5CF6]',
+        accentGradient: 'from-[#287E83] via-[#526F8D] to-[#536A8A]',
       },
       {
         id: 'bn-slide-2',
@@ -217,7 +217,7 @@ export const translations = {
           'ফেসবুক পেজ, ওয়েবসাইট ও হোয়াটসঅ্যাপে ক্রেতার প্রশ্নের তাৎক্ষণিক উত্তর, অটো অর্ডার কনফার্ম ও কুরিয়ার বুকিং।',
         ctaLabel: 'মাত্র ২,০০০ টাকা/মাস থেকে',
         ctaHref: '#pricing',
-        accentGradient: 'from-[#8B5CF6] via-[#3B82F6] to-[#22D3EE]',
+        accentGradient: 'from-[#536A8A] via-[#526F8D] to-[#287E83]',
       },
       {
         id: 'bn-slide-3',
@@ -227,7 +227,7 @@ export const translations = {
           'দৈনিক, সাপ্তাহিক ও মাসিক বিক্রয়, নগদ প্রবাহ এবং ব্যবসার সম্পূর্ণ রিপোর্ট দেখুন একটি আধুনিক ড্যাশবোর্ডে।',
         ctaLabel: 'আমাদের সাথে কথা বলুন',
         ctaHref: '#contact',
-        accentGradient: 'from-[#EC4899] via-[#8B5CF6] to-[#22D3EE]',
+        accentGradient: 'from-[#2563EB] via-[#536A8A] to-[#287E83]',
       },
     ] satisfies BannerSlide[],
     services: [
@@ -243,7 +243,7 @@ export const translations = {
           'রিপোর্ট তৈরি হওয়া মাত্রই হোয়াটসঅ্যাপ ও ইমেইলে PDF ডেলিভারি',
           'দৈনিক টেস্টের আয়, ডাক্তার কমিশন ও ফার্মেসি স্টক হিসাব',
         ],
-        accentGradient: 'from-[#22D3EE] to-[#3B82F6]',
+        accentGradient: 'from-[#287E83] to-[#526F8D]',
         featured: true,
       },
       {
@@ -258,7 +258,7 @@ export const translations = {
           'বিক্রয়, নগদ প্রবাহ ও লাভ-ক্ষতির রিয়েল-টাইম KPI ড্যাশবোর্ড',
           'B2B লিড স্কোরিং ও CRM ফলো-আপ অটোমেশন',
         ],
-        accentGradient: 'from-[#8B5CF6] via-[#3B82F6] to-[#22D3EE]',
+        accentGradient: 'from-[#536A8A] via-[#526F8D] to-[#287E83]',
         featured: true,
       },
       {
@@ -273,7 +273,7 @@ export const translations = {
           'পেমেন্ট গেটওয়ে ও থার্ড-পার্টি API ইন্টিগ্রেশন',
           'AES-256 ও TLS 1.3 নিরাপদ ক্লাউড ব্যাকআপ',
         ],
-        accentGradient: 'from-[#EC4899] to-[#8B5CF6]',
+        accentGradient: 'from-[#2563EB] to-[#536A8A]',
         featured: false,
       },
     ] satisfies LocalizedService[],

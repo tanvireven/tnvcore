@@ -8,9 +8,12 @@ import {
 } from '@/config/legal';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | TNVCore',
+  title: 'Terms of Service',
   description:
     'Terms governing TNVCore AI workflow automation, Healthcare Web Suite, custom SaaS, KPI dashboards, and website use.',
+  alternates: {
+    canonical: '/terms-of-service',
+  },
 };
 
 export default function TermsOfServicePage() {

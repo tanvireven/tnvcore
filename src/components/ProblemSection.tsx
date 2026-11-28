@@ -1,11 +1,9 @@
 'use client';
 
 import React from 'react';
-import { Clock, Unplug, FileSpreadsheet, Sparkles } from 'lucide-react';
-import {
-  RevealOnScroll,
-  GradientBorderCard,
-} from '@/components/ui/AnimatedBackgrounds';
+import Image from 'next/image';
+import { Clock, Unplug, FileSpreadsheet } from 'lucide-react';
+import { RevealOnScroll } from '@/components/ui/AnimatedBackgrounds';
 import { useLanguage } from '@/components/LanguageProvider';
 import type { Lang } from '@/config/translations';
 
@@ -13,7 +11,6 @@ type ProblemIconName = 'Clock' | 'Unplug' | 'FileSpreadsheet';
 
 interface ProblemItem {
   iconName: ProblemIconName;
-  accentColor: 'violet' | 'cyan' | 'magenta';
   metricTag: string;
   title: string;
   description: string;
@@ -39,7 +36,6 @@ const problemContent: Record<
     items: [
       {
         iconName: 'Clock',
-        accentColor: 'violet',
         metricTag: '24/7 Response Gap',
         title: 'Slow Replies & Repetitive Order Tasks',
         description:
@@ -49,7 +45,6 @@ const problemContent: Record<
       },
       {
         iconName: 'FileSpreadsheet',
-        accentColor: 'magenta',
         metricTag: 'Healthcare & SMEs',
         title: 'Manual Clinic Registers & Costly Legacy ERPs',
         description:
@@ -59,7 +54,6 @@ const problemContent: Record<
       },
       {
         iconName: 'Unplug',
-        accentColor: 'cyan',
         metricTag: 'Data Silos',
         title: 'Disconnected Spreadsheets, POS & CRMs',
         description:
@@ -78,7 +72,6 @@ const problemContent: Record<
     items: [
       {
         iconName: 'Clock',
-        accentColor: 'violet',
         metricTag: '২৪/৭ সাপোর্ট ও অর্ডার',
         title: 'কাস্টমার রিপ্লাই ও অর্ডার প্রসেসিংয়ে ধীরগতি',
         description:
@@ -88,7 +81,6 @@ const problemContent: Record<
       },
       {
         iconName: 'FileSpreadsheet',
-        accentColor: 'magenta',
         metricTag: 'ক্লিনিক ও ডায়াগনস্টিক',
         title: 'ম্যানুয়াল ক্লিনিক রেজিস্টার ও ব্যয়বহুল সফটওয়্যার',
         description:
@@ -98,7 +90,6 @@ const problemContent: Record<
       },
       {
         iconName: 'Unplug',
-        accentColor: 'cyan',
         metricTag: 'ডেটা ও KPI বিশ্লেষণ',
         title: 'বিচ্ছিন্ন স্প্রেডশিট, POS ও CRM ডেটা',
         description:
@@ -113,11 +104,11 @@ const problemContent: Record<
 function ProblemIcon({ name }: { name: ProblemIconName }) {
   switch (name) {
     case 'Clock':
-      return <Clock className="h-5 w-5 text-[#8B5CF6]" aria-hidden="true" />;
+      return <Clock className="h-5 w-5 text-[#536A8A]" aria-hidden="true" />;
     case 'Unplug':
-      return <Unplug className="h-5 w-5 text-[#22D3EE]" aria-hidden="true" />;
+      return <Unplug className="h-5 w-5 text-[#287E83]" aria-hidden="true" />;
     case 'FileSpreadsheet':
-      return <FileSpreadsheet className="h-5 w-5 text-[#EC4899]" aria-hidden="true" />;
+      return <FileSpreadsheet className="h-5 w-5 text-[#2563EB]" aria-hidden="true" />;
   }
 }
 
@@ -126,69 +117,81 @@ export function ProblemSection() {
   const content = problemContent[lang];
 
   return (
-    <section className="relative overflow-hidden bg-linear-to-b from-[#0D102B] via-[#15133C] to-[#080B1A] py-24 sm:py-28">
-      {/* Ambient shifting color lights */}
-      <div
-        aria-hidden="true"
-        className="aurora-band-2 pointer-events-none absolute top-10 left-1/4 h-80 w-130 rounded-full opacity-40"
-      />
-
+    <section className="relative overflow-hidden bg-white py-24 sm:py-28">
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <RevealOnScroll className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#8B5CF6]/35 bg-[#8B5CF6]/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#C4B5FD] uppercase">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{content.eyebrow}</span>
-          </span>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-            {content.headline}
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
-            {content.subheadline}
-          </p>
+        <RevealOnScroll className="grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7">
+            <p className="text-xs font-semibold tracking-[0.12em] text-[#0E7490] uppercase">
+              {content.eyebrow}
+            </p>
+            <h2 className="mt-3 max-w-3xl text-3xl font-medium tracking-tight text-[#172033] sm:text-5xl">
+              {content.headline}
+            </h2>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#526174] sm:text-lg">
+              {content.subheadline}
+            </p>
+          </div>
+          <div className="relative mx-auto w-full max-w-[22rem] lg:col-span-5 lg:justify-self-end lg:mr-3">
+            <div
+              aria-hidden="true"
+              className="absolute inset-2 translate-x-3 translate-y-3 rounded-[1.5rem] bg-[#EAF3F3]"
+            />
+            <div className="relative rounded-[1.5rem] border border-[#D8E3E4] bg-white p-2 shadow-[0_24px_60px_-40px_rgba(23,32,51,0.48)]">
+              <div className="relative aspect-[1.3] overflow-hidden rounded-[1.1rem] bg-[#F4F1EA]">
+                <Image
+                  src="/images/manual-workflows.jpg"
+                  alt={
+                    lang === 'bn'
+                      ? 'কাগজের ফাইল ও রেজিস্টারে ভরা একটি অফিস'
+                      : 'An office desk crowded with paper files and registers'
+                  }
+                  fill
+                  sizes="(min-width: 1280px) 340px, (min-width: 1024px) 30vw, min(88vw, 352px)"
+                  className="object-cover object-[center_68%]"
+                />
+              </div>
+            </div>
+            <div className="absolute -bottom-4 -left-3 flex items-center gap-2.5 rounded-xl border border-[#E6E0D6] bg-white px-3.5 py-3 shadow-[0_14px_36px_-22px_rgba(23,32,51,0.5)]">
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 rounded-full bg-[#C68A4B]"
+              />
+              <span className="text-xs font-semibold text-[#344054]">
+                {lang === 'bn' ? 'ম্যানুয়াল প্রক্রিয়া' : 'Manual-first operations'}
+              </span>
+            </div>
+          </div>
         </RevealOnScroll>
 
-        <div className="mt-16 grid grid-cols-1 gap-7 md:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
           {content.items.map((item, idx) => (
-            <RevealOnScroll key={item.title} delayMs={idx * 120}>
-              <GradientBorderCard
-                className="h-full p-7"
-                glowColor={
-                  item.accentColor === 'violet'
-                    ? 'rgba(139, 92, 246, 0.28)'
-                    : item.accentColor === 'cyan'
-                    ? 'rgba(34, 211, 238, 0.28)'
-                    : 'rgba(236, 72, 153, 0.28)'
-                }
-              >
-                <div className="flex h-full flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/6">
-                        <ProblemIcon name={item.iconName} />
-                      </div>
-                      <span className="rounded-full border border-white/10 bg-white/4 px-3 py-1 text-[11px] font-semibold text-slate-300">
-                        {item.metricTag}
-                      </span>
-                    </div>
-
-                    <h3 className="mt-6 text-xl font-bold text-white">
-                      {item.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                      {item.description}
-                    </p>
+            <RevealOnScroll key={item.title} delayMs={idx * 80} className="h-full">
+              <article className="card-hover h-full rounded-2xl border border-[#E6E0D6] bg-[#FBF8F1] p-6 sm:p-7">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E6E0D6] bg-white">
+                    <ProblemIcon name={item.iconName} />
                   </div>
-
-                  <div className="mt-7 border-t border-white/10 pt-4">
-                    <p className="text-[11px] font-bold tracking-wider text-[#22D3EE] uppercase">
-                      {content.resolutionLabel}
-                    </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
-                      {item.resolution}
-                    </p>
-                  </div>
+                  <span className="rounded-full border border-[#E6E0D6] bg-white px-3 py-1 text-[10px] font-medium text-[#687486] sm:text-[11px]">
+                    {item.metricTag}
+                  </span>
                 </div>
-              </GradientBorderCard>
+
+                <h3 className="mt-6 text-xl font-semibold leading-snug text-[#172033]">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#526174]">
+                  {item.description}
+                </p>
+
+                <div className="mt-6 border-t border-[#E6E0D6] pt-4">
+                  <p className="text-[11px] font-semibold tracking-wide text-[#0E7490] uppercase">
+                    {content.resolutionLabel}
+                  </p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#40516A]">
+                    {item.resolution}
+                  </p>
+                </div>
+              </article>
             </RevealOnScroll>
           ))}
         </div>

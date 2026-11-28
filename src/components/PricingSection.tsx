@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Check, Sparkles, MapPin, Globe2, ShieldCheck } from 'lucide-react';
 import { RevealOnScroll } from '@/components/ui/AnimatedBackgrounds';
 import { useLanguage } from '@/components/LanguageProvider';
 import type { Lang } from '@/config/translations';
+import type { ContactFormValues } from '@/lib/validations/contact';
 
 type MarketRegion = 'bd' | 'intl';
 
@@ -19,7 +20,7 @@ interface PricingTierItem {
   deliverables: string[];
   highlighted?: boolean;
   badge?: string;
-  mappedService: string;
+  mappedService: ContactFormValues['service'];
 }
 
 const pricingData: Record<
@@ -102,7 +103,7 @@ const pricingData: Record<
             'ডেডিকেটেড সাপোর্ট ও ডেটা ব্যাকআপ সুরক্ষা',
           ],
           highlighted: false,
-          mappedService: 'KPI Dashboards & Reporting',
+          mappedService: 'Reporting and Business Intelligence',
         },
       ],
     },
@@ -171,7 +172,7 @@ const pricingData: Record<
             'Priority support & encrypted cloud backup',
           ],
           highlighted: false,
-          mappedService: 'KPI Dashboards & Reporting',
+          mappedService: 'Reporting and Business Intelligence',
         },
       ],
     },
@@ -281,22 +282,28 @@ const pricingData: Record<
 };
 
 interface PricingSectionProps {
-  onSelectTier: (tierSelection: string) => void;
+  onSelectTier: (tierSelection: ContactFormValues['service']) => void;
 }
 
 export function PricingSection({ onSelectTier }: PricingSectionProps) {
   const { lang } = useLanguage();
-  const [market, setMarket] = useState<MarketRegion>(
-    lang === 'bn' ? 'bd' : 'intl'
-  );
-
-  // Sync default market automatically when visitor language changes
-  useEffect(() => {
-    setMarket(lang === 'bn' ? 'bd' : 'intl');
-  }, [lang]);
+  const [marketSelection, setMarketSelection] = useState<{
+    lang: Lang;
+    market: MarketRegion;
+  }>(() => ({ lang, market: lang === 'bn' ? 'bd' : 'intl' }));
+  const market =
+    marketSelection.lang === lang
+      ? marketSelection.market
+      : lang === 'bn'
+        ? 'bd'
+        : 'intl';
 
   const currentPricing = pricingData[market][lang];
   const isIntlGrid = market === 'intl';
+
+  const selectMarket = (nextMarket: MarketRegion) => {
+    setMarketSelection({ lang, market: nextMarket });
+  };
 
   const handleSelect = (tier: PricingTierItem) => {
     onSelectTier(tier.mappedService);
@@ -306,23 +313,18 @@ export function PricingSection({ onSelectTier }: PricingSectionProps) {
   return (
     <section
       id="pricing"
-      className="scroll-mt-20 relative overflow-hidden bg-linear-to-b from-[#050713] via-[#111338] to-[#080B1A] py-24 sm:py-28"
+      className="scroll-mt-20 relative overflow-hidden bg-[#EAF2F4] py-24 sm:py-28"
     >
-      <div
-        aria-hidden="true"
-        className="aurora-band-1 pointer-events-none absolute top-1/4 right-1/4 h-96 w-96 rounded-full opacity-25"
-      />
-
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealOnScroll className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#8B5CF6]/40 bg-[#8B5CF6]/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#C4B5FD] uppercase">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#536A8A]/25 bg-[#536A8A]/8 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#445A78] uppercase">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{currentPricing.eyebrow}</span>
           </span>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#1F2A44] sm:text-5xl">
             {currentPricing.headline}
           </h2>
-          <p className="mt-4 text-base text-slate-300">
+          <p className="mt-4 text-base text-[#1F2A44]/75">
             {currentPricing.subheadline}
           </p>
 
@@ -330,19 +332,19 @@ export function PricingSection({ onSelectTier }: PricingSectionProps) {
           <div
             role="group"
             aria-label="Select pricing market currency"
-            className="mt-8 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-white/15 bg-[#080B1A]/90 p-1.5 backdrop-blur-xl"
+            className="mt-8 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-white/15 bg-[#172B40]/90 p-1.5 backdrop-blur-xl"
           >
             <button
               type="button"
               aria-pressed={market === 'bd'}
-              onClick={() => setMarket('bd')}
+              onClick={() => selectMarket('bd')}
               className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-all duration-300 sm:text-sm ${
                 market === 'bd'
-                  ? 'animated-gradient-btn text-white shadow-[0_0_22px_rgba(34,211,238,0.45)]'
+                  ? 'animated-gradient-btn text-white shadow-[0_0_22px_rgba(40,126,131,0.45)]'
                   : 'text-slate-300 hover:bg-white/5 hover:text-white'
               }`}
             >
-              <MapPin className="h-4 w-4 text-[#22D3EE]" aria-hidden="true" />
+              <MapPin className="h-4 w-4 text-[#287E83]" aria-hidden="true" />
               <span>
                 {lang === 'bn' ? 'বাংলাদেশ (BDT ৳)' : 'Bangladesh (BDT ৳)'}
               </span>
@@ -351,14 +353,14 @@ export function PricingSection({ onSelectTier }: PricingSectionProps) {
             <button
               type="button"
               aria-pressed={market === 'intl'}
-              onClick={() => setMarket('intl')}
+              onClick={() => selectMarket('intl')}
               className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-all duration-300 sm:text-sm ${
                 market === 'intl'
-                  ? 'animated-gradient-btn text-white shadow-[0_0_22px_rgba(139,92,246,0.45)]'
+                  ? 'animated-gradient-btn text-white shadow-[0_0_22px_rgba(83,106,138,0.45)]'
                   : 'text-slate-300 hover:bg-white/5 hover:text-white'
               }`}
             >
-              <Globe2 className="h-4 w-4 text-[#C4B5FD]" aria-hidden="true" />
+              <Globe2 className="h-4 w-4 text-[#B8C6D6]" aria-hidden="true" />
               <span>
                 {lang === 'bn'
                   ? 'আন্তর্জাতিক (USD $)'
@@ -377,19 +379,19 @@ export function PricingSection({ onSelectTier }: PricingSectionProps) {
           {currentPricing.tiers.map((tier, idx) => (
             <RevealOnScroll key={tier.id} delayMs={idx * 120}>
               <div
-                className={`relative flex h-full flex-col justify-between rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1.5 sm:p-8 ${
+                className={`card-hover-dark relative flex h-full flex-col justify-between rounded-3xl p-7 sm:p-8 ${
                   tier.highlighted
-                    ? 'border-2 border-[#22D3EE] bg-[#131136]/90 shadow-[0_0_50px_rgba(34,211,238,0.22)]'
+                    ? 'border-2 border-[#287E83] bg-[#223A52]/90 shadow-[0_0_50px_rgba(40,126,131,0.22)]'
                     : 'luminous-border-card'
                 }`}
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-[11px] font-bold tracking-wider text-[#22D3EE] uppercase">
+                    <span className="text-[11px] font-bold tracking-wider text-[#287E83] uppercase">
                       {tier.targetAudience}
                     </span>
                     {tier.badge && (
-                      <span className="rounded-full bg-linear-to-r from-[#8B5CF6] to-[#22D3EE] px-3 py-1 text-[11px] font-bold text-white shadow-md">
+                      <span className="rounded-full bg-linear-to-r from-[#536A8A] to-[#287E83] px-3 py-1 text-[11px] font-bold text-white shadow-md">
                         {tier.badge}
                       </span>
                     )}
@@ -410,9 +412,9 @@ export function PricingSection({ onSelectTier }: PricingSectionProps) {
                       </span>
                     </div>
 
-                    <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-[#C4B5FD]">
+                    <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-[#B8C6D6]">
                       <ShieldCheck
-                        className="h-3.5 w-3.5 text-[#22D3EE]"
+                        className="h-3.5 w-3.5 text-[#287E83]"
                         aria-hidden="true"
                       />
                       <span>{tier.setupLabel}</span>
@@ -430,7 +432,7 @@ export function PricingSection({ onSelectTier }: PricingSectionProps) {
                         className="flex items-start gap-2.5 text-sm text-slate-200"
                       >
                         <Check
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#22D3EE]"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#287E83]"
                           aria-hidden="true"
                         />
                         <span>{item}</span>
@@ -443,10 +445,10 @@ export function PricingSection({ onSelectTier }: PricingSectionProps) {
                   <button
                     type="button"
                     onClick={() => handleSelect(tier)}
-                    className={`w-full rounded-xl px-5 py-3.5 text-sm font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE] ${
+                    className={`w-full rounded-xl px-5 py-3.5 text-sm font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#287E83] ${
                       tier.highlighted
-                        ? 'animated-gradient-btn text-white shadow-[0_0_25px_rgba(139,92,246,0.45)] hover:shadow-[0_0_35px_rgba(34,211,238,0.65)]'
-                        : 'border border-white/15 bg-white/6 text-white hover:border-[#22D3EE]/50 hover:bg-white/12'
+                        ? 'animated-gradient-btn text-white shadow-[0_0_25px_rgba(83,106,138,0.45)] hover:shadow-[0_0_35px_rgba(40,126,131,0.65)]'
+                        : 'border border-white/15 bg-white/6 text-white hover:border-[#287E83]/50 hover:bg-white/12'
                     }`}
                   >
                     {currentPricing.ctaLabel}

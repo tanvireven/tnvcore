@@ -8,9 +8,12 @@ import {
 } from '@/config/legal';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | TNVCore',
+  title: 'Privacy Policy',
   description:
     'Learn how TNVCore collects, uses, and safeguards business, healthcare, and operational data across our AI automation and web software services.',
+  alternates: {
+    canonical: '/privacy-policy',
+  },
 };
 
 export default function PrivacyPolicyPage() {

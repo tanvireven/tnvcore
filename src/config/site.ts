@@ -86,7 +86,7 @@ export const siteConfig = {
     title: 'TNVCore | AI Automation & Intelligent Operations',
     description:
       'TNVCore helps growing businesses streamline operations with AI workflow automation, managed virtual assistance, CRM support, and automated reporting.',
-    siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://tnvcore.example.com',
+    siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.tnvcore.com',
   },
   integrations: {
     bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL || '',
@@ -170,7 +170,7 @@ export const siteConfig = {
           'AI-assisted classification & triage',
           'Real-time exception notifications',
         ],
-        accentGradient: 'from-[#8B5CF6] via-[#3B82F6] to-[#22D3EE]',
+        accentGradient: 'from-[#536A8A] via-[#526F8D] to-[#287E83]',
         featured: true,
         iconName: 'Workflow',
       },
@@ -186,7 +186,7 @@ export const siteConfig = {
           'Document & SOP preparation',
           'Research and information management',
         ],
-        accentGradient: 'from-[#22D3EE] to-[#3B82F6]',
+        accentGradient: 'from-[#287E83] to-[#526F8D]',
         featured: false,
         iconName: 'UserCheck',
       },
@@ -202,7 +202,7 @@ export const siteConfig = {
           'Automated follow-up task creation',
           'Pipeline stage & activity tracking',
         ],
-        accentGradient: 'from-[#EC4899] to-[#8B5CF6]',
+        accentGradient: 'from-[#2563EB] to-[#536A8A]',
         featured: false,
         iconName: 'Database',
       },
@@ -218,7 +218,7 @@ export const siteConfig = {
           'Recurring weekly performance digests',
           'Data validation & AI report summaries',
         ],
-        accentGradient: 'from-[#3B82F6] via-[#8B5CF6] to-[#EC4899]',
+        accentGradient: 'from-[#526F8D] via-[#536A8A] to-[#2563EB]',
         featured: true,
         iconName: 'BarChart3',
       },
@@ -242,7 +242,7 @@ export const siteConfig = {
           'Schema validation rules maintained to block malformed or spam payloads.',
         sampleOutput:
           '{ "event": "lead.captured", "company": "Northstar Digital", "status": "queued" }',
-        colorHex: '#22D3EE',
+        colorHex: '#287E83',
       },
       {
         id: 'ai-processing',
@@ -255,7 +255,7 @@ export const siteConfig = {
           'Edge-case or ambiguous submissions route to a managed specialist review queue.',
         sampleOutput:
           '{ "validation": "passed", "intent": "retainer_inquiry", "confidence": "verified" }',
-        colorHex: '#8B5CF6',
+        colorHex: '#536A8A',
       },
       {
         id: 'crm-update',
@@ -268,7 +268,7 @@ export const siteConfig = {
           'Weekly CRM audit ensures custom properties and notes remain clean.',
         sampleOutput:
           '{ "crm_sync": "completed", "stage": "Qualified Discovery", "owner_assigned": true }',
-        colorHex: '#3B82F6',
+        colorHex: '#526F8D',
       },
       {
         id: 'task-creation',
@@ -281,7 +281,7 @@ export const siteConfig = {
           'Assigned VA prepares client background brief or scheduling coordination.',
         sampleOutput:
           '{ "task": "Send discovery calendar brief", "sla_window": "4h", "va_prep": "ready" }',
-        colorHex: '#EC4899',
+        colorHex: '#2563EB',
       },
       {
         id: 'reporting',
@@ -294,7 +294,7 @@ export const siteConfig = {
           'Operations specialist verifies report accuracy before weekly distribution.',
         sampleOutput:
           '{ "weekly_leads": 24, "unassigned_records": 0, "report_status": "verified" }',
-        colorHex: '#22D3EE',
+        colorHex: '#287E83',
       },
     ] satisfies WorkflowStage[],
   },
@@ -312,7 +312,7 @@ export const siteConfig = {
           'Lead capture forms sync directly into your CRM while campaign spreadsheets automatically compile into verified client reporting views.',
         outcome:
           'Account managers reclaim hours spent on manual spreadsheet assembly and focus on client strategy.',
-        accentGradient: 'from-[#8B5CF6] to-[#22D3EE]',
+        accentGradient: 'from-[#536A8A] to-[#287E83]',
         liveModules: ['Client Report Automation', 'Lead Routing', 'CRM Hygiene'],
       },
       {
@@ -324,7 +324,7 @@ export const siteConfig = {
           'Signed proposals automatically provision client folders, onboarding checklists, and follow-up reminders backed by human document prep.',
         outcome:
           'Every client experiences a fast, polished onboarding flow without administrative bottlenecks.',
-        accentGradient: 'from-[#3B82F6] to-[#EC4899]',
+        accentGradient: 'from-[#526F8D] to-[#2563EB]',
         liveModules: ['Onboarding Pipelines', 'Document Ops', 'Follow-Up SLAs'],
       },
       {
@@ -336,7 +336,7 @@ export const siteConfig = {
           'Fragile copy-paste routines across email and spreadsheets are replaced with monitored integrations and weekly KPI scorecards.',
         outcome:
           'Leadership gets clear operational visibility without adding full-time internal overhead prematurely.',
-        accentGradient: 'from-[#22D3EE] to-[#8B5CF6]',
+        accentGradient: 'from-[#287E83] to-[#536A8A]',
         liveModules: ['Spreadsheet Sync', 'Managed VA Support', 'Weekly KPI Digest'],
       },
     ] satisfies UseCaseItem[],
@@ -351,28 +351,28 @@ export const siteConfig = {
         title: 'Discover',
         description:
           'We map your current workflows, software stack, business goals, and highest-friction manual bottlenecks.',
-        accent: '#22D3EE',
+        accent: '#287E83',
       },
       {
         stepNumber: '02',
         title: 'Design',
         description:
           'We define the exact scope, architect the automation logic, and establish clear human review checkpoints.',
-        accent: '#3B82F6',
+        accent: '#526F8D',
       },
       {
         stepNumber: '03',
         title: 'Implement',
         description:
           'We build and connect the workflows, test edge cases, document SOPs, and train human support loops.',
-        accent: '#8B5CF6',
+        accent: '#536A8A',
       },
       {
         stepNumber: '04',
         title: 'Optimize',
         description:
           'We monitor live executions, resolve exceptions, and refine your workflows as your operational needs evolve.',
-        accent: '#EC4899',
+        accent: '#2563EB',
       },
     ] satisfies ProcessStep[],
   },

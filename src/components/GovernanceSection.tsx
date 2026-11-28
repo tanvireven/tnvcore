@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import {
   Building2,
   GraduationCap,
@@ -12,10 +13,7 @@ import {
   Server,
   Lock,
 } from 'lucide-react';
-import {
-  RevealOnScroll,
-  GradientBorderCard,
-} from '@/components/ui/AnimatedBackgrounds';
+import { RevealOnScroll } from '@/components/ui/AnimatedBackgrounds';
 import { useLanguage } from '@/components/LanguageProvider';
 import type { Lang } from '@/config/translations';
 
@@ -228,11 +226,11 @@ const governanceContent: Record<
 function InfraCardIcon({ type }: { type: InfraCardItem['icon'] }) {
   switch (type) {
     case 'cpu':
-      return <Cpu className="h-5 w-5 text-[#22D3EE]" aria-hidden="true" />;
+      return <Cpu className="h-5 w-5 text-[#0E7490]" aria-hidden="true" />;
     case 'shield':
-      return <ShieldCheck className="h-5 w-5 text-[#8B5CF6]" aria-hidden="true" />;
+      return <ShieldCheck className="h-5 w-5 text-[#536A8A]" aria-hidden="true" />;
     case 'wifi':
-      return <Wifi className="h-5 w-5 text-[#EC4899]" aria-hidden="true" />;
+      return <Wifi className="h-5 w-5 text-[#2563EB]" aria-hidden="true" />;
   }
 }
 
@@ -243,94 +241,160 @@ export function GovernanceSection() {
   return (
     <section
       id="governance"
-      className="scroll-mt-20 relative overflow-hidden bg-[#050713] py-24 sm:py-28"
+      className="scroll-mt-20 relative overflow-hidden bg-[#FBF8F1] py-20 sm:py-24"
     >
-      <div
-        aria-hidden="true"
-        className="aurora-band-2 pointer-events-none absolute top-1/4 right-1/4 h-96 w-96 rounded-full opacity-25"
-      />
-
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Heading */}
-        <RevealOnScroll className="max-w-3xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#22D3EE]/35 bg-[#22D3EE]/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#22D3EE] uppercase">
-            <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{content.eyebrow}</span>
-          </span>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-            {content.headline}
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
+        <RevealOnScroll className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#287E83]/25 bg-[#287E83]/8 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#226E73] uppercase">
+              <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{content.eyebrow}</span>
+            </span>
+            <h2 className="mt-4 max-w-3xl text-2xl font-extrabold tracking-tight text-[#1F2A44] sm:text-5xl">
+              {content.headline}
+            </h2>
+          </div>
+          <p className="max-w-2xl border-l-2 border-[#0E7490]/30 pl-5 text-base leading-relaxed text-[#1F2A44]/75 sm:text-lg lg:col-span-5">
             {content.subheadline}
           </p>
         </RevealOnScroll>
 
-        {/* Main 12-Column Grid */}
-        <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-          {/* Left 5 Columns: Founder & Institutional Credibility Card */}
-          <RevealOnScroll className="lg:col-span-5">
-            <div className="luminous-border-card rounded-3xl p-7 sm:p-8">
-              <div className="flex items-center gap-4">
-                <div className="animated-gradient-btn flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl p-0.5 shadow-[0_0_24px_rgba(139,92,246,0.45)]">
-                  <div className="flex h-full w-full items-center justify-center rounded-[14px] bg-[#080B1A] text-lg font-extrabold text-[#22D3EE]">
-                    TH
+        <RevealOnScroll className="mt-12 flex flex-col gap-4 border-b border-[#DDE2E4] pb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex items-center gap-3">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#0E7490]/15 bg-white text-[#0E7490] shadow-sm">
+              <Server className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <h3 className="text-xl font-bold text-[#1F2A44] sm:text-2xl">
+              {content.infraHeader}
+            </h3>
+          </div>
+          <p className="max-w-2xl text-sm leading-relaxed text-[#1F2A44]/70">
+            {content.infraSubheader}
+          </p>
+        </RevealOnScroll>
+
+        <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {content.infraCards.map((card, idx) => (
+            <RevealOnScroll key={card.id} delayMs={idx * 80} className="h-full">
+              <article className="card-hover h-full rounded-2xl border border-[#DDE2E4] bg-white p-5 shadow-[0_8px_24px_rgba(31,42,68,0.04)] sm:p-6">
+                <div className="flex items-start gap-3">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#0E7490]/15 bg-[#EFF8FB]">
+                    <InfraCardIcon type={card.icon} />
+                  </span>
+                  <div className="min-w-0">
+                    <span className="text-[11px] font-bold tracking-wider text-[#0E7490] uppercase">
+                      {card.badge}
+                    </span>
+                    <h4 className="mt-1 text-lg font-bold leading-snug text-[#1F2A44]">
+                      {card.title}
+                    </h4>
                   </div>
                 </div>
-                <div>
-                  <span className="inline-block rounded-full bg-[#8B5CF6]/20 px-2.5 py-0.5 text-[11px] font-bold tracking-wider text-[#C4B5FD] uppercase">
-                    {content.founderBadge}
-                  </span>
-                  <h3 className="mt-1 text-xl font-bold text-white">
-                    {content.founderName}
-                  </h3>
+
+                <p className="mt-4 text-sm leading-relaxed text-[#526174]">
+                  {card.description}
+                </p>
+
+                <ul className="mt-5 space-y-3 border-t border-[#E5EBF0] pt-4">
+                  {card.specs.map((spec) => (
+                    <li
+                      key={spec}
+                      className="flex items-start gap-2.5 text-xs leading-relaxed text-[#40516A]"
+                    >
+                      <CheckCircle2
+                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0E7490]"
+                        aria-hidden="true"
+                      />
+                      <span>{spec}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </RevealOnScroll>
+          ))}
+        </div>
+
+        <RevealOnScroll className="mt-14">
+          <div className="rounded-3xl border border-[#E6E0D6] bg-white p-6 text-[#172033] shadow-[0_8px_30px_rgba(47,54,64,0.06)] sm:p-8 lg:p-10">
+            <div className="grid gap-8 xl:grid-cols-12">
+              <div className="xl:col-span-4">
+                <div className="flex items-center gap-4">
+                  <div className="relative h-24 w-20 shrink-0 sm:h-28 sm:w-24">
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 translate-x-2 translate-y-2 rounded-[1.1rem] border border-[#0E7490]/25 bg-[#E8F3F4]"
+                    />
+                    <div className="relative h-full w-full overflow-hidden rounded-[1.1rem] border-[3px] border-white bg-[#E8F3F4] shadow-[0_12px_30px_-16px_rgba(14,116,144,0.65)]">
+                      <Image
+                        src="/images/tanvir.jpg"
+                        alt={
+                          lang === 'bn'
+                            ? 'TNVCore-এর প্রতিষ্ঠাতা মোঃ তানভীর হোসেন'
+                            : 'Md Tanvir Hossain, founder of TNVCore'
+                        }
+                        fill
+                        sizes="(min-width: 640px) 96px, 80px"
+                        className="object-cover"
+                      />
+                    </div>
+                  </div>
+                  <div className="min-w-0">
+                    <span className="inline-block rounded-full bg-[#F4F1EA] px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-[#536A8A] uppercase">
+                      {content.founderBadge}
+                    </span>
+                    <h3 className="mt-1 text-xl font-semibold text-[#172033]">
+                      {content.founderName}
+                    </h3>
+                  </div>
                 </div>
+
+                <p className="mt-4 text-xs font-semibold leading-relaxed text-[#0E7490]">
+                  {content.founderRole}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-[#526174]">
+                  {content.founderBio}
+                </p>
               </div>
 
-              <p className="mt-3 text-xs font-semibold text-[#22D3EE]">
-                {content.founderRole}
-              </p>
-
-              <p className="mt-4 text-sm leading-relaxed text-slate-300">
-                {content.founderBio}
-              </p>
-
-              {/* Verified Credentials & Office Details */}
-              <div className="mt-6 space-y-3.5 border-t border-white/10 pt-5">
+              <div className="grid gap-3 sm:grid-cols-2 xl:col-span-8 xl:grid-cols-3">
                 {content.credentials.map((cred) => (
-                  <div key={cred.label} className="flex items-start gap-3">
-                    <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5">
+                  <div
+                    key={cred.label}
+                    className="rounded-2xl border border-[#E6E0D6] bg-[#FBF8F1] p-4"
+                  >
+                    <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E6E0D6] bg-white">
                       {cred.icon === 'grad' && (
-                        <GraduationCap className="h-4 w-4 text-[#22D3EE]" aria-hidden="true" />
+                        <GraduationCap className="h-4 w-4 text-[#67E8F9]" aria-hidden="true" />
                       )}
                       {cred.icon === 'globe' && (
-                        <Globe2 className="h-4 w-4 text-[#8B5CF6]" aria-hidden="true" />
+                        <Globe2 className="h-4 w-4 text-[#93C5FD]" aria-hidden="true" />
                       )}
                       {cred.icon === 'office' && (
-                        <Building2 className="h-4 w-4 text-[#EC4899]" aria-hidden="true" />
+                        <Building2 className="h-4 w-4 text-[#60A5FA]" aria-hidden="true" />
                       )}
                     </div>
-                    <div>
-                      <p className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">
-                        {cred.label}
-                      </p>
-                      <p className="mt-0.5 text-xs font-medium leading-relaxed text-slate-200">
-                        {cred.value}
-                      </p>
-                    </div>
+                    <p className="mt-3 text-[11px] font-semibold tracking-wider text-[#687486] uppercase">
+                      {cred.label}
+                    </p>
+                    <p className="mt-1 text-xs font-medium leading-relaxed text-[#40516A]">
+                      {cred.value}
+                    </p>
                   </div>
                 ))}
               </div>
 
-              {/* Dual-Currency Revenue Model Box */}
-              <div className="mt-6 rounded-2xl border border-[#22D3EE]/25 bg-[#080B1A]/90 p-4">
-                <p className="text-xs font-bold tracking-wider text-[#22D3EE] uppercase">
+              <div className="border-t border-[#E6E0D6] pt-6 xl:col-span-12">
+                <p className="text-xs font-semibold tracking-wider text-[#0E7490] uppercase">
                   {content.revenueModelTitle}
                 </p>
-                <div className="mt-3 space-y-2.5">
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
                   {content.revenuePillars.map((pillar) => (
-                    <div key={pillar.tag} className="rounded-xl bg-white/[0.03] p-2.5">
-                      <p className="text-xs font-bold text-white">{pillar.tag}</p>
-                      <p className="mt-0.5 text-[11px] leading-relaxed text-slate-300">
+                    <div
+                      key={pillar.tag}
+                      className="rounded-xl border border-[#E6E0D6] bg-[#FBF8F1] p-4"
+                    >
+                      <p className="text-sm font-semibold text-[#172033]">{pillar.tag}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-[#526174]">
                         {pillar.detail}
                       </p>
                     </div>
@@ -338,64 +402,8 @@ export function GovernanceSection() {
                 </div>
               </div>
             </div>
-          </RevealOnScroll>
-
-          {/* Right 7 Columns: Hybrid Infrastructure & Security Stack */}
-          <div className="space-y-5 lg:col-span-7">
-            <RevealOnScroll>
-              <div className="flex items-center gap-2.5">
-                <Server className="h-5 w-5 text-[#22D3EE]" aria-hidden="true" />
-                <h3 className="text-xl font-bold text-white sm:text-2xl">
-                  {content.infraHeader}
-                </h3>
-              </div>
-              <p className="mt-1.5 text-sm text-slate-300">
-                {content.infraSubheader}
-              </p>
-            </RevealOnScroll>
-
-            {content.infraCards.map((card, idx) => (
-              <RevealOnScroll key={card.id} delayMs={idx * 100}>
-                <GradientBorderCard className="p-6 sm:p-7">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5">
-                        <InfraCardIcon type={card.icon} />
-                      </div>
-                      <div>
-                        <span className="text-[11px] font-bold tracking-wider text-[#22D3EE] uppercase">
-                          {card.badge}
-                        </span>
-                        <h4 className="text-lg font-bold text-white">
-                          {card.title}
-                        </h4>
-                      </div>
-                    </div>
-                  </div>
-
-                  <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                    {card.description}
-                  </p>
-
-                  <ul className="mt-4 grid grid-cols-1 gap-2 border-t border-white/10 pt-4 sm:grid-cols-3">
-                    {card.specs.map((spec) => (
-                      <li
-                        key={spec}
-                        className="flex items-start gap-2 text-xs text-slate-200"
-                      >
-                        <CheckCircle2
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#22D3EE]"
-                          aria-hidden="true"
-                        />
-                        <span>{spec}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </GradientBorderCard>
-              </RevealOnScroll>
-            ))}
           </div>
-        </div>
+        </RevealOnScroll>
       </div>
     </section>
   );

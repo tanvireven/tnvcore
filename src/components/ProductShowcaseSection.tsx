@@ -355,6 +355,47 @@ export function ProductShowcaseSection() {
   // Tab 3 State: KPI Dashboard Period
   const [kpiPeriod, setKpiPeriod] = useState<KpiPeriod>('month');
   const currentKpi = kpiPeriodData[kpiPeriod];
+  const platformModules = isBn
+    ? [
+        {
+          Icon: Bot,
+          tab: 'ai-agent' as const,
+          title: 'AI সেলস ও সাপোর্ট',
+          summary: 'বাংলা, ইংরেজি ও Banglish কথোপকথন থেকে অর্ডার ও ফলো-আপ।',
+        },
+        {
+          Icon: Stethoscope,
+          tab: 'healthcare' as const,
+          title: 'ক্লিনিক ম্যানেজমেন্ট',
+          summary: 'অ্যাপয়েন্টমেন্ট, ডিজিটাল প্রেসক্রিপশন ও রিপোর্ট ডেলিভারি।',
+        },
+        {
+          Icon: BarChart3,
+          tab: 'kpi-dashboard' as const,
+          title: 'KPI ও রিপোর্টিং',
+          summary: 'বিক্রি, ব্যয় ও অপারেশনাল পারফরম্যান্সের একীভূত চিত্র।',
+        },
+      ]
+    : [
+        {
+          Icon: Bot,
+          tab: 'ai-agent' as const,
+          title: 'AI sales & support',
+          summary: 'Connect multilingual conversations to orders and follow-ups.',
+        },
+        {
+          Icon: Stethoscope,
+          tab: 'healthcare' as const,
+          title: 'Clinic management',
+          summary: 'Coordinate appointments, digital prescriptions, and report delivery.',
+        },
+        {
+          Icon: BarChart3,
+          tab: 'kpi-dashboard' as const,
+          title: 'KPI & reporting',
+          summary: 'Bring sales, costs, and operational performance into one view.',
+        },
+      ];
 
   const handleDispatchPdf = () => {
     setDispatchState('sending');
@@ -371,17 +412,16 @@ export function ProductShowcaseSection() {
   return (
     <section
       id="product-showcase"
-      className="scroll-mt-20 relative overflow-hidden bg-linear-to-b from-[#080B1A] via-[#111438] to-[#080B1A] py-24 sm:py-28"
+      className="scroll-mt-20 relative overflow-hidden bg-[#F4F1EA] pb-20 sm:pb-24"
     >
       <div
         aria-hidden="true"
-        className="aurora-band-1 pointer-events-none absolute top-16 left-1/3 h-80 w-96 rounded-full opacity-30"
+        className="absolute inset-x-0 top-0 h-[500px] bg-[#0E7490] sm:h-[440px]"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <RevealOnScroll className="mx-auto max-w-3xl text-center">
-          <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-[#22D3EE]/35 bg-[#22D3EE]/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#22D3EE] uppercase">
+        <RevealOnScroll className="mx-auto max-w-4xl pt-16 text-center sm:pt-20">
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-white uppercase">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             <span>
               {isBn
@@ -390,79 +430,84 @@ export function ProductShowcaseSection() {
             </span>
           </div>
 
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+          <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
             {isBn
-              ? 'আমাদের ৩টি মূল সফটওয়্যার সিস্টেম লাইভ টেস্ট করুন'
-              : 'Test Our Core Software Interfaces Live.'}
+              ? 'এক প্ল্যাটফর্মে তিনটি সংযুক্ত ওয়ার্কফ্লো'
+              : 'One platform. Three connected workflows.'}
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-slate-300">
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
             {isBn
               ? 'নিচের ৩টি ট্যাবে ক্লিক করে দেখুন কীভাবে আমাদের বাংলা/Banglish AI এজেন্ট, হেলথকেয়ার ওয়েব স্যুট এবং রিয়েল-টাইম KPI ড্যাশবোর্ড কাজ করে।'
               : 'Switch between the three interactive modules below to inspect how our Bangla/Banglish AI Agent, Healthcare Web Suite, and Real-Time KPI Dashboard operate.'}
           </p>
-
-          {/* 3-Tab Switcher */}
-          <div
-            role="tablist"
-            aria-label="Interactive product showcase modules"
-            className="mt-8 inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-white/15 bg-[#050711]/90 p-1.5 backdrop-blur-xl"
-          >
-            <button
-              role="tab"
-              type="button"
-              aria-selected={activeTab === 'ai-agent'}
-              onClick={() => setActiveTab('ai-agent')}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-all sm:text-sm ${
-                activeTab === 'ai-agent'
-                  ? 'animated-gradient-btn text-white shadow-[0_0_22px_rgba(139,92,246,0.45)]'
-                  : 'text-slate-300 hover:bg-white/5 hover:text-white'
-              }`}
-            >
-              <Bot className="h-4 w-4 text-[#22D3EE]" aria-hidden="true" />
-              <span>
-                {isBn ? '১. বাংলা/Banglish AI এজেন্ট' : '1. Bangla/Banglish AI Agent'}
-              </span>
-            </button>
-
-            <button
-              role="tab"
-              type="button"
-              aria-selected={activeTab === 'healthcare'}
-              onClick={() => setActiveTab('healthcare')}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-all sm:text-sm ${
-                activeTab === 'healthcare'
-                  ? 'animated-gradient-btn text-white shadow-[0_0_22px_rgba(34,211,238,0.45)]'
-                  : 'text-slate-300 hover:bg-white/5 hover:text-white'
-              }`}
-            >
-              <Stethoscope className="h-4 w-4 text-[#22D3EE]" aria-hidden="true" />
-              <span>
-                {isBn ? '২. ক্লিনিক PDF ল্যাব রিপোর্ট' : '2. Clinic PDF Lab Suite'}
-              </span>
-            </button>
-
-            <button
-              role="tab"
-              type="button"
-              aria-selected={activeTab === 'kpi-dashboard'}
-              onClick={() => setActiveTab('kpi-dashboard')}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-all sm:text-sm ${
-                activeTab === 'kpi-dashboard'
-                  ? 'animated-gradient-btn text-white shadow-[0_0_22px_rgba(59,130,246,0.45)]'
-                  : 'text-slate-300 hover:bg-white/5 hover:text-white'
-              }`}
-            >
-              <BarChart3 className="h-4 w-4 text-[#C4B5FD]" aria-hidden="true" />
-              <span>
-                {isBn ? '৩. রিয়েল-টাইম KPI ড্যাশবোর্ড' : '3. Real-Time KPI Dashboard'}
-              </span>
-            </button>
-          </div>
         </RevealOnScroll>
 
-        {/* Interactive Console Container */}
-        <RevealOnScroll className="mt-10">
-          <div className="luminous-border-card rounded-3xl p-5 shadow-2xl sm:p-8 lg:p-10">
+        <div className="mt-16 grid items-start gap-5 lg:grid-cols-12 lg:gap-6">
+          <RevealOnScroll className="lg:col-span-4">
+            <div className="rounded-3xl border border-[#E6E0D6] bg-white p-6 shadow-[0_20px_55px_rgba(23,32,51,0.1)] sm:p-8">
+              <p className="text-xs font-semibold tracking-[0.12em] text-[#0E7490] uppercase">
+                {isBn ? 'TNVCORE প্ল্যাটফর্ম' : 'The TNVCore platform'}
+              </p>
+              <h3 className="mt-4 text-2xl font-semibold tracking-tight text-[#172033]">
+                {isBn
+                  ? 'বাস্তব কাজের প্রয়োজনেই তৈরি'
+                  : 'Designed for real operational work.'}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-[#526174]">
+                {isBn
+                  ? 'প্রতিটি মডিউল নির্দিষ্ট কাজ সহজ করে, আর আপনার টিমের দৈনন্দিন প্রক্রিয়ার সঙ্গে যুক্ত থাকে।'
+                  : 'Each module handles a focused job while fitting into the workflows your team already runs.'}
+              </p>
+
+              <div
+                role="tablist"
+                aria-label="Choose a product prototype"
+                className="mt-7 space-y-2"
+              >
+                {platformModules.map(({ Icon, tab, title, summary }) => (
+                  <button
+                    key={tab}
+                    role="tab"
+                    type="button"
+                    aria-selected={activeTab === tab}
+                    onClick={() => setActiveTab(tab)}
+                    className={`flex w-full gap-3 rounded-2xl border p-3.5 text-left transition-colors ${
+                      activeTab === tab
+                        ? 'border-[#B8D7D6] bg-[#F0F7F6]'
+                        : 'border-transparent hover:border-[#E6E0D6] hover:bg-[#FBF8F1]'
+                    }`}
+                  >
+                    <span
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+                        activeTab === tab
+                          ? 'bg-[#0E7490] text-white'
+                          : 'bg-[#E8F1F0] text-[#0E7490]'
+                      }`}
+                    >
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span>
+                      <span className="block text-sm font-semibold text-[#172033]">
+                        {title}
+                      </span>
+                      <span className="mt-1 block text-xs leading-relaxed text-[#687486]">
+                        {summary}
+                      </span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+
+              <p className="mt-7 rounded-2xl bg-[#F4F1EA] p-4 text-xs leading-relaxed text-[#687486]">
+                {isBn
+                  ? 'ইন্টারঅ্যাক্টিভ প্রোটোটাইপে নমুনা ডেটা ব্যবহার করা হয়েছে।'
+                  : 'This interactive prototype uses sample data for demonstration.'}
+              </p>
+            </div>
+          </RevealOnScroll>
+
+          <RevealOnScroll className="min-w-0 rounded-3xl border border-[#E2E5E3] bg-white p-3 shadow-[0_24px_70px_rgba(23,32,51,0.12)] sm:p-5 lg:col-span-8">
+            <div className="luminous-border-card rounded-3xl p-5 shadow-2xl sm:p-8 lg:p-10">
             {/* Top Window Bar */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
               <div className="flex items-center gap-2">
@@ -478,7 +523,7 @@ export function ProductShowcaseSection() {
                 </span>
               </div>
 
-              <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-[#C4B5FD]">
+              <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-[#B8C6D6]">
                 {isBn ? 'প্রোটোটাইপ সিমুলেশন' : 'Interactive Prototype'}
               </span>
             </div>
@@ -488,7 +533,7 @@ export function ProductShowcaseSection() {
               <div className="mt-7 grid grid-cols-1 gap-8 lg:grid-cols-12">
                 {/* Left 7 Cols: Simulated Omnichannel Chat */}
                 <div className="lg:col-span-7">
-                  <p className="text-xs font-bold tracking-wider text-[#22D3EE] uppercase">
+                  <p className="text-xs font-bold tracking-wider text-[#287E83] uppercase">
                     {isBn
                       ? 'যেকোনো একটি কাস্টমার মেসেজে ক্লিক করে লাইভ রিপ্লাই দেখুন:'
                       : 'Click a sample customer message to test instant AI handling:'}
@@ -503,7 +548,7 @@ export function ProductShowcaseSection() {
                         onClick={() => setSelectedScenarioIdx(idx)}
                         className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all ${
                           idx === selectedScenarioIdx
-                            ? 'border-[#22D3EE] bg-[#22D3EE]/15 text-white shadow-[0_0_16px_rgba(34,211,238,0.25)]'
+                            ? 'border-[#287E83] bg-[#287E83]/15 text-white shadow-[0_0_16px_rgba(40,126,131,0.25)]'
                             : 'border-white/10 bg-white/5 text-slate-300 hover:border-white/25 hover:text-white'
                         }`}
                       >
@@ -513,7 +558,7 @@ export function ProductShowcaseSection() {
                   </div>
 
                   {/* Chat Window */}
-                  <div className="mt-5 space-y-4 rounded-2xl border border-white/10 bg-[#050711] p-5">
+                  <div className="mt-5 space-y-4 rounded-2xl border border-white/10 bg-[#14283C] p-5">
                     <div className="flex items-center justify-between border-b border-white/10 pb-2.5 text-[11px] text-slate-400">
                       <span>Facebook Page &amp; WhatsApp Unified Inbox</span>
                       <span className="inline-flex items-center gap-1.5 text-emerald-400">
@@ -524,8 +569,8 @@ export function ProductShowcaseSection() {
 
                     {/* Customer Bubble */}
                     <div className="flex justify-end">
-                      <div className="max-w-md rounded-2xl rounded-tr-sm bg-[#3B82F6]/25 px-4 py-3 text-sm text-white">
-                        <p className="text-[10px] font-bold text-[#93C5FD] uppercase">
+                      <div className="max-w-md rounded-2xl rounded-tr-sm bg-[#526F8D]/25 px-4 py-3 text-sm text-white">
+                        <p className="text-[10px] font-bold text-[#B8C6D6] uppercase">
                           {isBn ? 'ক্রেতা (Customer)' : 'Customer'}
                         </p>
                         <p className="mt-1 leading-relaxed">{activeScenario.customerMsg}</p>
@@ -534,9 +579,9 @@ export function ProductShowcaseSection() {
 
                     {/* AI Agent Bubble */}
                     <div className="flex justify-start">
-                      <div className="max-w-md rounded-2xl rounded-tl-sm border border-[#8B5CF6]/40 bg-[#131136] px-4 py-3 text-sm text-slate-100">
+                      <div className="max-w-md rounded-2xl rounded-tl-sm border border-[#536A8A]/40 bg-[#223A52] px-4 py-3 text-sm text-slate-100">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[10px] font-bold text-[#22D3EE] uppercase">
+                          <span className="text-[10px] font-bold text-[#287E83] uppercase">
                             TNVCore AI Agent ({activeScenario.languageTag})
                           </span>
                           <span className="text-[10px] text-slate-400">0.8s</span>
@@ -550,16 +595,16 @@ export function ProductShowcaseSection() {
                 {/* Right 5 Cols: Automated Backend Actions */}
                 <div className="space-y-4 lg:col-span-5">
                   <GradientBorderCard className="p-5">
-                    <p className="text-xs font-bold tracking-wider text-[#C4B5FD] uppercase">
+                    <p className="text-xs font-bold tracking-wider text-[#B8C6D6] uppercase">
                       {isBn
                         ? 'ব্যাকএন্ড অটোমেশন অ্যাকশন (Zero Manual Entry)'
                         : 'Triggered Backend Actions (Zero Manual Entry)'}
                     </p>
 
                     <div className="mt-4 space-y-3 text-xs">
-                      <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#080B1A] p-3">
+                      <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#172B40] p-3">
                         <span className="flex items-center gap-2 text-slate-400">
-                          <Bot className="h-4 w-4 text-[#22D3EE]" aria-hidden="true" />
+                          <Bot className="h-4 w-4 text-[#287E83]" aria-hidden="true" />
                           <span>{isBn ? 'শনাক্তকৃত ইন্টেন্ট' : 'Detected Intent'}</span>
                         </span>
                         <span className="font-bold text-white">
@@ -567,17 +612,17 @@ export function ProductShowcaseSection() {
                         </span>
                       </div>
 
-                      <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#080B1A] p-3">
+                      <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#172B40] p-3">
                         <span className="flex items-center gap-2 text-slate-400">
-                          <Receipt className="h-4 w-4 text-[#8B5CF6]" aria-hidden="true" />
+                          <Receipt className="h-4 w-4 text-[#536A8A]" aria-hidden="true" />
                           <span>{isBn ? 'অটো ইনভয়েস' : 'Invoice Status'}</span>
                         </span>
-                        <span className="font-bold text-[#C4B5FD]">
+                        <span className="font-bold text-[#B8C6D6]">
                           {activeScenario.invoiceId} ({activeScenario.orderAmount})
                         </span>
                       </div>
 
-                      <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#080B1A] p-3">
+                      <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#172B40] p-3">
                         <span className="flex items-center gap-2 text-slate-400">
                           <Truck className="h-4 w-4 text-emerald-400" aria-hidden="true" />
                           <span>{isBn ? 'কুরিয়ার সিঙ্ক' : 'Courier Sync'}</span>
@@ -587,9 +632,9 @@ export function ProductShowcaseSection() {
                         </span>
                       </div>
 
-                      <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#080B1A] p-3">
+                      <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#172B40] p-3">
                         <span className="flex items-center gap-2 text-slate-400">
-                          <CheckCircle2 className="h-4 w-4 text-[#22D3EE]" aria-hidden="true" />
+                          <CheckCircle2 className="h-4 w-4 text-[#287E83]" aria-hidden="true" />
                           <span>{isBn ? 'ডাটাবেস ও শিট' : 'Inventory & Sheet'}</span>
                         </span>
                         <span className="font-bold text-slate-200">
@@ -608,7 +653,7 @@ export function ProductShowcaseSection() {
                 {/* Left 7 Cols: Digital Lab Report & Rx Card */}
                 <div className="lg:col-span-7">
                   <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-bold tracking-wider text-[#22D3EE] uppercase">
+                    <span className="text-xs font-bold tracking-wider text-[#287E83] uppercase">
                       {isBn ? 'স্যাম্পল রোগীর রিপোর্ট নির্বাচন করুন:' : 'Select Sample Patient Record:'}
                     </span>
                     <div className="flex gap-2">
@@ -619,7 +664,7 @@ export function ProductShowcaseSection() {
                           onClick={() => handleSwitchLabCase(idx)}
                           className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                             idx === selectedCaseIdx
-                              ? 'border-[#22D3EE] bg-[#22D3EE]/15 text-white'
+                              ? 'border-[#287E83] bg-[#287E83]/15 text-white'
                               : 'border-white/10 bg-white/5 text-slate-300 hover:text-white'
                           }`}
                         >
@@ -629,10 +674,10 @@ export function ProductShowcaseSection() {
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-white/15 bg-[#050711] p-5 sm:p-6">
+                  <div className="rounded-2xl border border-white/15 bg-[#14283C] p-5 sm:p-6">
                     <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/10 pb-4">
                       <div>
-                        <p className="text-xs font-bold text-[#22D3EE]">
+                        <p className="text-xs font-bold text-[#287E83]">
                           {activeLabCase.patientId} · {activeLabCase.ageGender}
                         </p>
                         <h3 className="mt-0.5 text-lg font-bold text-white">
@@ -699,7 +744,7 @@ export function ProductShowcaseSection() {
                     </div>
 
                     <div className="mt-4 flex items-center gap-2 rounded-xl bg-white/[0.04] px-3 py-2 text-[11px] text-slate-300">
-                      <ShieldCheck className="h-4 w-4 shrink-0 text-[#22D3EE]" aria-hidden="true" />
+                      <ShieldCheck className="h-4 w-4 shrink-0 text-[#287E83]" aria-hidden="true" />
                       <span>{activeLabCase.rxNote}</span>
                     </div>
                   </div>
@@ -709,7 +754,7 @@ export function ProductShowcaseSection() {
                 <div className="lg:col-span-5">
                   <GradientBorderCard className="flex h-full flex-col justify-between p-6">
                     <div>
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#22D3EE]/15 px-3 py-1 text-[11px] font-bold text-[#22D3EE] uppercase">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#287E83]/15 px-3 py-1 text-[11px] font-bold text-[#287E83] uppercase">
                         <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>
                           {isBn ? 'অটোমেটেড রিপোর্ট ডেলিভারি' : 'Automated Report Dispatch'}
@@ -728,7 +773,7 @@ export function ProductShowcaseSection() {
                           : 'Once approved by the registered physician, the suite generates an encrypted PDF and dispatches it via WhatsApp and email with full audit logging.'}
                       </p>
 
-                      <div className="mt-5 space-y-2.5 rounded-xl border border-white/10 bg-[#080B1A] p-4 text-xs">
+                      <div className="mt-5 space-y-2.5 rounded-xl border border-white/10 bg-[#172B40] p-4 text-xs">
                         <div className="flex justify-between">
                           <span className="text-slate-400">
                             {isBn ? 'রোগীর সম্মতি (Consent):' : 'Patient Digital Consent:'}
@@ -739,7 +784,7 @@ export function ProductShowcaseSection() {
                           <span className="text-slate-400">
                             {isBn ? 'সুরক্ষা স্তর:' : 'Security Layer:'}
                           </span>
-                          <span className="font-bold text-[#C4B5FD]">RBAC + AES-256</span>
+                          <span className="font-bold text-[#B8C6D6]">RBAC + AES-256</span>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-slate-400">
@@ -755,7 +800,7 @@ export function ProductShowcaseSection() {
                         type="button"
                         onClick={handleDispatchPdf}
                         disabled={dispatchState === 'sending'}
-                        className="animated-gradient-btn inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-xs font-bold tracking-wide text-white uppercase shadow-[0_0_24px_rgba(34,211,238,0.4)] transition-all hover:-translate-y-0.5 disabled:opacity-60"
+                        className="animated-gradient-btn inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-xs font-bold tracking-wide text-white uppercase shadow-[0_0_24px_rgba(40,126,131,0.4)] transition-all hover:-translate-y-0.5 disabled:opacity-60"
                       >
                         {dispatchState === 'sending' ? (
                           <>
@@ -805,11 +850,11 @@ export function ProductShowcaseSection() {
                 {/* Filter Bar */}
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2 text-xs text-slate-300">
-                    <Clock className="h-4 w-4 text-[#22D3EE]" aria-hidden="true" />
+                    <Clock className="h-4 w-4 text-[#287E83]" aria-hidden="true" />
                     <span>{currentKpi.reconciledCount}</span>
                   </div>
 
-                  <div className="inline-flex rounded-xl border border-white/15 bg-[#050711] p-1">
+                  <div className="inline-flex rounded-xl border border-white/15 bg-[#14283C] p-1">
                     {(['week', 'month', 'quarter'] as KpiPeriod[]).map((period) => (
                       <button
                         key={period}
@@ -817,7 +862,7 @@ export function ProductShowcaseSection() {
                         onClick={() => setKpiPeriod(period)}
                         className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
                           kpiPeriod === period
-                            ? 'bg-[#8B5CF6] text-white'
+                            ? 'bg-[#536A8A] text-white'
                             : 'text-slate-400 hover:text-white'
                         }`}
                       >
@@ -831,7 +876,7 @@ export function ProductShowcaseSection() {
 
                 {/* 3 KPI Summary Cards */}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                  <div className="rounded-2xl border border-white/10 bg-[#050711] p-5">
+                  <div className="rounded-2xl border border-white/10 bg-[#14283C] p-5">
                     <p className="text-xs font-semibold text-slate-400">
                       {isBn ? 'মোট বিক্রয় (Gross Revenue)' : 'Gross Revenue'}
                     </p>
@@ -846,26 +891,26 @@ export function ProductShowcaseSection() {
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-white/10 bg-[#050711] p-5">
+                  <div className="rounded-2xl border border-white/10 bg-[#14283C] p-5">
                     <p className="text-xs font-semibold text-slate-400">
                       {isBn ? 'নিট মুনাফা (Net Profit)' : 'Net Profit & Margin'}
                     </p>
                     <div className="mt-2 flex items-baseline justify-between">
-                      <span className="text-2xl font-extrabold text-[#22D3EE] sm:text-3xl">
+                      <span className="text-2xl font-extrabold text-[#287E83] sm:text-3xl">
                         {currentKpi.netProfit}
                       </span>
-                      <span className="rounded-full bg-[#22D3EE]/15 px-2.5 py-0.5 text-xs font-bold text-[#22D3EE]">
+                      <span className="rounded-full bg-[#287E83]/15 px-2.5 py-0.5 text-xs font-bold text-[#287E83]">
                         {currentKpi.profitMargin}
                       </span>
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-white/10 bg-[#050711] p-5">
+                  <div className="rounded-2xl border border-white/10 bg-[#14283C] p-5">
                     <p className="text-xs font-semibold text-slate-400">
                       {isBn ? 'নিট ক্যাশ-ফ্লো (Operating Cash Flow)' : 'Operating Cash Flow'}
                     </p>
                     <div className="mt-2 flex items-baseline justify-between">
-                      <span className="text-2xl font-extrabold text-[#C4B5FD] sm:text-3xl">
+                      <span className="text-2xl font-extrabold text-[#B8C6D6] sm:text-3xl">
                         {currentKpi.cashFlow}
                       </span>
                       <span className="text-xs font-semibold text-slate-400">
@@ -876,7 +921,7 @@ export function ProductShowcaseSection() {
                 </div>
 
                 {/* Visual Revenue vs Expense Bar Chart */}
-                <div className="rounded-2xl border border-white/10 bg-[#050711] p-5 sm:p-6">
+                <div className="rounded-2xl border border-white/10 bg-[#14283C] p-5 sm:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="text-xs font-bold tracking-wider text-white uppercase">
                       {isBn
@@ -885,11 +930,11 @@ export function ProductShowcaseSection() {
                     </p>
                     <div className="flex items-center gap-4 text-[11px] text-slate-300">
                       <span className="flex items-center gap-1.5">
-                        <span className="h-2.5 w-2.5 rounded-sm bg-linear-to-t from-[#3B82F6] to-[#22D3EE]" />
+                        <span className="h-2.5 w-2.5 rounded-sm bg-linear-to-t from-[#526F8D] to-[#287E83]" />
                         <span>{isBn ? 'বিক্রয় (Revenue)' : 'Revenue'}</span>
                       </span>
                       <span className="flex items-center gap-1.5">
-                        <span className="h-2.5 w-2.5 rounded-sm bg-[#8B5CF6]/70" />
+                        <span className="h-2.5 w-2.5 rounded-sm bg-[#536A8A]/70" />
                         <span>{isBn ? 'ব্যয় (Expense)' : 'Expense'}</span>
                       </span>
                     </div>
@@ -901,17 +946,17 @@ export function ProductShowcaseSection() {
                         key={bar.label}
                         className="group flex h-full flex-col items-center justify-end"
                       >
-                        <span className="mb-1.5 text-[10px] font-bold text-[#22D3EE] opacity-85 transition-opacity group-hover:opacity-100">
+                        <span className="mb-1.5 text-[10px] font-bold text-[#287E83] opacity-85 transition-opacity group-hover:opacity-100">
                           {bar.valueLabel}
                         </span>
                         <div className="flex h-32 w-full max-w-[44px] items-end justify-center gap-1">
                           <div
                             style={{ height: `${bar.revenuePct}%` }}
-                            className="w-1/2 rounded-t-md bg-linear-to-t from-[#3B82F6] to-[#22D3EE] transition-all duration-500"
+                            className="w-1/2 rounded-t-md bg-linear-to-t from-[#526F8D] to-[#287E83] transition-all duration-500"
                           />
                           <div
                             style={{ height: `${bar.expensePct}%` }}
-                            className="w-1/2 rounded-t-md bg-[#8B5CF6]/65 transition-all duration-500"
+                            className="w-1/2 rounded-t-md bg-[#536A8A]/65 transition-all duration-500"
                           />
                         </div>
                         <span className="mt-2 text-[11px] font-semibold text-slate-400">
@@ -924,7 +969,8 @@ export function ProductShowcaseSection() {
               </div>
             )}
           </div>
-        </RevealOnScroll>
+          </RevealOnScroll>
+        </div>
       </div>
     </section>
   );

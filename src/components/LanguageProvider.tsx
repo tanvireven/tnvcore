@@ -1,6 +1,11 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useSyncExternalStore,
+} from 'react';
 import { translations, type Lang } from '@/config/translations';
 
 interface LanguageContextValue {
@@ -13,6 +18,63 @@ interface LanguageContextValue {
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 const STORAGE_KEY = 'tnvcore_lang';
+const LANGUAGE_CHANGE_EVENT = 'tnvcore-language-change';
+
+let currentLang: Lang = 'en';
+let manualPreferenceRevision = 0;
+
+function getStoredLang(): Lang | null {
+  if (typeof window === 'undefined') return null;
+
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    return saved === 'en' || saved === 'bn' ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
+function getLanguageSnapshot(): Lang {
+  return getStoredLang() ?? currentLang;
+}
+
+function getServerLanguageSnapshot(): Lang {
+  return 'en';
+}
+
+function subscribeToLanguageChanges(listener: () => void) {
+  const notify = () => {
+    document.documentElement.lang = getLanguageSnapshot();
+    listener();
+  };
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === STORAGE_KEY || event.key === null) notify();
+  };
+
+  window.addEventListener('storage', handleStorage);
+  window.addEventListener(LANGUAGE_CHANGE_EVENT, notify);
+
+  return () => {
+    window.removeEventListener('storage', handleStorage);
+    window.removeEventListener(LANGUAGE_CHANGE_EVENT, notify);
+  };
+}
+
+function publishLanguage(next: Lang, persist: boolean) {
+  currentLang = next;
+
+  if (persist) {
+    manualPreferenceRevision += 1;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // Keep the in-memory preference when storage is unavailable.
+    }
+  }
+
+  document.documentElement.lang = next;
+  window.dispatchEvent(new Event(LANGUAGE_CHANGE_EVENT));
+}
 
 function detectLocalLang(): Lang {
   try {
@@ -25,45 +87,36 @@ function detectLocalLang(): Lang {
 }
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Lang>('en');
+  const lang = useSyncExternalStore(
+    subscribeToLanguageChanges,
+    getLanguageSnapshot,
+    getServerLanguageSnapshot
+  );
 
   useEffect(() => {
-    // 1. Respect manual user preference if previously selected
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved === 'en' || saved === 'bn') {
-        setLangState(saved);
-        document.documentElement.lang = saved;
-        return;
-      }
-    } catch {
-      // Ignore storage errors in restricted/private browsing modes
+    const revisionAtStart = manualPreferenceRevision;
+    if (getStoredLang()) {
+      document.documentElement.lang = getLanguageSnapshot();
+      return;
     }
 
-    // 2. Detect country via Vercel geo header (/api/geo)
     let cancelled = false;
 
     fetch('/api/geo')
       .then((res) => (res.ok ? res.json() : null))
       .then((data: { defaultLang?: Lang | null } | null) => {
-        if (cancelled) return;
+        if (cancelled || revisionAtStart !== manualPreferenceRevision) return;
 
         if (data?.defaultLang === 'bn' || data?.defaultLang === 'en') {
-          setLangState(data.defaultLang);
-          document.documentElement.lang = data.defaultLang;
+          publishLanguage(data.defaultLang, false);
           return;
         }
 
-        // 3. Localhost fallback: detect Bangladesh timezone or Bangla browser language
-        const detected = detectLocalLang();
-        setLangState(detected);
-        document.documentElement.lang = detected;
+        publishLanguage(detectLocalLang(), false);
       })
       .catch(() => {
-        if (cancelled) return;
-        const detected = detectLocalLang();
-        setLangState(detected);
-        document.documentElement.lang = detected;
+        if (cancelled || revisionAtStart !== manualPreferenceRevision) return;
+        publishLanguage(detectLocalLang(), false);
       });
 
     return () => {
@@ -72,13 +125,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const setLang = (next: Lang) => {
-    setLangState(next);
-    document.documentElement.lang = next;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      // Ignore storage errors
-    }
+    publishLanguage(next, true);
   };
 
   const toggleLang = () => {

@@ -19,7 +19,8 @@ export const contactFormSchema = z.object({
   email: z
     .string()
     .trim()
-    .email('Please enter a valid work email address.'),
+    .email('Please enter a valid work email address.')
+    .max(254, 'Email must be 254 characters or fewer.'),
   company: z
     .string()
     .trim()
@@ -34,6 +35,7 @@ export const contactFormSchema = z.object({
     .trim()
     .min(20, 'Please share a brief overview (at least 20 characters) of the workflow or tasks you want to improve.')
     .max(2000, 'Description must be 2,000 characters or fewer.'),
+  website: z.string().max(0, 'Leave this field empty.').optional(),
 });
 
 export type ContactFormValues = z.infer<typeof contactFormSchema>;

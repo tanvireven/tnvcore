@@ -118,14 +118,14 @@ export function FAQSection() {
   return (
     <section
       id="faq"
-      className="scroll-mt-20 relative overflow-hidden bg-[#080B1A] py-24 sm:py-28"
+      className="scroll-mt-20 relative overflow-hidden bg-[#EEF6FA] py-24 sm:py-28"
     >
       <div className="relative z-10 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <RevealOnScroll className="text-center">
-          <span className="inline-flex items-center rounded-full border border-[#22D3EE]/35 bg-[#22D3EE]/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#22D3EE] uppercase">
+          <span className="inline-flex items-center rounded-full border border-[#287E83]/35 bg-[#287E83]/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#287E83] uppercase">
             {currentFaq.eyebrow}
           </span>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#1F2A44] sm:text-4xl">
             {currentFaq.headline}
           </h2>
         </RevealOnScroll>
@@ -138,7 +138,7 @@ export function FAQSection() {
                 <div
                   className={`rounded-2xl border transition-colors duration-300 ${
                     isOpen
-                      ? 'border-[#8B5CF6]/60 bg-[#131136]/80 shadow-[0_0_30px_rgba(139,92,246,0.18)]'
+                      ? 'border-[#536A8A]/60 bg-[#223A52]/80 shadow-[0_0_30px_rgba(83,106,138,0.18)]'
                       : 'border-white/10 bg-white/3 hover:border-white/20'
                   }`}
                 >
@@ -149,11 +149,11 @@ export function FAQSection() {
                       aria-controls={`faq-panel-${item.id}`}
                       id={`faq-trigger-${item.id}`}
                       onClick={() => toggleItem(idx)}
-                      className="flex w-full items-center justify-between gap-4 rounded-2xl px-6 py-5 text-left text-base font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
+                      className="flex w-full items-center justify-between gap-4 rounded-2xl px-6 py-5 text-left text-base font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#287E83]"
                     >
                       <span
                         className={
-                          isOpen ? 'animated-gradient-text' : 'text-white'
+                          isOpen ? 'text-white' : 'text-[#1F2A44]'
                         }
                       >
                         {item.question}
@@ -161,7 +161,7 @@ export function FAQSection() {
                       <ChevronDown
                         className={`h-5 w-5 shrink-0 transition-transform duration-300 ${
                           isOpen
-                            ? 'rotate-180 text-[#22D3EE]'
+                            ? 'rotate-180 text-[#287E83]'
                             : 'text-slate-400'
                         }`}
                         aria-hidden="true"

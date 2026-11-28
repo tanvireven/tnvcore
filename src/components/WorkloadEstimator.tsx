@@ -15,6 +15,7 @@ import {
   RevealOnScroll,
   GradientBorderCard,
 } from '@/components/ui/AnimatedBackgrounds';
+import type { ContactFormValues } from '@/lib/validations/contact';
 
 export interface EstimableTask {
   id: string;
@@ -32,7 +33,7 @@ const ESTIMABLE_TASKS: EstimableTask[] = [
     category: 'CRM & Lead Ops',
     baseWeeklyHours: 4,
     automationApproach: 'Webhook form-to-CRM sync + deduplication rules',
-    accentColor: '#22D3EE',
+    accentColor: '#287E83',
   },
   {
     id: 'recurring-kpi-reports',
@@ -40,7 +41,7 @@ const ESTIMABLE_TASKS: EstimableTask[] = [
     category: 'Reporting & BI',
     baseWeeklyHours: 5,
     automationApproach: 'Automated Sheets/Excel data pulls + VA verification',
-    accentColor: '#8B5CF6',
+    accentColor: '#536A8A',
   },
   {
     id: 'inbox-task-triage',
@@ -48,7 +49,7 @@ const ESTIMABLE_TASKS: EstimableTask[] = [
     category: 'Managed VA + AI',
     baseWeeklyHours: 4,
     automationApproach: 'AI-assisted classification + human task assignment',
-    accentColor: '#EC4899',
+    accentColor: '#2563EB',
   },
   {
     id: 'client-onboarding-docs',
@@ -56,7 +57,7 @@ const ESTIMABLE_TASKS: EstimableTask[] = [
     category: 'Workflow Automation',
     baseWeeklyHours: 3,
     automationApproach: 'Automated workspace provisioning + document prep',
-    accentColor: '#3B82F6',
+    accentColor: '#526F8D',
   },
   {
     id: 'spreadsheet-cleanup',
@@ -64,7 +65,7 @@ const ESTIMABLE_TASKS: EstimableTask[] = [
     category: 'Data Operations',
     baseWeeklyHours: 4,
     automationApproach: 'Scheduled validation scripts + managed VA cleanup',
-    accentColor: '#22D3EE',
+    accentColor: '#287E83',
   },
   {
     id: 'pipeline-followup-tracking',
@@ -72,7 +73,7 @@ const ESTIMABLE_TASKS: EstimableTask[] = [
     category: 'CRM & Lead Ops',
     baseWeeklyHours: 3,
     automationApproach: 'Automated stage SLA alerts + weekly pipeline audit',
-    accentColor: '#8B5CF6',
+    accentColor: '#536A8A',
   },
 ];
 
@@ -83,7 +84,20 @@ const TEAM_SCALES = [
 ] as const;
 
 interface WorkloadEstimatorProps {
-  onApplyRecommendation: (serviceOption: string, summaryNote: string) => void;
+  onApplyRecommendation: (
+    serviceOption: ContactFormValues['service'],
+    summaryNote: string
+  ) => void;
+}
+
+interface WorkloadCalculation {
+  chosenTasks: EstimableTask[];
+  scaledWeeklyHours: number;
+  scaledMonthlyHours: number;
+  recommendedTier: ContactFormValues['service'];
+  tierBadge: string;
+  tierPriceNote: string;
+  rationale: string;
 }
 
 export function WorkloadEstimator({
@@ -110,7 +124,7 @@ export function WorkloadEstimator({
     setTeamScaleId('small');
   };
 
-  const calculation = useMemo(() => {
+  const calculation = useMemo<WorkloadCalculation>(() => {
     const chosenTasks = ESTIMABLE_TASKS.filter((t) =>
       selectedTaskIds.includes(t.id)
     );
@@ -191,7 +205,7 @@ export function WorkloadEstimator({
   return (
     <section
       id="estimator"
-      className="scroll-mt-20 relative overflow-hidden bg-gradient-to-b from-[#080B1A] via-[#121036] to-[#050713] py-24 sm:py-28"
+      className="scroll-mt-20 relative overflow-hidden bg-gradient-to-b from-[#172B40] via-[#20364C] to-[#12263A] py-24 sm:py-28"
     >
       <div
         aria-hidden="true"
@@ -200,7 +214,7 @@ export function WorkloadEstimator({
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealOnScroll className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#22D3EE]/35 bg-[#22D3EE]/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#22D3EE] uppercase">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#287E83]/35 bg-[#287E83]/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#287E83] uppercase">
             <Calculator className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Interactive Workload &amp; Scope Estimator</span>
           </span>
@@ -216,10 +230,10 @@ export function WorkloadEstimator({
           {/* Left Column: Task Toggles & Team Size Selector */}
           <RevealOnScroll className="lg:col-span-7 space-y-6">
             {/* Step 1: Team Size Multiplier */}
-            <div className="rounded-2xl border border-white/10 bg-[#080B1A]/85 p-5 backdrop-blur-xl">
+            <div className="rounded-2xl border border-white/10 bg-[#172B40]/85 p-5 backdrop-blur-xl">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="flex items-center gap-2 text-xs font-bold tracking-wider text-[#C4B5FD] uppercase">
-                  <Users className="h-4 w-4 text-[#8B5CF6]" aria-hidden="true" />
+                <span className="flex items-center gap-2 text-xs font-bold tracking-wider text-[#B8C6D6] uppercase">
+                  <Users className="h-4 w-4 text-[#536A8A]" aria-hidden="true" />
                   <span>1. Select Your Operational Volume / Team Scale</span>
                 </span>
                 <button
@@ -246,9 +260,9 @@ export function WorkloadEstimator({
                       role="radio"
                       aria-checked={active}
                       onClick={() => setTeamScaleId(scale.id)}
-                      className={`rounded-xl border px-3.5 py-2.5 text-left text-xs font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE] ${
+                      className={`rounded-xl border px-3.5 py-2.5 text-left text-xs font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#287E83] ${
                         active
-                          ? 'border-[#22D3EE] bg-[#22D3EE]/15 text-white shadow-[0_0_20px_rgba(34,211,238,0.2)]'
+                          ? 'border-[#287E83] bg-[#287E83]/15 text-white shadow-[0_0_20px_rgba(40,126,131,0.2)]'
                           : 'border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/25 hover:text-white'
                       }`}
                     >
@@ -260,8 +274,8 @@ export function WorkloadEstimator({
             </div>
 
             {/* Step 2: Repetitive Task Checkboxes */}
-            <div className="rounded-2xl border border-white/10 bg-[#080B1A]/85 p-5 backdrop-blur-xl">
-              <p className="text-xs font-bold tracking-wider text-[#22D3EE] uppercase">
+            <div className="rounded-2xl border border-white/10 bg-[#172B40]/85 p-5 backdrop-blur-xl">
+              <p className="text-xs font-bold tracking-wider text-[#287E83] uppercase">
                 2. Toggle Repetitive Tasks Slowing Your Team Down
               </p>
 
@@ -279,9 +293,9 @@ export function WorkloadEstimator({
                       role="checkbox"
                       aria-checked={isChecked}
                       onClick={() => toggleTask(task.id)}
-                      className={`group flex flex-col justify-between rounded-2xl border p-4 text-left transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE] ${
+                      className={`group flex flex-col justify-between rounded-2xl border p-4 text-left transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#287E83] ${
                         isChecked
-                          ? 'border-[#8B5CF6] bg-[#131136]/95 shadow-[0_0_25px_rgba(139,92,246,0.22)]'
+                          ? 'border-[#536A8A] bg-[#223A52]/95 shadow-[0_0_25px_rgba(83,106,138,0.22)]'
                           : 'border-white/10 bg-white/[0.02] hover:border-white/25 hover:bg-white/[0.05]'
                       }`}
                     >
@@ -293,7 +307,7 @@ export function WorkloadEstimator({
                           <span
                             className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
                               isChecked
-                                ? 'border-[#22D3EE] bg-[#22D3EE] text-[#080B1A]'
+                                ? 'border-[#287E83] bg-[#287E83] text-[#172B40]'
                                 : 'border-white/20 bg-transparent'
                             }`}
                           >
@@ -313,7 +327,7 @@ export function WorkloadEstimator({
 
                       <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-2.5 text-[11px]">
                         <span className="text-slate-400">Typical manual load:</span>
-                        <span className="font-bold text-[#22D3EE]">
+                        <span className="font-bold text-[#287E83]">
                           ~{adjustedHrs} hrs/wk
                         </span>
                       </div>
@@ -328,7 +342,7 @@ export function WorkloadEstimator({
           <RevealOnScroll delayMs={140} className="lg:col-span-5">
             <GradientBorderCard className="p-6 sm:p-8">
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                <span className="inline-flex items-center gap-2 text-xs font-bold tracking-wider text-[#22D3EE] uppercase">
+                <span className="inline-flex items-center gap-2 text-xs font-bold tracking-wider text-[#287E83] uppercase">
                   <Sparkles className="h-4 w-4" aria-hidden="true" />
                   <span>Live Scope Estimate</span>
                 </span>
@@ -340,16 +354,16 @@ export function WorkloadEstimator({
               {/* Hours Counter Display */}
               <div
                 aria-live="polite"
-                className="mt-6 grid grid-cols-2 gap-4 rounded-2xl border border-white/10 bg-[#050711]/90 p-5"
+                className="mt-6 grid grid-cols-2 gap-4 rounded-2xl border border-white/10 bg-[#14283C]/90 p-5"
               >
                 <div>
                   <div className="flex items-center gap-1.5 text-xs text-slate-400">
-                    <Clock className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
+                    <Clock className="h-3.5 w-3.5 text-[#287E83]" aria-hidden="true" />
                     <span>Weekly Manual Load</span>
                   </div>
                   <p className="mt-2 text-3xl font-extrabold text-white sm:text-4xl">
                     ~{calculation.scaledWeeklyHours}{' '}
-                    <span className="text-base font-semibold text-[#22D3EE]">
+                    <span className="text-base font-semibold text-[#287E83]">
                       hrs/wk
                     </span>
                   </p>
@@ -357,12 +371,12 @@ export function WorkloadEstimator({
 
                 <div className="border-l border-white/10 pl-4">
                   <div className="flex items-center gap-1.5 text-xs text-slate-400">
-                    <Layers className="h-3.5 w-3.5 text-[#EC4899]" aria-hidden="true" />
+                    <Layers className="h-3.5 w-3.5 text-[#2563EB]" aria-hidden="true" />
                     <span>Monthly Manual Load</span>
                   </div>
                   <p className="mt-2 text-3xl font-extrabold text-white sm:text-4xl">
                     ~{calculation.scaledMonthlyHours}{' '}
-                    <span className="text-base font-semibold text-[#F472B6]">
+                    <span className="text-base font-semibold text-[#7DD3FC]">
                       hrs/mo
                     </span>
                   </p>
@@ -370,12 +384,12 @@ export function WorkloadEstimator({
               </div>
 
               {/* Recommended TNVCore Architecture */}
-              <div className="mt-6 rounded-2xl border border-[#8B5CF6]/40 bg-[#131136]/80 p-5">
+              <div className="mt-6 rounded-2xl border border-[#536A8A]/40 bg-[#223A52]/80 p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-extrabold tracking-wider text-[#C4B5FD] uppercase">
+                  <span className="text-xs font-extrabold tracking-wider text-[#B8C6D6] uppercase">
                     {calculation.tierBadge}
                   </span>
-                  <span className="rounded-full bg-[#22D3EE]/15 px-2.5 py-0.5 text-xs font-bold text-[#22D3EE]">
+                  <span className="rounded-full bg-[#287E83]/15 px-2.5 py-0.5 text-xs font-bold text-[#287E83]">
                     {calculation.tierPriceNote}
                   </span>
                 </div>
@@ -396,7 +410,7 @@ export function WorkloadEstimator({
                           className="flex items-start gap-2 text-xs text-slate-200"
                         >
                           <Check
-                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#22D3EE]"
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#287E83]"
                             aria-hidden="true"
                           />
                           <span>
@@ -416,7 +430,7 @@ export function WorkloadEstimator({
                   type="button"
                   disabled={calculation.chosenTasks.length === 0}
                   onClick={handleSendToContactForm}
-                  className="animated-gradient-btn group inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-4 text-sm font-semibold text-white shadow-[0_0_28px_rgba(139,92,246,0.45)] transition-all hover:-translate-y-0.5 hover:shadow-[0_0_38px_rgba(34,211,238,0.7)] disabled:opacity-40 disabled:pointer-events-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
+                  className="animated-gradient-btn group inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-4 text-sm font-semibold text-white shadow-[0_0_28px_rgba(83,106,138,0.45)] transition-all hover:-translate-y-0.5 hover:shadow-[0_0_38px_rgba(40,126,131,0.7)] disabled:opacity-40 disabled:pointer-events-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#287E83]"
                 >
                   <span>Scope This Workflow in Inquiry Form</span>
                   <ArrowRight

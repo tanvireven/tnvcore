@@ -33,7 +33,7 @@ export function InteractivePointerGlow() {
       className="pointer-events-none fixed top-0 left-0 z-10 hidden h-130 w-130 rounded-full opacity-35 blur-[110px] transition-transform duration-300 ease-out lg:block"
       style={{
         background:
-          'radial-gradient(circle, rgba(139,92,246,0.32) 0%, rgba(34,211,238,0.2) 45%, transparent 70%)',
+          'radial-gradient(circle, rgba(83,106,138,0.32) 0%, rgba(40,126,131,0.2) 45%, transparent 70%)',
       }}
     />
   );
@@ -59,7 +59,7 @@ export function AnimatedAurora({
           className="animate-pulse-glow absolute bottom-0 left-1/3 h-90 w-135 rounded-full blur-[110px]"
           style={{
             background:
-              'radial-gradient(circle, rgba(236,72,153,0.28) 0%, rgba(59,130,246,0.22) 60%, transparent 100%)',
+              'radial-gradient(circle, rgba(37,99,235,0.28) 0%, rgba(82,111,141,0.22) 60%, transparent 100%)',
           }}
         />
       )}
@@ -68,7 +68,7 @@ export function AnimatedAurora({
           className="animate-pulse-glow absolute top-1/2 left-1/2 h-110 w-180 -translate-x-1/2 -translate-y-1/2 rounded-full blur-[120px]"
           style={{
             background:
-              'radial-gradient(circle, rgba(34,211,238,0.34) 0%, rgba(139,92,246,0.38) 50%, rgba(236,72,153,0.25) 85%, transparent 100%)',
+              'radial-gradient(circle, rgba(40,126,131,0.34) 0%, rgba(83,106,138,0.38) 50%, rgba(37,99,235,0.25) 85%, transparent 100%)',
           }}
         />
       )}
@@ -99,7 +99,7 @@ export function ParticleField({ density = 28 }: { density?: number }) {
     let height = (canvas.height = canvas.offsetHeight);
 
     const count = window.innerWidth < 768 ? Math.min(12, density) : density;
-    const palette = ['#8B5CF6', '#3B82F6', '#22D3EE', '#EC4899'];
+    const palette = ['#536A8A', '#526F8D', '#287E83', '#2563EB'];
 
     const particles = Array.from({ length: count }, (_, i) => ({
       x: Math.random() * width,
@@ -146,7 +146,7 @@ export function ParticleField({ density = 28 }: { density?: number }) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = '#60A5FA';
+            ctx.strokeStyle = '#8EA4BA';
             ctx.globalAlpha = (1 - dist / 135) * 0.16;
             ctx.lineWidth = 0.8;
             ctx.stroke();
@@ -236,7 +236,7 @@ export function RevealOnScroll({
 export function GradientBorderCard({
   children,
   className = '',
-  glowColor = 'rgba(139, 92, 246, 0.22)',
+  glowColor = 'rgba(83, 106, 138, 0.22)',
 }: {
   children: React.ReactNode;
   className?: string;

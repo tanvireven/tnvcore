@@ -92,23 +92,23 @@ export function LegalDocumentLayout({
   }, [effectiveDate, lastUpdatedDate, activeSections]);
 
   return (
-    <div id="top" className="min-h-screen bg-[#080B1A] text-[#F8FAFC]">
+    <div id="top" className="min-h-screen bg-[#172B40] text-[#F8FAFC]">
       <Navbar />
 
       {/* Restrained Atmospheric Header */}
-      <header className="relative overflow-hidden border-b border-white/10 bg-gradient-to-b from-[#111338] via-[#0B0F26] to-[#080B1A] pt-12 pb-14">
+      <header className="relative overflow-hidden border-b border-white/10 bg-gradient-to-b from-[#20364C] via-[#0B0F26] to-[#172B40] pt-12 pb-14">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/3 h-72 w-[520px] rounded-full bg-gradient-to-r from-[#8B5CF6]/20 via-[#3B82F6]/20 to-[#22D3EE]/20 blur-[100px]"
+          className="pointer-events-none absolute -top-24 left-1/3 h-72 w-[520px] rounded-full bg-gradient-to-r from-[#536A8A]/20 via-[#526F8D]/20 to-[#287E83]/20 blur-[100px]"
         />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-3.5 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-[#22D3EE]/50 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-3.5 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-[#287E83]/50 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#287E83]"
             >
-              <ArrowLeft className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
+              <ArrowLeft className="h-3.5 w-3.5 text-[#287E83]" aria-hidden="true" />
               <span>
                 {isBn ? 'TNVCore হোম পেজে ফিরে যান' : 'Back to TNVCore Home'}
               </span>
@@ -116,7 +116,7 @@ export function LegalDocumentLayout({
 
             <Link
               href={alternateLinkHref}
-              className="inline-flex items-center gap-2 rounded-xl border border-[#8B5CF6]/40 bg-[#8B5CF6]/15 px-3.5 py-2 text-xs font-semibold text-[#C4B5FD] transition-colors hover:border-[#22D3EE] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#536A8A]/40 bg-[#536A8A]/15 px-3.5 py-2 text-xs font-semibold text-[#B8C6D6] transition-colors hover:border-[#287E83] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#287E83]"
             >
               <Scale className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{activeAlternateLabel}</span>
@@ -124,7 +124,7 @@ export function LegalDocumentLayout({
           </div>
 
           <div className="mt-8 max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#22D3EE]/35 bg-[#22D3EE]/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#22D3EE] uppercase">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#287E83]/35 bg-[#287E83]/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#287E83] uppercase">
               <FileText className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{activeBadge}</span>
             </span>
@@ -137,7 +137,7 @@ export function LegalDocumentLayout({
             </p>
 
             {/* Effective & Last Updated Metadata */}
-            <dl className="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-white/10 bg-[#050711]/80 p-4 text-xs sm:grid-cols-2">
+            <dl className="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-white/10 bg-[#14283C]/80 p-4 text-xs sm:grid-cols-2">
               <div>
                 <dt className="font-semibold tracking-wider text-slate-400 uppercase">
                   {isBn ? 'কার্যকর তারিখ (Effective Date)' : 'Effective Date'}
@@ -195,7 +195,7 @@ export function LegalDocumentLayout({
               aria-label={isBn ? 'সূচিপত্র' : 'Table of Contents'}
               className="rounded-2xl border border-white/10 bg-[#0B0F26]/90 p-5 backdrop-blur-md lg:sticky lg:top-24"
             >
-              <div className="flex items-center gap-2 border-b border-white/10 pb-3 text-xs font-bold tracking-wider text-[#22D3EE] uppercase">
+              <div className="flex items-center gap-2 border-b border-white/10 pb-3 text-xs font-bold tracking-wider text-[#287E83] uppercase">
                 <List className="h-4 w-4" aria-hidden="true" />
                 <span>{isBn ? 'সূচিপত্র' : 'Table of Contents'}</span>
               </div>
@@ -205,9 +205,9 @@ export function LegalDocumentLayout({
                   <li key={sec.id}>
                     <a
                       href={`#${sec.id}`}
-                      className="group flex items-start gap-2.5 rounded-lg px-2.5 py-1.5 text-slate-300 transition-colors hover:bg-white/[0.06] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
+                      className="group flex items-start gap-2.5 rounded-lg px-2.5 py-1.5 text-slate-300 transition-colors hover:bg-white/[0.06] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#287E83]"
                     >
-                      <span className="font-mono text-[11px] font-bold text-[#8B5CF6] group-hover:text-[#22D3EE]">
+                      <span className="font-mono text-[11px] font-bold text-[#536A8A] group-hover:text-[#287E83]">
                         {sec.number}.
                       </span>
                       <span className="leading-snug">{sec.title}</span>
@@ -219,7 +219,7 @@ export function LegalDocumentLayout({
               <div className="mt-4 border-t border-white/10 pt-3">
                 <a
                   href="#top"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#22D3EE] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#287E83] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#287E83]"
                 >
                   <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{isBn ? 'উপরে ফিরে যান' : 'Back to Top'}</span>
@@ -238,7 +238,7 @@ export function LegalDocumentLayout({
                   className="scroll-mt-24 rounded-2xl border border-white/10 bg-[#0B0F26]/65 p-6 sm:p-8"
                 >
                   <div className="flex items-center gap-3 border-b border-white/10 pb-4">
-                    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#8B5CF6]/20 font-mono text-xs font-bold text-[#C4B5FD]">
+                    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#536A8A]/20 font-mono text-xs font-bold text-[#B8C6D6]">
                       {section.number}
                     </span>
                     <h2 className="text-xl font-bold text-white sm:text-2xl">
@@ -257,7 +257,7 @@ export function LegalDocumentLayout({
                           <li key={idx} className="flex items-start gap-2.5">
                             <span
                               aria-hidden="true"
-                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#22D3EE]"
+                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#287E83]"
                             />
                             <span>{renderWithHighlightedPlaceholders(bullet)}</span>
                           </li>
@@ -276,7 +276,7 @@ export function LegalDocumentLayout({
                   <div className="mt-6 flex justify-end border-t border-white/5 pt-3">
                     <a
                       href="#top"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-slate-400 transition-colors hover:text-[#22D3EE] focus:outline-none focus-visible:underline"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-slate-400 transition-colors hover:text-[#287E83] focus:outline-none focus-visible:underline"
                     >
                       <ArrowUp className="h-3 w-3" aria-hidden="true" />
                       <span>{isBn ? 'উপরে ফিরে যান' : 'Back to Top'}</span>

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
-import { Plus_Jakarta_Sans, Hind_Siliguri } from 'next/font/google';
+import { Plus_Jakarta_Sans } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { LanguageProvider } from '@/components/LanguageProvider';
 import { contactEmail } from '@/config/contact';
@@ -7,14 +8,24 @@ import { contactEmail } from '@/config/contact';
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-sans',
+  variable: '--font-plus-jakarta',
   display: 'swap',
 });
 
-const hindSiliguri = Hind_Siliguri({
-  subsets: ['bengali', 'latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-bengali',
+const solaimanLipi = localFont({
+  src: [
+    {
+      path: '../../public/fonts/SolaimanLipi.woff2',
+      weight: '400',
+      style: 'normal',
+    },
+    {
+      path: '../../public/fonts/SolaimanLipi-Bold.woff2',
+      weight: '700',
+      style: 'normal',
+    },
+  ],
+  variable: '--font-solaiman-lipi',
   display: 'swap',
 });
 
@@ -23,8 +34,8 @@ const siteUrl = (
 ).replace(/\/$/, '');
 
 export const viewport: Viewport = {
-  themeColor: '#080B1A',
-  colorScheme: 'dark',
+  themeColor: '#F6F9FC',
+  colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
 };
@@ -139,9 +150,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${hindSiliguri.variable} scroll-smooth`}
+      className={`${plusJakarta.variable} ${solaimanLipi.variable} scroll-smooth`}
     >
-      <body className="min-h-screen bg-[#080B1A] font-sans text-[#F8FAFC] antialiased">
+      <body className="min-h-screen bg-[#F6F9FC] font-sans text-[#1F2A44] antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

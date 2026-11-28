@@ -1,11 +1,8 @@
 'use client';
 
 import React from 'react';
-import { Building2, Layers } from 'lucide-react';
-import {
-  RevealOnScroll,
-  GradientBorderCard,
-} from '@/components/ui/AnimatedBackgrounds';
+import { Layers } from 'lucide-react';
+import { RevealOnScroll } from '@/components/ui/AnimatedBackgrounds';
 import { useLanguage } from '@/components/LanguageProvider';
 import type { Lang } from '@/config/translations';
 
@@ -49,7 +46,7 @@ const useCasesContent: Record<
           'Patients book serials online while doctors generate fast digital prescriptions. As soon as pathology lab reports are ready, PDFs dispatch automatically via WhatsApp and email under registered-doctor oversight.',
         outcome:
           'Zero manual report delivery delays, accurate doctor commission tracking, real-time pharmacy inventory, and daily revenue visibility.',
-        accentGradient: 'from-[#22D3EE] via-[#3B82F6] to-[#8B5CF6]',
+        accentGradient: 'from-[#287E83] via-[#526F8D] to-[#536A8A]',
         liveModules: [
           'Online Serial Booking',
           'Digital Prescription',
@@ -66,7 +63,7 @@ const useCasesContent: Record<
           'AI enriches and scores incoming B2B leads, triggers personalized follow-up sequences, and syncs live revenue, cash flow, and P&L metrics from spreadsheets and POS systems.',
         outcome:
           'Automated daily, weekly, and monthly KPI reporting with standardized CRM hygiene and continuous human QA monitoring.',
-        accentGradient: 'from-[#8B5CF6] via-[#3B82F6] to-[#22D3EE]',
+        accentGradient: 'from-[#536A8A] via-[#526F8D] to-[#287E83]',
         liveModules: [
           'AI Lead Scoring',
           'CRM Pipeline Sync',
@@ -83,7 +80,7 @@ const useCasesContent: Record<
           '24/7 AI sales and support agents respond in Bangla, English, and Banglish across Facebook, WhatsApp, and web—confirming orders, updating stock, generating invoices, and booking couriers.',
         outcome:
           'Instant customer replies around the clock, automated courier tracking alerts, and RBAC-secured web portals with payment gateway integration.',
-        accentGradient: 'from-[#EC4899] via-[#8B5CF6] to-[#22D3EE]',
+        accentGradient: 'from-[#2563EB] via-[#536A8A] to-[#287E83]',
         liveModules: [
           'Bangla / Banglish AI Agent',
           'Auto Order & Invoice',
@@ -111,7 +108,7 @@ const useCasesContent: Record<
           'রোগীরা অনলাইনে সিরিয়াল বুক করতে পারেন এবং ডাক্তাররা দ্রুত ডিজিটাল প্রেসক্রিপশন তৈরি করেন। প্যাথলজি টেস্টের রিপোর্ট তৈরি হওয়া মাত্রই নিবন্ধিত চিকিৎসকের তত্ত্বাবধানে রোগীর হোয়াটসঅ্যাপ ও ইমেইলে অটোমেটিক PDF পৌঁছে যায়।',
         outcome:
           'রিপোর্ট ডেলিভারিতে কোনো বিলম্ব ছাড়াই দৈনিক টেস্টের আয়, ডাক্তারদের কমিশন এবং ফার্মেসি স্টকের নির্ভুল রিয়েল-টাইম হিসাব।',
-        accentGradient: 'from-[#22D3EE] via-[#3B82F6] to-[#8B5CF6]',
+        accentGradient: 'from-[#287E83] via-[#526F8D] to-[#536A8A]',
         liveModules: [
           'অনলাইন সিরিয়াল বুকিং',
           'ডিজিটাল প্রেসক্রিপশন',
@@ -128,7 +125,7 @@ const useCasesContent: Record<
           'AI-চালিত লিড স্কোরিং ও অটোমেটেড ফলো-আপ ইমেইলের মাধ্যমে সেলস পাইপলাইন সচল রাখা হয় এবং স্প্রেডশিট বা CRM থেকে স্বয়ংক্রিয়ভাবে ডাটা সংগ্রহ করে রিপোর্ট তৈরি হয়।',
         outcome:
           'দৈনিক, সাপ্তাহিক ও মাসিক বিক্রয়, নগদ প্রবাহ এবং লাভ-ক্ষতির স্পষ্ট চিত্র ও শতভাগ নির্ভুল CRM ম্যানেজমেন্ট।',
-        accentGradient: 'from-[#8B5CF6] via-[#3B82F6] to-[#22D3EE]',
+        accentGradient: 'from-[#536A8A] via-[#526F8D] to-[#287E83]',
         liveModules: [
           'AI লিড স্কোরিং',
           'CRM পাইপলাইন সিঙ্ক',
@@ -145,7 +142,7 @@ const useCasesContent: Record<
           'ফেসবুক পেজ, ওয়েবসাইট ও হোয়াটসঅ্যাপে ২৪/৭ বাংলা, ইংরেজি ও Banglish AI এজেন্ট ক্রেতার প্রশ্নের উত্তর দেয়, অর্ডার কনফার্ম করে, ইনভয়েস বানায় ও কুরিয়ার বুকিং সম্পন্ন করে।',
         outcome:
           'তাৎক্ষণিক কাস্টমার রিপ্লাই, অটোমেটিক কুরিয়ার ট্র্যাকিং মেসেজ এবং পেমেন্ট গেটওয়ে ও RBAC নিরাপত্তাসমৃদ্ধ কাস্টম ERP সিস্টেম।',
-        accentGradient: 'from-[#EC4899] via-[#8B5CF6] to-[#22D3EE]',
+        accentGradient: 'from-[#2563EB] via-[#536A8A] to-[#287E83]',
         liveModules: [
           'বাংলা / Banglish AI এজেন্ট',
           'অটো অর্ডার ও ইনভয়েস',
@@ -164,88 +161,79 @@ export function UseCasesSection() {
   return (
     <section
       id="solutions"
-      className="scroll-mt-20 relative overflow-hidden bg-[#080B1A] py-24 sm:py-28"
+      className="scroll-mt-20 relative overflow-hidden bg-[#EAF3F3] py-20 sm:py-24"
     >
-      <div
-        aria-hidden="true"
-        className="aurora-band-2 pointer-events-none absolute bottom-0 left-10 h-96 w-96 rounded-full opacity-35"
-      />
-
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <RevealOnScroll className="max-w-3xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#3B82F6]/40 bg-[#3B82F6]/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#93C5FD] uppercase">
-            <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{content.eyebrow}</span>
-          </span>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-            {content.headline}
-          </h2>
-          <p className="mt-4 text-base text-slate-300 sm:text-lg">
+        <RevealOnScroll className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="text-xs font-semibold tracking-[0.12em] text-[#0E7490] uppercase">
+              {content.eyebrow}
+            </p>
+            <h2 className="mt-3 max-w-3xl text-3xl font-medium tracking-tight text-[#172033] sm:text-5xl">
+              {content.headline}
+            </h2>
+          </div>
+          <p className="max-w-2xl border-l-2 border-[#0E7490]/30 pl-5 text-base leading-relaxed text-[#526174] sm:text-lg lg:col-span-5">
             {content.subheadline}
           </p>
         </RevealOnScroll>
 
-        <div className="mt-14 grid grid-cols-1 gap-7 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-3">
           {content.items.map((useCase, idx) => (
-            <RevealOnScroll key={useCase.audience} delayMs={idx * 120}>
-              <GradientBorderCard className="h-full p-7">
-                <div className="flex h-full flex-col justify-between">
+            <RevealOnScroll key={useCase.audience} delayMs={idx * 80} className="h-full">
+              <article className="card-hover h-full rounded-2xl border border-[#E6E0D6] bg-[#FBF8F1] p-6 sm:p-7">
+                <div className="flex items-center justify-between gap-4">
+                  <p className="text-xs font-semibold tracking-wide text-[#0E7490] uppercase">
+                    {useCase.tag}
+                  </p>
+                  <span className="text-xs font-medium tracking-widest text-[#98A2B3]">
+                    0{idx + 1}
+                  </span>
+                </div>
+                <h3 className="mt-4 text-xl font-semibold text-[#172033] sm:text-2xl">
+                  {useCase.audience}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#526174]">
+                  {useCase.summary}
+                </p>
+
+                <div className="mt-6 space-y-4 border-t border-[#E6E0D6] pt-5">
                   <div>
-                    {/* Top Gradient Bar */}
-                    <div
-                      className={`h-1.5 w-16 rounded-full bg-linear-to-r ${useCase.accentGradient}`}
-                    />
-
-                    <p className="mt-5 text-xs font-bold tracking-wider text-[#22D3EE] uppercase">
-                      {useCase.tag}
+                    <p className="text-[11px] font-semibold tracking-wide text-[#687486] uppercase">
+                      {content.processLabel}
                     </p>
-                    <h3 className="mt-1 text-2xl font-bold text-white">
-                      {useCase.audience}
-                    </h3>
-                    <p className="mt-3 text-sm font-medium leading-relaxed text-slate-200">
-                      {useCase.summary}
+                    <p className="mt-1 text-sm leading-relaxed text-[#40516A]">
+                      {useCase.process}
                     </p>
-
-                    <div className="mt-6 space-y-4 border-t border-white/10 pt-5">
-                      <div>
-                        <p className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">
-                          {content.processLabel}
-                        </p>
-                        <p className="mt-1 text-xs leading-relaxed text-slate-300">
-                          {useCase.process}
-                        </p>
-                      </div>
-
-                      <div>
-                        <p className="text-[11px] font-bold tracking-wider text-[#C4B5FD] uppercase">
-                          {content.outcomeLabel}
-                        </p>
-                        <p className="mt-1 text-xs leading-relaxed text-slate-200">
-                          {useCase.outcome}
-                        </p>
-                      </div>
-                    </div>
                   </div>
 
-                  {/* Interactive-style Module Pills */}
-                  <div className="mt-6 border-t border-white/10 pt-4">
-                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-400">
-                      <Layers className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
-                      <span>{content.modulesLabel}</span>
-                    </div>
-                    <div className="mt-2.5 flex flex-wrap gap-2">
-                      {useCase.liveModules.map((mod) => (
-                        <span
-                          key={mod}
-                          className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-slate-200"
-                        >
-                          {mod}
-                        </span>
-                      ))}
-                    </div>
+                  <div>
+                    <p className="text-[11px] font-semibold tracking-wide text-[#0E7490] uppercase">
+                      {content.outcomeLabel}
+                    </p>
+                    <p className="mt-1 text-sm leading-relaxed text-[#40516A]">
+                      {useCase.outcome}
+                    </p>
                   </div>
                 </div>
-              </GradientBorderCard>
+
+                <div className="mt-6 border-t border-[#E6E0D6] pt-4">
+                  <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#687486]">
+                    <Layers className="h-3.5 w-3.5 text-[#0E7490]" aria-hidden="true" />
+                    <span>{content.modulesLabel}</span>
+                  </div>
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    {useCase.liveModules.map((mod) => (
+                      <span
+                        key={mod}
+                        className="rounded-md border border-[#E6E0D6] bg-white px-2.5 py-1 text-[11px] font-medium text-[#526174]"
+                      >
+                        {mod}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
             </RevealOnScroll>
           ))}
         </div>

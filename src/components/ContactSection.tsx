@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
@@ -9,6 +9,7 @@ import {
   ArrowRight,
   MapPin,
   Mail,
+  ShieldCheck,
 } from 'lucide-react';
 import { siteConfig } from '@/config/site';
 import {
@@ -16,17 +17,13 @@ import {
   SERVICE_OPTIONS,
   type ContactFormValues,
 } from '@/lib/validations/contact';
-import {
-  AnimatedAurora,
-  ParticleField,
-  RevealOnScroll,
-} from '@/components/ui/AnimatedBackgrounds';
+import { RevealOnScroll } from '@/components/ui/AnimatedBackgrounds';
 import { useLanguage } from '@/components/LanguageProvider';
 import type { Lang } from '@/config/translations';
 
 interface ContactSectionProps {
-  selectedService?: string;
-  onSelectService?: (serviceName: string) => void;
+  selectedService?: ContactFormValues['service'];
+  onSelectService?: (serviceName: ContactFormValues['service']) => void;
 }
 
 const contactContent: Record<
@@ -125,14 +122,19 @@ const contactContent: Record<
   },
 };
 
-function getLocalizedServiceOptionLabel(option: string, lang: Lang): string {
+function getLocalizedServiceOptionLabel(
+  option: ContactFormValues['service'],
+  lang: Lang
+): string {
   if (lang === 'en') return option;
 
-  const bnMap: Record<string, string> = {
+  const bnMap: Partial<Record<ContactFormValues['service'], string>> = {
     'AI Workflow Automation': 'AI ওয়ার্কফ্লো অটোমেশন ও এজেন্ট',
     'Managed Virtual Assistance': 'ম্যানেজড ভার্চুয়াল অ্যাসিস্ট্যান্স',
-    'CRM & Lead Operations': 'CRM ও সেলস পাইপলাইন অটোমেশন',
-    'KPI Dashboards & Reporting': 'রিয়েল-টাইম KPI ড্যাশবোর্ড ও রিপোর্টিং',
+    'CRM and Lead Operations': 'CRM ও সেলস পাইপলাইন অটোমেশন',
+    'Reporting and Business Intelligence': 'রিয়েল-টাইম KPI ড্যাশবোর্ড ও রিপোর্টিং',
+    'Workflow Sprint ($199 Pilot)': 'ওয়ার্কফ্লো স্প্রিন্ট ($199 পাইলট)',
+    'Managed Operations Retainer': 'ম্যানেজড অপারেশনস রিটেইনার',
     'General Discovery Inquiry': 'হেলথকেয়ার ওয়েব স্যুট / কাস্টম সফটওয়্যার',
   };
 
@@ -145,6 +147,7 @@ export function ContactSection({
 }: ContactSectionProps) {
   const { lang } = useLanguage();
   const content = contactContent[lang];
+  const websiteRef = useRef<HTMLInputElement>(null);
 
   const defaultOption = (SERVICE_OPTIONS[0] ||
     'AI Workflow Automation') as ContactFormValues['service'];
@@ -165,11 +168,7 @@ export function ContactSection({
   >('idle');
   const [serverMessage, setServerMessage] = useState('');
 
-  const serviceValue =
-    selectedService &&
-    SERVICE_OPTIONS.includes(selectedService as (typeof SERVICE_OPTIONS)[number])
-      ? (selectedService as ContactFormValues['service'])
-      : formData.service;
+  const serviceValue = selectedService ?? formData.service;
 
   const handlePrimaryCTA = () => {
     if (siteConfig.integrations.bookingUrl) {
@@ -206,7 +205,10 @@ export function ContactSection({
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(parsed.data),
+        body: JSON.stringify({
+          ...parsed.data,
+          website: websiteRef.current?.value ?? '',
+        }),
       });
 
       const result = await response.json();
@@ -215,7 +217,7 @@ export function ContactSection({
         setStatus('success');
         setServerMessage(
           lang === 'bn'
-            ? 'ধন্যবাদ! আপনার ইনকোয়ারি সফলভাবে সংরক্ষিত হয়েছে এবং tnvcore@gmail.com-এ পাঠানো হয়েছে। আপনার ইমেইলে একটি কনফার্মেশন পাঠানো হয়েছে।'
+            ? 'ধন্যবাদ! আপনার ইনকোয়ারি জমা হয়েছে। আমরা শিগগিরই আপনার সঙ্গে যোগাযোগ করব।'
             : result.message
         );
         setFormData({
@@ -225,12 +227,14 @@ export function ContactSection({
           service: defaultOption,
           problemDescription: '',
         });
+        if (websiteRef.current) websiteRef.current.value = '';
         onSelectService?.(defaultOption);
       } else {
         setStatus('error');
         setServerMessage(result.message || content.genericError);
       }
-    } catch {
+    } catch (error) {
+      console.error('Contact form request failed:', error);
       setStatus('error');
       setServerMessage(content.networkError);
     }
@@ -239,25 +243,23 @@ export function ContactSection({
   return (
     <section
       id="contact"
-      className="animated-mesh-bg scroll-mt-20 relative overflow-hidden py-24 text-white sm:py-32"
+      className="scroll-mt-20 relative overflow-hidden bg-[#EFF8FB] py-24 text-[#1F2A44] sm:py-32"
     >
-      <AnimatedAurora variant="cta" />
-      <ParticleField density={22} />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
           {/* Left Column: Dramatic Final CTA */}
           <RevealOnScroll className="lg:col-span-5">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/6 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#22D3EE] uppercase backdrop-blur-md">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/6 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#287E83] uppercase backdrop-blur-md">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{content.eyebrow}</span>
             </span>
 
-            <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:leading-[1.1]">
+            <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-[#1F2A44] sm:text-5xl lg:leading-[1.1]">
               {content.headline}
             </h2>
 
-            <p className="mt-5 text-base leading-relaxed text-slate-200 sm:text-lg">
+            <p className="mt-5 text-base leading-relaxed text-[#1F2A44]/75 sm:text-lg">
               {content.supportingCopy}
             </p>
 
@@ -265,7 +267,7 @@ export function ContactSection({
               <button
                 type="button"
                 onClick={handlePrimaryCTA}
-                className="animated-gradient-btn inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_30px_rgba(139,92,246,0.5)] transition-all hover:-translate-y-0.5"
+                className="animated-gradient-btn inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_30px_rgba(83,106,138,0.5)] transition-all hover:-translate-y-0.5"
               >
                 <span>{content.primaryCta}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -273,54 +275,12 @@ export function ContactSection({
 
               <a
                 href="#pricing"
-                className="inline-flex items-center rounded-xl border border-white/20 bg-white/6 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:border-[#22D3EE]/60 hover:bg-white/12"
+                className="inline-flex items-center rounded-xl border border-[#CBD9E3] bg-white px-6 py-3.5 text-sm font-semibold text-[#1F2A44] transition-colors hover:border-[#0E7490] hover:text-[#0E7490]"
               >
                 {content.secondaryCta}
               </a>
             </div>
 
-            <div className="mt-10 rounded-2xl border border-white/15 bg-[#080B1A]/75 p-6 backdrop-blur-xl">
-              <p className="text-xs font-bold tracking-wider text-[#22D3EE] uppercase">
-                {content.scopeTitle}
-              </p>
-              <ol className="mt-4 space-y-3 text-xs text-slate-300">
-                <li className="flex items-center gap-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#8B5CF6]/25 font-bold text-[#C4B5FD]">
-                    01
-                  </span>
-                  <span>{content.steps[0]}</span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#22D3EE]/25 font-bold text-[#22D3EE]">
-                    02
-                  </span>
-                  <span>{content.steps[1]}</span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#EC4899]/25 font-bold text-[#F472B6]">
-                    03
-                  </span>
-                  <span>{content.steps[2]}</span>
-                </li>
-              </ol>
-
-              {/* Direct Office & Email Details */}
-              <div className="mt-5 space-y-2 border-t border-white/10 pt-4 text-xs text-slate-300">
-                <div className="flex items-center gap-2">
-                  <Mail className="h-3.5 w-3.5 shrink-0 text-[#22D3EE]" aria-hidden="true" />
-                  <a
-                    href="mailto:tnvcore@gmail.com"
-                    className="font-medium text-white hover:text-[#22D3EE]"
-                  >
-                    tnvcore@gmail.com
-                  </a>
-                </div>
-                <div className="flex items-start gap-2">
-                  <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#22D3EE]" aria-hidden="true" />
-                  <span>{content.officeLabel}</span>
-                </div>
-              </div>
-            </div>
           </RevealOnScroll>
 
           {/* Right Column: Luminous Validated Form */}
@@ -331,6 +291,20 @@ export function ContactSection({
               noValidate
               className="luminous-border-card rounded-3xl p-6 shadow-2xl sm:p-9"
             >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
+              >
+                <label htmlFor="contact-website">Leave this field empty</label>
+                <input
+                  ref={websiteRef}
+                  id="contact-website"
+                  name="website"
+                  type="text"
+                  autoComplete="off"
+                  tabIndex={-1}
+                />
+              </div>
               <h3 className="text-2xl font-bold text-white">
                 {content.formTitle}
               </h3>
@@ -357,11 +331,11 @@ export function ContactSection({
                     }
                     aria-invalid={Boolean(fieldErrors.name)}
                     aria-describedby={fieldErrors.name ? 'name-error' : undefined}
-                    className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#080B1A]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-[#22D3EE] focus:outline-none focus:ring-2 focus:ring-[#22D3EE]/30"
+                    className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#172B40]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-[#287E83] focus:outline-none focus:ring-2 focus:ring-[#287E83]/30"
                     placeholder={content.namePlaceholder}
                   />
                   {fieldErrors.name && (
-                    <p id="name-error" className="mt-1.5 text-xs text-[#F472B6]">
+                    <p id="name-error" className="mt-1.5 text-xs text-[#7DD3FC]">
                       {fieldErrors.name}
                     </p>
                   )}
@@ -385,11 +359,11 @@ export function ContactSection({
                     }
                     aria-invalid={Boolean(fieldErrors.email)}
                     aria-describedby={fieldErrors.email ? 'email-error' : undefined}
-                    className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#080B1A]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-[#22D3EE] focus:outline-none focus:ring-2 focus:ring-[#22D3EE]/30"
+                    className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#172B40]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-[#287E83] focus:outline-none focus:ring-2 focus:ring-[#287E83]/30"
                     placeholder={content.emailPlaceholder}
                   />
                   {fieldErrors.email && (
-                    <p id="email-error" className="mt-1.5 text-xs text-[#F472B6]">
+                    <p id="email-error" className="mt-1.5 text-xs text-[#7DD3FC]">
                       {fieldErrors.email}
                     </p>
                   )}
@@ -415,7 +389,7 @@ export function ContactSection({
                     onChange={(e) =>
                       setFormData({ ...formData, company: e.target.value })
                     }
-                    className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#080B1A]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-[#22D3EE] focus:outline-none focus:ring-2 focus:ring-[#22D3EE]/30"
+                    className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#172B40]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-[#287E83] focus:outline-none focus:ring-2 focus:ring-[#287E83]/30"
                     placeholder={content.companyPlaceholder}
                   />
                 </div>
@@ -439,13 +413,13 @@ export function ContactSection({
                       });
                       onSelectService?.(service);
                     }}
-                    className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#080B1A]/90 px-4 py-3 text-sm text-white focus:border-[#22D3EE] focus:outline-none focus:ring-2 focus:ring-[#22D3EE]/30"
+                    className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#172B40]/90 px-4 py-3 text-sm text-white focus:border-[#287E83] focus:outline-none focus:ring-2 focus:ring-[#287E83]/30"
                   >
                     {SERVICE_OPTIONS.map((option) => (
                       <option
                         key={option}
                         value={option}
-                        className="bg-[#080B1A] text-white"
+                        className="bg-[#172B40] text-white"
                       >
                         {getLocalizedServiceOptionLabel(option, lang)}
                       </option>
@@ -474,11 +448,11 @@ export function ContactSection({
                   aria-describedby={
                     fieldErrors.problemDescription ? 'problem-error' : undefined
                   }
-                  className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#080B1A]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-[#22D3EE] focus:outline-none focus:ring-2 focus:ring-[#22D3EE]/30"
+                  className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#172B40]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-[#287E83] focus:outline-none focus:ring-2 focus:ring-[#287E83]/30"
                   placeholder={content.problemPlaceholder}
                 />
                 {fieldErrors.problemDescription && (
-                  <p id="problem-error" className="mt-1.5 text-xs text-[#F472B6]">
+                  <p id="problem-error" className="mt-1.5 text-xs text-[#7DD3FC]">
                     {fieldErrors.problemDescription}
                   </p>
                 )}
@@ -488,7 +462,7 @@ export function ContactSection({
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="animated-gradient-btn inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-4 text-sm font-semibold text-white shadow-[0_0_28px_rgba(139,92,246,0.45)] transition-all hover:shadow-[0_0_38px_rgba(34,211,238,0.7)] disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
+                  className="animated-gradient-btn inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-4 text-sm font-semibold text-white shadow-[0_0_28px_rgba(83,106,138,0.45)] transition-all hover:shadow-[0_0_38px_rgba(40,126,131,0.7)] disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#287E83]"
                 >
                   {status === 'submitting' ? (
                     <>
@@ -499,6 +473,25 @@ export function ContactSection({
                     <span>{content.primaryCta}</span>
                   )}
                 </button>
+              </div>
+
+              <div className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-slate-300">
+                <ShieldCheck
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#7DD3FC]"
+                  aria-hidden="true"
+                />
+                <p>
+                  {lang === 'bn'
+                    ? 'আপনার তথ্য কীভাবে ব্যবহার করা হয়, তা জানতে'
+                    : 'Learn how we handle your information in our'}{' '}
+                  <a
+                    href="/privacy-policy"
+                    className="font-semibold text-[#7DD3FC] underline-offset-4 hover:underline"
+                  >
+                    {lang === 'bn' ? 'গোপনীয়তা নীতি' : 'Privacy Policy'}
+                  </a>
+                  {lang === 'bn' ? ' দেখুন।' : '.'}
+                </p>
               </div>
 
               {status === 'success' && (
@@ -529,6 +522,45 @@ export function ContactSection({
             </form>
           </RevealOnScroll>
         </div>
+
+        <RevealOnScroll className="mt-8">
+          <div className="rounded-3xl border border-[#E2E5E3] bg-[#FBF8F1] p-6 shadow-[0_18px_48px_rgba(23,32,51,0.08)] sm:p-8">
+            <h3 className="text-xl font-semibold tracking-tight text-[#172033] sm:text-2xl">
+              {content.scopeTitle}
+            </h3>
+            <ol className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
+              {content.steps.map((step, index) => (
+                <li
+                  key={step}
+                  className="card-hover flex h-full items-start gap-3 rounded-2xl border border-[#E6E0D6] bg-white p-4 sm:p-5"
+                >
+                  <span
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E8F1F0] text-xs font-bold text-[#0E7490]"
+                  >
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="pt-1 text-sm leading-relaxed text-[#526174]">
+                    {step}
+                  </span>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-6 flex flex-col gap-3 border-t border-[#E6E0D6] pt-5 text-xs text-[#526174] sm:flex-row sm:items-center sm:gap-8">
+              <a
+                href="mailto:tnvcore@gmail.com"
+                className="inline-flex items-center gap-2 font-semibold text-[#172033] transition-colors hover:text-[#0E7490]"
+              >
+                <Mail className="h-3.5 w-3.5 shrink-0 text-[#0E7490]" aria-hidden="true" />
+                tnvcore@gmail.com
+              </a>
+              <div className="flex items-start gap-2">
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0E7490]" aria-hidden="true" />
+                <span>{content.officeLabel}</span>
+              </div>
+            </div>
+          </div>
+        </RevealOnScroll>
       </div>
     </section>
   );

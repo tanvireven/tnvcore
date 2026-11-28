@@ -2,10 +2,9 @@
 
 import React, { useState } from 'react';
 import { siteConfig } from '@/config/site';
-import { InteractivePointerGlow } from '@/components/ui/AnimatedBackgrounds';
 import { Navbar } from '@/components/Navbar';
 import { HeroSection } from '@/components/HeroSection';
-import { PromoBannerSlider } from '@/components/PromoBannerSlider';
+import { FeaturedSolutionsSection } from '@/components/FeaturedSolutionsSection';
 import { ProblemSection } from '@/components/ProblemSection';
 import { ServicesSection } from '@/components/ServicesSection';
 import { UseCasesSection } from '@/components/UseCasesSection';
@@ -17,9 +16,12 @@ import { PricingSection } from '@/components/PricingSection';
 import { FAQSection } from '@/components/FAQSection';
 import { ContactSection } from '@/components/ContactSection';
 import { ProductShowcaseSection } from '@/components/ProductShowcaseSection';
+import type { ContactFormValues } from '@/lib/validations/contact';
 
 export function LandingPageClient() {
-  const [selectedService, setSelectedService] = useState<string>(
+  const [selectedService, setSelectedService] = useState<
+    ContactFormValues['service']
+  >(
     'AI Workflow Automation'
   );
 
@@ -35,17 +37,16 @@ export function LandingPageClient() {
 
   return (
     <>
-      <InteractivePointerGlow />
       <Navbar onSelectService={setSelectedService} />
       <main id="main-content">
         <HeroSection onBookCall={handleBookCall} />
-        <PromoBannerSlider onSelectService={setSelectedService} />
         <ProblemSection />
         <ServicesSection onSelectService={setSelectedService} />
         <div id="workflows" className="scroll-mt-20">
           <WorkflowDemo />
         </div>
         <ProductShowcaseSection />
+        <FeaturedSolutionsSection onSelectService={setSelectedService} />
         <UseCasesSection />
         <ProcessSection />
         <WhyTNVCoreSection />

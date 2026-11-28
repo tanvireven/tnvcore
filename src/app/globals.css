@@ -1,35 +1,40 @@
 ﻿@import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter), var(--font-bangla), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta), var(--font-solaiman-lipi), ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  --bg-midnight: #080b1a;
-  --bg-indigo: #131136;
-  --color-violet: #8b5cf6;
-  --color-blue: #3b82f6;
-  --color-cyan: #22d3ee;
-  --color-magenta: #ec4899;
-  --color-deep-indigo: #312e81;
-  --color-soft-white: #f8fafc;
+  --bg-midnight: #172b40;
+  --bg-indigo: #ffffff;
+  --color-violet: #4f46e5;
+  --color-blue: #2563eb;
+  --color-cyan: #06b6d4;
+  --color-magenta: #0e7490;
+  --color-deep-indigo: #172b40;
+  --color-soft-white: #fbf8f1;
+  --color-ink: #1f2a44;
+  --color-primary: #0e7490;
+  --color-accent: #2563eb;
+  --color-surface: #fbf8f1;
+  --color-border: #e6e0d6;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #080b1a;
-  color: #f8fafc;
+  background-color: #fbf8f1;
+  color: #1f2a44;
 }
 
 body {
-  background-color: #080b1a;
-  color: #f8fafc;
+  background-color: #fbf8f1;
+  color: #1f2a44;
   overflow-x: hidden;
 }
 
 /* Bangla Typography Polish */
 html[lang='bn'] body {
-  font-family: var(--font-bangla), var(--font-inter), sans-serif;
+  font-family: var(--font-solaiman-lipi), var(--font-plus-jakarta), sans-serif;
   line-height: 1.65;
 }
 
@@ -43,11 +48,11 @@ html[lang='bn'] h3 {
 /* 1. Continuously Shifting Multi-Stop Mesh Gradient */
 .animated-mesh-bg {
   background:
-    radial-gradient(ellipse 65% 55% at 18% 22%, rgba(139, 92, 246, 0.42), transparent 55%),
-    radial-gradient(ellipse 55% 50% at 82% 18%, rgba(34, 211, 238, 0.32), transparent 50%),
-    radial-gradient(ellipse 60% 55% at 65% 82%, rgba(236, 72, 153, 0.28), transparent 55%),
-    radial-gradient(ellipse 70% 60% at 25% 78%, rgba(59, 130, 246, 0.3), transparent 55%),
-    #080b1a;
+    radial-gradient(ellipse 65% 55% at 18% 22%, rgba(6, 182, 212, 0.13), transparent 55%),
+    radial-gradient(ellipse 55% 50% at 82% 18%, rgba(37, 99, 235, 0.11), transparent 50%),
+    radial-gradient(ellipse 60% 55% at 65% 82%, rgba(14, 116, 144, 0.14), transparent 55%),
+    radial-gradient(ellipse 70% 60% at 25% 78%, rgba(79, 70, 229, 0.1), transparent 55%),
+    #172b40;
   background-size: 200% 200%;
   animation: mesh-drift 16s ease-in-out infinite alternate;
 }
@@ -68,10 +73,10 @@ html[lang='bn'] h3 {
 .aurora-band-1 {
   background: linear-gradient(
     115deg,
-    rgba(139, 92, 246, 0.45) 0%,
-    rgba(59, 130, 246, 0.4) 38%,
-    rgba(34, 211, 238, 0.45) 72%,
-    rgba(236, 72, 153, 0.35) 100%
+    rgba(79, 70, 229, 0.2) 0%,
+    rgba(37, 99, 235, 0.18) 38%,
+    rgba(6, 182, 212, 0.2) 72%,
+    rgba(14, 116, 144, 0.18) 100%
   );
   filter: blur(85px);
   animation: aurora-wave-1 18s ease-in-out infinite alternate;
@@ -80,9 +85,9 @@ html[lang='bn'] h3 {
 .aurora-band-2 {
   background: linear-gradient(
     245deg,
-    rgba(236, 72, 153, 0.38) 0%,
-    rgba(139, 92, 246, 0.42) 50%,
-    rgba(34, 211, 238, 0.35) 100%
+    rgba(6, 182, 212, 0.14) 0%,
+    rgba(79, 70, 229, 0.18) 50%,
+    rgba(14, 116, 144, 0.18) 100%
   );
   filter: blur(95px);
   animation: aurora-wave-2 22s ease-in-out infinite alternate;
@@ -157,30 +162,25 @@ html[lang='bn'] h3 {
 /* 4. Continuously Shifting Gradient Text & Buttons */
 .animated-gradient-text {
   background: linear-gradient(
-    90deg,
-    #22d3ee 0%,
-    #3b82f6 25%,
-    #8b5cf6 50%,
-    #ec4899 75%,
-    #22d3ee 100%
+    105deg,
+    #1f2a44 0%,
+    #0e7490 48%,
+    #2563eb 100%
   );
-  background-size: 200% auto;
+  background-size: 100% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: gradient-text-flow 8s linear infinite;
+  animation: none;
+}
+
+.animated-gradient-text-on-dark {
+  background-image: linear-gradient(105deg, #67e8f9 0%, #22d3ee 48%, #60a5fa 100%);
 }
 
 .animated-gradient-btn {
-  background: linear-gradient(
-    90deg,
-    #8b5cf6 0%,
-    #3b82f6 35%,
-    #22d3ee 70%,
-    #ec4899 100%
-  );
-  background-size: 220% 220%;
-  animation: gradient-btn-shift 7s ease infinite;
+  background: linear-gradient(120deg, #0e7490 0%, #2563eb 100%);
+  animation: none;
 }
 
 @keyframes gradient-text-flow {
@@ -204,8 +204,8 @@ html[lang='bn'] h3 {
 /* 5. Animated Conic Gradient Border Card */
 .luminous-border-card {
   position: relative;
-  background: rgba(14, 19, 41, 0.72);
-  backdrop-filter: blur(16px);
+  background: rgba(23, 43, 64, 0.96);
+  backdrop-filter: blur(12px);
 }
 
 .luminous-border-card::before {
@@ -216,13 +216,12 @@ html[lang='bn'] h3 {
   padding: 1px;
   background: linear-gradient(
     135deg,
-    rgba(139, 92, 246, 0.65),
-    rgba(34, 211, 238, 0.55),
-    rgba(236, 72, 153, 0.5),
-    rgba(59, 130, 246, 0.65)
+    rgba(6, 182, 212, 0.42),
+    rgba(79, 70, 229, 0.28),
+    rgba(37, 99, 235, 0.34)
   );
-  background-size: 250% 250%;
-  animation: gradient-btn-shift 9s ease infinite;
+  background-size: 100% 100%;
+  animation: none;
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
@@ -250,8 +249,75 @@ html[lang='bn'] h3 {
 .tech-grid-overlay {
   background-size: 3.5rem 3.5rem;
   background-image:
-    linear-gradient(to right, rgba(139, 92, 246, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 211, 238, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgba(37, 99, 235, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 182, 212, 0.07) 1px, transparent 1px);
+}
+
+.hero-headline-highlight {
+  animation: headline-reveal 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (min-width: 640px) {
+  .hero-headline-highlight {
+    display: inline-block;
+  }
+}
+
+.capability-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.capability-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: capability-scroll 34s linear infinite;
+}
+
+.capability-marquee-track.is-paused {
+  animation-play-state: paused;
+}
+
+.card-hover,
+.card-hover-dark {
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease;
+}
+
+.card-hover:hover,
+.card-hover:focus-within {
+  transform: translateY(-3px);
+  border-color: rgba(14, 116, 144, 0.38);
+  background-color: #f6fbfc;
+  box-shadow: 0 16px 42px -30px rgba(14, 116, 144, 0.42);
+}
+
+.card-hover-dark:hover,
+.card-hover-dark:focus-within {
+  transform: translateY(-3px);
+  border-color: rgba(45, 212, 191, 0.55);
+  background-color: #20394e;
+  box-shadow: 0 18px 44px -30px rgba(14, 116, 144, 0.55);
+}
+
+@keyframes headline-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes capability-scroll {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* Respect Reduced Motion Preferences */
@@ -265,10 +331,44 @@ html[lang='bn'] h3 {
   .animate-float-slow,
   .animate-float-delayed,
   .animate-pulse-glow,
+  .animate-ping,
+  .animate-spin,
   .animated-gradient-text,
   .animated-gradient-btn,
   .luminous-border-card::before,
   .animate-signal-path {
     animation: none !important;
+  }
+  .hero-headline-highlight,
+  .capability-marquee-track {
+    animation: none !important;
+  }
+  .capability-marquee {
+    overflow: visible;
+    mask-image: none;
+  }
+  .capability-marquee-track {
+    width: 100%;
+  }
+  .capability-marquee-copy:first-child {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 0;
+    padding-right: 0;
+  }
+  .capability-marquee-copy--duplicate,
+  .capability-marquee-controls {
+    display: none;
+  }
+  .card-hover,
+  .card-hover-dark {
+    transition: none;
+  }
+  .card-hover:hover,
+  .card-hover:focus-within,
+  .card-hover-dark:hover,
+  .card-hover-dark:focus-within {
+    transform: none;
   }
 }

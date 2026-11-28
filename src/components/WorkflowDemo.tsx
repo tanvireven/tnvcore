@@ -100,7 +100,7 @@ const workflowDemoContent: Record<
           'Webhook listeners ingest incoming B2B inquiries, F-commerce orders, or online patient serial & lab test bookings with instant schema validation.',
         humanOversight:
           'Front-desk or operations staff can view and flag priority cases in real time via role-based portals.',
-        colorHex: '#22D3EE',
+        colorHex: '#287E83',
         sampleOutput: `{
   "event": "intake.captured",
   "channels": ["Web", "WhatsApp", "Facebook"],
@@ -117,7 +117,7 @@ const workflowDemoContent: Record<
           'Hybrid local GPU + cloud AI models classify customer intent in Bangla, English, or Banglish, score B2B leads, and extract structured lab/invoice data via OCR.',
         humanOversight:
           'Registered doctors verify clinical prescriptions and pathology reports; QA specialists review flagged edge cases.',
-        colorHex: '#8B5CF6',
+        colorHex: '#536A8A',
         sampleOutput: `{
   "engine": "Hybrid Local GPU + Cloud LLM",
   "languages": ["en", "bn", "banglish"],
@@ -134,7 +134,7 @@ const workflowDemoContent: Record<
           'Automatically updates CRM pipelines, pharmacy stock, doctor commission ledgers, and e-commerce inventory inside an AES-256 encrypted database.',
         humanOversight:
           'Strict Role-Based Access Control (RBAC) and immutable audit logs track every record change.',
-        colorHex: '#3B82F6',
+        colorHex: '#526F8D',
         sampleOutput: `{
   "db_sync": "committed",
   "access_control": "RBAC_ENFORCED",
@@ -151,7 +151,7 @@ const workflowDemoContent: Record<
           'Dispatches pathology lab report PDFs directly to patients’ WhatsApp and email, or generates customer invoices and books courier tracking automatically.',
         humanOversight:
           'Delivery logs confirm receipt while staff handle custom follow-up calls or special exceptions.',
-        colorHex: '#EC4899',
+        colorHex: '#2563EB',
         sampleOutput: `{
   "whatsapp_pdf_status": "DELIVERED",
   "email_receipt": "SENT",
@@ -218,7 +218,7 @@ const workflowDemoContent: Record<
           'ওয়েবসাইট ফর্ম, ফেসবুক পেজ বা হোয়াটসঅ্যাপ থেকে ক্রেতার অর্ডার, B2B লিড কিংবা রোগীর অনলাইন সিরিয়াল ও ল্যাব টেস্টের তথ্য রিয়েল-টাইমে সংগ্রহ ও যাচাই করা হয়।',
         humanOversight:
           'রোল-বেজড পোর্টালের মাধ্যমে রিসেপশন বা অপারেশনস টিম জরুরি রিকোয়েস্টগুলো সরাসরি পর্যবেক্ষণ করতে পারেন।',
-        colorHex: '#22D3EE',
+        colorHex: '#287E83',
         sampleOutput: `{
   "event": "intake.captured",
   "channels": ["Web", "WhatsApp", "Facebook"],
@@ -235,7 +235,7 @@ const workflowDemoContent: Record<
           'লোকাল GPU ও ক্লাউড হাইব্রিড AI মডেলের মাধ্যমে বাংলা, ইংরেজি ও Banglish ভাষায় ক্রেতার প্রশ্নের উত্তর তৈরি, লিড স্কোরিং এবং প্যাথলজি রিপোর্ট OCR প্রসেস করা হয়।',
         humanOversight:
           'ডিজিটাল প্রেসক্রিপশন ও ল্যাব রিপোর্টে নিবন্ধিত চিকিৎসকের তত্ত্বাবধান এবং জটিল কাস্টমার প্রশ্নে হিউম্যান QA নিশ্চিত করা হয়।',
-        colorHex: '#8B5CF6',
+        colorHex: '#536A8A',
         sampleOutput: `{
   "engine": "Hybrid Local GPU + Cloud LLM",
   "languages": ["bn", "en", "banglish"],
@@ -252,7 +252,7 @@ const workflowDemoContent: Record<
           'ম্যানুয়াল এন্ট্রি ছাড়াই AES-256 এনক্রিপ্টেড ডাটাবেসে ফার্মেসি স্টক, ডাক্তারদের কমিশন, ই-কমার্স ইনভেন্টরি এবং CRM সেলস পাইপলাইন স্বয়ংক্রিয়ভাবে আপডেট হয়।',
         humanOversight:
           'কঠোর রোল-বেজড অ্যাক্সেস কন্ট্রোল (RBAC) এবং অডিট লগের মাধ্যমে প্রতিটি পরিবর্তনের রেকর্ড সুরক্ষিত থাকে।',
-        colorHex: '#3B82F6',
+        colorHex: '#526F8D',
         sampleOutput: `{
   "db_sync": "committed",
   "access_control": "RBAC_ENFORCED",
@@ -269,7 +269,7 @@ const workflowDemoContent: Record<
           'ল্যাব রিপোর্ট তৈরি হওয়া মাত্রই রোগীর হোয়াটসঅ্যাপ ও ইমেইলে অটোমেটিক PDF পৌঁছে যায় অথবা ক্রেতার ইনভয়েস তৈরি হয়ে কুরিয়ার বুকিং ও ট্র্যাকিং মেসেজ চলে যায়।',
         humanOversight:
           'ডেলিভারি স্ট্যাটাস লগে কনফার্মেশন দেখা যায় এবং বিশেষ প্রয়োজনে সাপোর্ট টিম সরাসরি ফলো-আপ করেন।',
-        colorHex: '#EC4899',
+        colorHex: '#2563EB',
         sampleOutput: `{
   "whatsapp_pdf_status": "DELIVERED",
   "email_receipt": "SENT",
@@ -433,20 +433,20 @@ export function WorkflowDemo() {
     <section
       ref={sectionRef}
       id="workflow-demo"
-      className="scroll-mt-20 relative overflow-hidden bg-gradient-to-b from-[#080B1A] via-[#131136] to-[#080B1A] py-24 sm:py-28"
+      className="scroll-mt-20 relative overflow-hidden bg-[#EEF6FA] py-24 sm:py-28"
     >
       <div className="tech-grid-overlay pointer-events-none absolute inset-0 opacity-60" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealOnScroll className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#EC4899]/35 bg-[#EC4899]/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#F472B6] uppercase">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#2563EB]/25 bg-[#2563EB]/8 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#1D4ED8] uppercase">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{content.eyebrow}</span>
           </span>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#1F2A44] sm:text-5xl">
             {content.headline}
           </h2>
-          <p className="mt-4 text-base text-slate-300">
+          <p className="mt-4 text-base text-[#1F2A44]/75">
             {content.subheadline}
           </p>
 
@@ -456,10 +456,10 @@ export function WorkflowDemo() {
               type="button"
               onClick={handleStartOrToggleSimulation}
               aria-pressed={isSimulating}
-              className={`inline-flex items-center gap-2.5 rounded-xl px-6 py-3 text-xs font-bold tracking-wide text-white uppercase transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE] ${
+              className={`inline-flex items-center gap-2.5 rounded-xl px-6 py-3 text-xs font-bold tracking-wide text-white uppercase transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#287E83] ${
                 isSimulating
-                  ? 'border border-[#EC4899]/60 bg-[#EC4899]/20 shadow-[0_0_25px_rgba(236,72,153,0.4)]'
-                  : 'animated-gradient-btn shadow-[0_0_28px_rgba(139,92,246,0.45)] hover:-translate-y-0.5 hover:shadow-[0_0_36px_rgba(34,211,238,0.7)]'
+                  ? 'border border-[#2563EB]/60 bg-[#2563EB]/20 shadow-[0_0_25px_rgba(37,99,235,0.4)]'
+                  : 'animated-gradient-btn shadow-[0_0_28px_rgba(83,106,138,0.45)] hover:-translate-y-0.5 hover:shadow-[0_0_36px_rgba(40,126,131,0.7)]'
               }`}
             >
               {isSimulating ? (
@@ -481,7 +481,7 @@ export function WorkflowDemo() {
               <button
                 type="button"
                 onClick={handleResetSimulation}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] px-4 py-3 text-xs font-semibold text-slate-200 backdrop-blur-md transition-colors hover:border-white/30 hover:bg-white/[0.12] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] px-4 py-3 text-xs font-semibold text-slate-200 backdrop-blur-md transition-colors hover:border-white/30 hover:bg-white/[0.12] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#287E83]"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{content.resetBtn}</span>
@@ -491,15 +491,15 @@ export function WorkflowDemo() {
             {/* Live Status Pill */}
             <div
               aria-live="polite"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#080B1A]/80 px-3.5 py-2.5 text-xs text-slate-300"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#172B40]/80 px-3.5 py-2.5 text-xs text-slate-300"
             >
               <span
                 className={`h-2 w-2 rounded-full ${
                   isSimulating
-                    ? 'animate-ping bg-[#22D3EE]'
+                    ? 'animate-ping bg-[#287E83]'
                     : simulationCompleted
                     ? 'bg-emerald-400'
-                    : 'bg-[#8B5CF6]'
+                    : 'bg-[#536A8A]'
                 }`}
               />
               <span>
@@ -525,10 +525,10 @@ export function WorkflowDemo() {
           >
             <defs>
               <linearGradient id="pipelineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#22D3EE" />
-                <stop offset="35%" stopColor="#8B5CF6" />
-                <stop offset="70%" stopColor="#3B82F6" />
-                <stop offset="100%" stopColor="#EC4899" />
+                <stop offset="0%" stopColor="#287E83" />
+                <stop offset="35%" stopColor="#536A8A" />
+                <stop offset="70%" stopColor="#526F8D" />
+                <stop offset="100%" stopColor="#2563EB" />
               </linearGradient>
             </defs>
             <line
@@ -578,12 +578,12 @@ export function WorkflowDemo() {
                     aria-controls={`panel-${stage.id}`}
                     type="button"
                     onClick={() => handleManualStageSelect(idx)}
-                    className={`group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border p-5 text-left transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE] ${
+                    className={`group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border p-5 text-left transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#287E83] ${
                       isSelected
-                        ? '-translate-y-1.5 border-[#22D3EE] bg-[#131136]/95 shadow-[0_0_35px_rgba(34,211,238,0.3)]'
+                        ? '-translate-y-1.5 border-[#287E83] bg-[#223A52]/95 shadow-[0_0_35px_rgba(40,126,131,0.3)]'
                         : isCompleted
                         ? 'border-emerald-400/40 bg-[#0D152C]/90 hover:-translate-y-0.5'
-                        : 'border-white/10 bg-[#080B1A]/85 hover:-translate-y-0.5 hover:border-white/25'
+                        : 'border-white/10 bg-[#172B40]/85 hover:-translate-y-0.5 hover:border-white/25'
                     }`}
                   >
                     <div>
@@ -606,11 +606,11 @@ export function WorkflowDemo() {
                         <span
                           className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
                             isSelected && isSimulating
-                              ? 'bg-[#22D3EE]/20 text-[#22D3EE]'
+                              ? 'bg-[#287E83]/20 text-[#287E83]'
                               : isCompleted
                               ? 'bg-emerald-500/20 text-emerald-300'
                               : isSelected
-                              ? 'bg-[#8B5CF6]/25 text-[#C4B5FD]'
+                              ? 'bg-[#536A8A]/25 text-[#B8C6D6]'
                               : 'bg-white/[0.05] text-slate-400'
                           }`}
                         >
@@ -633,7 +633,7 @@ export function WorkflowDemo() {
                     </div>
 
                     <div className="mt-4 pt-2">
-                      <span className="inline-block text-[11px] font-semibold text-[#22D3EE]">
+                      <span className="inline-block text-[11px] font-semibold text-[#287E83]">
                         {isSelected && isSimulating
                           ? content.processingPct(Math.round(stageProgress))
                           : isCompleted
@@ -650,7 +650,7 @@ export function WorkflowDemo() {
                       className="absolute inset-x-0 bottom-0 h-1 bg-white/5"
                     >
                       <div
-                        className="h-full bg-gradient-to-r from-[#22D3EE] via-[#8B5CF6] to-[#EC4899] transition-[width] duration-75"
+                        className="h-full bg-gradient-to-r from-[#287E83] via-[#536A8A] to-[#2563EB] transition-[width] duration-75"
                         style={{
                           width: isCompleted
                             ? '100%'
@@ -678,7 +678,7 @@ export function WorkflowDemo() {
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
               <div className="space-y-5 lg:col-span-7">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1 text-xs font-semibold text-[#22D3EE]">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1 text-xs font-semibold text-[#287E83]">
                     <span>
                       {content.stagePrefix} {activeStage.step}
                     </span>
@@ -687,7 +687,7 @@ export function WorkflowDemo() {
                   </div>
 
                   {isSimulating && (
-                    <span className="text-xs font-semibold text-[#C4B5FD]">
+                    <span className="text-xs font-semibold text-[#B8C6D6]">
                       {content.autoStepping(
                         activeStageIndex + 1,
                         stages.length
@@ -701,9 +701,9 @@ export function WorkflowDemo() {
                 </h3>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-[#8B5CF6]/30 bg-[#080B1A]/80 p-4">
-                    <div className="flex items-center gap-2 text-xs font-bold text-[#C4B5FD] uppercase">
-                      <Cpu className="h-4 w-4 text-[#8B5CF6]" aria-hidden="true" />
+                  <div className="rounded-2xl border border-[#536A8A]/30 bg-[#172B40]/80 p-4">
+                    <div className="flex items-center gap-2 text-xs font-bold text-[#B8C6D6] uppercase">
+                      <Cpu className="h-4 w-4 text-[#536A8A]" aria-hidden="true" />
                       <span>{content.automatedExecLabel}</span>
                     </div>
                     <p className="mt-2 text-xs leading-relaxed text-slate-300">
@@ -711,10 +711,10 @@ export function WorkflowDemo() {
                     </p>
                   </div>
 
-                  <div className="rounded-2xl border border-[#22D3EE]/30 bg-[#080B1A]/80 p-4">
-                    <div className="flex items-center gap-2 text-xs font-bold text-[#22D3EE] uppercase">
+                  <div className="rounded-2xl border border-[#287E83]/30 bg-[#172B40]/80 p-4">
+                    <div className="flex items-center gap-2 text-xs font-bold text-[#287E83] uppercase">
                       <UserCheck
-                        className="h-4 w-4 text-[#22D3EE]"
+                        className="h-4 w-4 text-[#287E83]"
                         aria-hidden="true"
                       />
                       <span>{content.humanSupervisionLabel}</span>
@@ -728,16 +728,16 @@ export function WorkflowDemo() {
 
               {/* Right Column: Live Telemetry Payload & Execution Stream */}
               <div className="lg:col-span-5">
-                <div className="rounded-2xl border border-white/15 bg-[#050711] p-5 font-mono text-xs shadow-inner">
+                <div className="rounded-2xl border border-white/15 bg-[#14283C] p-5 font-mono text-xs shadow-inner">
                   <div className="flex items-center justify-between border-b border-white/10 pb-3 text-slate-400">
                     <span className="flex items-center gap-2">
                       <Terminal
-                        className="h-4 w-4 text-[#22D3EE]"
+                        className="h-4 w-4 text-[#287E83]"
                         aria-hidden="true"
                       />
                       <span>{content.telemetryTitle}</span>
                     </span>
-                    <span className="rounded bg-[#22D3EE]/15 px-2 py-0.5 text-[10px] text-[#22D3EE]">
+                    <span className="rounded bg-[#287E83]/15 px-2 py-0.5 text-[10px] text-[#287E83]">
                       {isSimulating ? 'STREAMING' : 'JSON'}
                     </span>
                   </div>
@@ -763,7 +763,7 @@ export function WorkflowDemo() {
                             <span className="flex items-center gap-1.5">
                               <CheckCircle2
                                 className={`h-3.5 w-3.5 ${
-                                  done ? 'text-emerald-400' : 'text-[#22D3EE]'
+                                  done ? 'text-emerald-400' : 'text-[#287E83]'
                                 }`}
                                 aria-hidden="true"
                               />
@@ -773,7 +773,7 @@ export function WorkflowDemo() {
                             </span>
                             <span
                               className={
-                                done ? 'text-emerald-400' : 'text-[#22D3EE]'
+                                done ? 'text-emerald-400' : 'text-[#287E83]'
                               }
                             >
                               {done ? 'OK' : 'ACTIVE'}

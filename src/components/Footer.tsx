@@ -17,16 +17,16 @@ export function Footer() {
   ];
 
   return (
-    <footer className="border-t border-white/10 bg-[#050711] py-14 text-slate-400">
+    <footer className="border-t border-[#DDE2E4] bg-[#1F2A44] py-14 text-[#DDE3F0]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Brand, Office & Contact */}
           <div className="md:col-span-5">
             <Link
               href="/"
-              className="inline-block text-xl font-extrabold tracking-tight text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
+              className="inline-block text-xl font-extrabold tracking-tight text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#287E83]"
             >
-              TNV<span className="animated-gradient-text">Core</span>
+              TNV<span className="text-[#67E8F9]">Core</span>
             </Link>
             <p className="mt-3 max-w-sm text-xs leading-relaxed text-slate-400">
               {lang === 'bn'
@@ -40,7 +40,7 @@ export function Footer() {
                 </span>
                 <a
                   href={`mailto:${siteConfig.integrations.contactEmail}`}
-                  className="text-[#22D3EE] hover:underline"
+                  className="text-[#287E83] hover:underline"
                 >
                   {siteConfig.integrations.contactEmail}
                 </a>
@@ -68,7 +68,7 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={`/${item.href}`}
-                    className="transition-colors hover:text-[#22D3EE]"
+                    className="transition-colors hover:text-[#287E83]"
                   >
                     {item.label}
                   </Link>
@@ -86,7 +86,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/privacy-policy"
-                  className="transition-colors hover:text-[#22D3EE]"
+                  className="transition-colors hover:text-[#287E83]"
                 >
                   {lang === 'bn' ? 'প্রাইভেসি পলিসি' : 'Privacy Policy'}
                 </Link>
@@ -94,7 +94,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/terms-of-service"
-                  className="transition-colors hover:text-[#22D3EE]"
+                  className="transition-colors hover:text-[#287E83]"
                 >
                   {lang === 'bn' ? 'টার্মস অব সার্ভিস' : 'Terms of Service'}
                 </Link>

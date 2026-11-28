@@ -34,7 +34,7 @@ const processContent: Record<
         title: 'Discovery & Architecture',
         description:
           'We audit your current spreadsheets, POS, CRM, or clinic workflow, map bottlenecks, and deliver a clear technical scope and commercial quotation.',
-        accent: '#22D3EE',
+        accent: '#287E83',
       },
       {
         stepNumber: '02',
@@ -42,7 +42,7 @@ const processContent: Record<
         title: 'Full-Stack & AI Build',
         description:
           'We develop your custom Next.js/Python web portal, Healthcare Web Suite, 24/7 multilingual AI agent, and automated data pipelines around your tools.',
-        accent: '#8B5CF6',
+        accent: '#536A8A',
       },
       {
         stepNumber: '03',
@@ -50,7 +50,7 @@ const processContent: Record<
         title: 'Security & QA Verification',
         description:
           'We configure Role-Based Access Control (RBAC), AES-256 and TLS 1.3 encryption, audit logs, daily cloud backups, and human-in-the-loop QA rules.',
-        accent: '#3B82F6',
+        accent: '#526F8D',
       },
       {
         stepNumber: '04',
@@ -58,7 +58,7 @@ const processContent: Record<
         title: 'Launch, Training & Support',
         description:
           'We deploy your system live, train your team with hands-on demos, and provide ongoing monitoring, updates, and executive KPI reporting.',
-        accent: '#EC4899',
+        accent: '#2563EB',
       },
     ],
   },
@@ -74,7 +74,7 @@ const processContent: Record<
         title: 'চাহিদা যাচাই ও পরিকল্পনা',
         description:
           'আপনার বর্তমান স্প্রেডশিট, POS, CRM বা ক্লিনিকের কাজের ধরন বিশ্লেষণ করে সুনির্দিষ্ট সিস্টেম আর্কিটেকচার ও স্বচ্ছ বাণিজ্যিক প্রস্তাবনা দেওয়া হয়।',
-        accent: '#22D3EE',
+        accent: '#287E83',
       },
       {
         stepNumber: '02',
@@ -82,7 +82,7 @@ const processContent: Record<
         title: 'সফটওয়্যার ও AI ডেভেলপমেন্ট',
         description:
           'আপনার টুলের সাথে যুক্ত করে কাস্টম Next.js/Python ওয়েব পোর্টাল, হেলথকেয়ার ওয়েব স্যুট, ২৪/৭ বাংলা/Banglish AI এজেন্ট ও অটো ডাটা পাইপলাইন তৈরি করা হয়।',
-        accent: '#8B5CF6',
+        accent: '#536A8A',
       },
       {
         stepNumber: '03',
@@ -90,7 +90,7 @@ const processContent: Record<
         title: 'নিরাপত্তা ও মান যাচাই (QA)',
         description:
           'রোল-বেজড অ্যাক্সেস কন্ট্রোল (RBAC), AES-256 ও TLS 1.3 এনক্রিপশন, অডিট লগ, দৈনিক ক্লাউড ব্যাকআপ এবং হিউম্যান-সুপারভাইজড QA নিশ্চিত করা হয়।',
-        accent: '#3B82F6',
+        accent: '#526F8D',
       },
       {
         stepNumber: '04',
@@ -98,7 +98,7 @@ const processContent: Record<
         title: 'লাইভ ডিপ্লয়মেন্ট ও প্রশিক্ষণ',
         description:
           'সিস্টেমটি লাইভ করার পর আপনার টিমকে হাতে-কলমে ডেমো প্রশিক্ষণ দেওয়া হয় এবং নিয়মিত মনিটরিং ও রিয়েল-টাইম KPI রিপোর্টিং সাপোর্ট চালু থাকে।',
-        accent: '#EC4899',
+        accent: '#2563EB',
       },
     ],
   },
@@ -111,53 +111,41 @@ export function ProcessSection() {
   return (
     <section
       id="how-it-works"
-      className="scroll-mt-20 relative overflow-hidden bg-linear-to-b from-[#080B1A] via-[#101432] to-[#080B1A] py-24 sm:py-28"
+      className="scroll-mt-20 relative overflow-hidden bg-[#F4F1EA] py-20 sm:py-24"
     >
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <RevealOnScroll className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center rounded-full border border-[#8B5CF6]/40 bg-[#8B5CF6]/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#C4B5FD] uppercase">
-            {content.eyebrow}
-          </span>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-            {content.headline}
-          </h2>
-          <p className="mt-4 text-base text-slate-300">
+        <RevealOnScroll className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="text-xs font-semibold tracking-[0.12em] text-[#0E7490] uppercase">
+              {content.eyebrow}
+            </p>
+            <h2 className="mt-3 max-w-3xl text-3xl font-medium tracking-tight text-[#172033] sm:text-5xl">
+              {content.headline}
+            </h2>
+          </div>
+          <p className="max-w-2xl border-l-2 border-[#0E7490]/30 pl-5 text-base leading-relaxed text-[#526174] lg:col-span-5">
             {content.subheadline}
           </p>
         </RevealOnScroll>
 
-        <div className="relative mt-16">
-          {/* Luminous Connecting Line on Desktop */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-10 right-12 left-12 hidden h-0.5 bg-linear-to-r from-[#22D3EE] via-[#8B5CF6] to-[#EC4899] opacity-45 lg:block"
-          />
-
-          <ol className="grid grid-cols-1 gap-8 lg:grid-cols-4">
+        <div className="mt-12">
+          <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {content.steps.map((step, idx) => (
-              <RevealOnScroll key={step.stepNumber} delayMs={idx * 120}>
-                <li className="luminous-border-card relative h-full rounded-2xl p-6 sm:p-7">
-                  <div className="flex items-center justify-between">
-                    <span
-                      className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-white/20 bg-[#080B1A] text-sm font-extrabold text-white shadow-lg"
-                      style={{
-                        boxShadow: `0 0 24px ${step.accent}44`,
-                      }}
-                    >
+              <RevealOnScroll key={step.stepNumber} delayMs={idx * 80} className="h-full">
+                <li className="card-hover h-full border-t border-[#D8D4CB] bg-white p-6 sm:p-7">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-2xl font-medium tracking-tight text-[#0E7490]">
                       {step.stepNumber}
                     </span>
-                    <span
-                      className="text-xs font-bold tracking-widest uppercase"
-                      style={{ color: step.accent }}
-                    >
+                    <span className="text-[11px] font-semibold tracking-wide text-[#687486] uppercase">
                       {step.phaseLabel}
                     </span>
                   </div>
 
-                  <h3 className="mt-6 text-xl font-bold text-white">
+                  <h3 className="mt-8 text-xl font-semibold text-[#172033]">
                     {step.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                  <p className="mt-3 text-sm leading-relaxed text-[#526174]">
                     {step.description}
                   </p>
                 </li>
