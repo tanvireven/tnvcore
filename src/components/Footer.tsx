@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { siteConfig } from '@/config/site';
 import { useLanguage } from '@/components/LanguageProvider';
 
@@ -24,8 +25,15 @@ export function Footer() {
           <div className="md:col-span-5">
             <Link
               href="/"
-              className="inline-block text-xl font-extrabold tracking-tight text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#287E83]"
+              className="inline-flex items-center gap-2 text-xl font-extrabold tracking-tight text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#287E83]"
             >
+              <Image
+                src="/images/tnvcore-icon.png"
+                alt=""
+                width={36}
+                height={36}
+                className="h-9 w-9 shrink-0 object-contain"
+              />
               TNV<span className="text-[#67E8F9]">Core</span>
             </Link>
             <p className="mt-3 max-w-sm text-xs leading-relaxed text-slate-400">

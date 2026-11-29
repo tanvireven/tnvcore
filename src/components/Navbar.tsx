@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Menu, X, Sparkles, ArrowUpRight, Globe } from 'lucide-react';
 import { siteConfig } from '@/config/site';
 import { useLanguage } from '@/components/LanguageProvider';
@@ -60,35 +61,18 @@ export function Navbar({ onSelectService }: NavbarProps) {
             : 'shadow-[0_2px_12px_rgba(47,54,64,0.03)]'
         }`}
       >
-        {/* Brand Wordmark with Animated Gradient Core */}
         <Link
           href="/"
           className="group flex items-center gap-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E7490]"
           aria-label="TNVCore Home"
         >
-          <span
-            aria-hidden="true"
-            className="relative flex h-9 w-9 items-center justify-center rounded-full bg-[#0E7490]"
-          >
-            <span className="flex h-full w-full items-center justify-center rounded-full border-2 border-white/30">
-              <svg
-                className="h-4 w-4 text-white transition-transform duration-300 group-hover:rotate-12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <rect x="3" y="3" width="6" height="6" rx="1.5" />
-                <rect x="15" y="3" width="6" height="6" rx="1.5" />
-                <rect x="9" y="15" width="6" height="6" rx="1.5" />
-                <path d="M9 6h6" />
-                <path d="M6 9v3a3 3 0 0 0 3 3" />
-                <path d="M18 9v3a3 3 0 0 1-3 3" />
-              </svg>
-            </span>
-          </span>
+          <Image
+            src="/images/tnvcore-icon.png"
+            alt=""
+            width={36}
+            height={36}
+            className="h-9 w-9 shrink-0 object-contain"
+          />
           <span className="text-xl font-extrabold tracking-tight text-[#1F2A44]">
             TNV<span className="text-[#0E7490]">Core</span>
           </span>
