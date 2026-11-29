@@ -105,7 +105,7 @@ export function HeroSection({ onBookCall }: HeroSectionProps) {
                   className="h-2 w-2 rounded-full bg-[#0E7490]"
                 />
                 <span className="text-xs font-semibold text-[#344054]">
-                  {lang === 'bn' ? 'বাস্তব টিমের জন্য তৈরি' : 'Built around real teams'}
+                  {lang === 'bn' ? 'আপনার ব্যবসা, আমাদের প্রযুক্তি' : 'Your Business, Our Technology'}
                 </span>
               </div>
             </div>
