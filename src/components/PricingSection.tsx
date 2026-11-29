@@ -459,7 +459,7 @@ export function PricingSection({ onSelectTier }: PricingSectionProps) {
           ))}
         </div>
 
-        <p className="mx-auto mt-10 max-w-3xl text-center text-xs leading-relaxed text-slate-400">
+        <p className="mx-auto mt-10 max-w-3xl text-center text-xs leading-relaxed text-slate-600">
           {currentPricing.disclaimer}
         </p>
       </div>

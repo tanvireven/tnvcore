@@ -40,7 +40,7 @@ export function Footer() {
                 </span>
                 <a
                   href={`mailto:${siteConfig.integrations.contactEmail}`}
-                  className="text-[#287E83] hover:underline"
+                  className="text-[#5EEAD4] hover:underline"
                 >
                   {siteConfig.integrations.contactEmail}
                 </a>

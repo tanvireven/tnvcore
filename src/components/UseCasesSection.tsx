@@ -186,7 +186,7 @@ export function UseCasesSection() {
                   <p className="text-xs font-semibold tracking-wide text-[#0E7490] uppercase">
                     {useCase.tag}
                   </p>
-                  <span className="text-xs font-medium tracking-widest text-[#98A2B3]">
+                  <span className="text-xs font-medium tracking-widest text-[#526174]">
                     0{idx + 1}
                   </span>
                 </div>
