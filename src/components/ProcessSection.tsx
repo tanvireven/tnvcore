@@ -66,22 +66,22 @@ const processContent: Record<
     eyebrow: 'কাজের ধাপসমূহ (Execution Roadmap)',
     headline: 'চাহিদা যাচাই থেকে লাইভ অটোমেশন—৪টি সুনির্দিষ্ট ধাপে',
     subheadline:
-      'ক্লিনিক, SME এবং আন্তর্জাতিক B2B প্রতিষ্ঠানের জন্য স্বচ্ছ পরিকল্পনা, ডেটা নিরাপত্তা এবং ব্যবহারিক প্রশিক্ষণসহ পূর্ণাঙ্গ বাস্তবায়ন প্রক্রিয়া।',
+      'ক্লিনিক, SME এবং আন্তর্জাতিক B2B প্রতিষ্ঠানের জন্য স্বচ্ছ পরিকল্পনা, ডেটা নিরাপত্তা এবং ব্যবহারিক প্রশিক্ষণসহ পূর্ণাঙ্গ বাস্তবায়ন প্রক্রিয়া।',
     steps: [
       {
         stepNumber: '01',
         phaseLabel: 'ধাপ ০১',
         title: 'চাহিদা যাচাই ও পরিকল্পনা',
         description:
-          'আপনার বর্তমান স্প্রেডশিট, POS, CRM বা ক্লিনিকের কাজের ধরন বিশ্লেষণ করে সুনির্দিষ্ট সিস্টেম আর্কিটেকচার ও স্বচ্ছ বাণিজ্যিক প্রস্তাবনা দেওয়া হয়।',
+          'আপনার বর্তমান স্প্রেডশিট, POS, CRM বা ক্লিনিকের কাজের ধরন বিশ্লেষণ করে সুনির্দিষ্ট সিস্টেম আর্কিটেকচার ও স্বচ্ছ বাণিজ্যিক প্রস্তাবনা দেওয়া হয়।',
         accent: '#287E83',
       },
       {
         stepNumber: '02',
         phaseLabel: 'ধাপ ০২',
-        title: 'সফটওয়্যার ও AI ডেভেলপমেন্ট',
+        title: 'সফটওয়্যার ও AI ডেভেলপমেন্ট',
         description:
-          'আপনার টুলের সাথে যুক্ত করে কাস্টম Next.js/Python ওয়েব পোর্টাল, হেলথকেয়ার ওয়েব স্যুট, ২৪/৭ বাংলা/Banglish AI এজেন্ট ও অটো ডাটা পাইপলাইন তৈরি করা হয়।',
+          'আপনার টুলের সাথে যুক্ত করে কাস্টম Next.js/Python ওয়েব পোর্টাল, হেলথকেয়ার ওয়েব স্যুট, ২৪/৭ বাংলা/Banglish AI এজেন্ট ও অটো ডাটা পাইপলাইন তৈরি করা হয়।',
         accent: '#536A8A',
       },
       {
@@ -89,15 +89,15 @@ const processContent: Record<
         phaseLabel: 'ধাপ ০৩',
         title: 'নিরাপত্তা ও মান যাচাই (QA)',
         description:
-          'রোল-বেজড অ্যাক্সেস কন্ট্রোল (RBAC), AES-256 ও TLS 1.3 এনক্রিপশন, অডিট লগ, দৈনিক ক্লাউড ব্যাকআপ এবং হিউম্যান-সুপারভাইজড QA নিশ্চিত করা হয়।',
+          'রোল-বেজড অ্যাক্সেস কন্ট্রোল (RBAC), AES-256 ও TLS 1.3 এনক্রিপশন, অডিট লগ, দৈনিক ক্লাউড ব্যাকআপ এবং হিউম্যান-সুপারভাইজড QA নিশ্চিত করা হয়।',
         accent: '#526F8D',
       },
       {
         stepNumber: '04',
         phaseLabel: 'ধাপ ০৪',
-        title: 'লাইভ ডিপ্লয়মেন্ট ও প্রশিক্ষণ',
+        title: 'লাইভ ডিপ্লয়মেন্ট ও প্রশিক্ষণ',
         description:
-          'সিস্টেমটি লাইভ করার পর আপনার টিমকে হাতে-কলমে ডেমো প্রশিক্ষণ দেওয়া হয় এবং নিয়মিত মনিটরিং ও রিয়েল-টাইম KPI রিপোর্টিং সাপোর্ট চালু থাকে।',
+          'সিস্টেমটি লাইভ করার পর আপনার টিমকে হাতে-কলমে ডেমো প্রশিক্ষণ দেওয়া হয় এবং নিয়মিত মনিটরিং ও রিয়েল-টাইম KPI রিপোর্টিং সাপোর্ট চালু থাকে।',
         accent: '#2563EB',
       },
     ],
@@ -131,13 +131,16 @@ export function ProcessSection() {
         <div className="mt-12">
           <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {content.steps.map((step, idx) => (
-              <RevealOnScroll key={step.stepNumber} delayMs={idx * 80} className="h-full">
-                <li className="card-hover h-full border-t border-[#D8D4CB] bg-white p-6 sm:p-7">
+              <li key={step.stepNumber} className="h-full">
+                <RevealOnScroll
+                  delayMs={idx * 80}
+                  className="card-hover h-full border-t border-[#D8D4CB] bg-white p-6 sm:p-7"
+                >
                   <div className="flex items-center justify-between gap-4">
                     <span className="text-2xl font-medium tracking-tight text-[#0E7490]">
                       {step.stepNumber}
                     </span>
-                    <span className="text-[11px] font-semibold tracking-wide text-[#687486] uppercase">
+                    <span className="text-[11px] font-semibold tracking-wide text-[#526174] uppercase">
                       {step.phaseLabel}
                     </span>
                   </div>
@@ -148,8 +151,8 @@ export function ProcessSection() {
                   <p className="mt-3 text-sm leading-relaxed text-[#526174]">
                     {step.description}
                   </p>
-                </li>
-              </RevealOnScroll>
+                </RevealOnScroll>
+              </li>
             ))}
           </ol>
         </div>

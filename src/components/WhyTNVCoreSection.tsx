@@ -64,9 +64,9 @@ const whyTnvCoreContent: Record<
   },
   bn: {
     eyebrow: 'কেন TNVCore সেরা',
-    headline: 'ফুল-স্ট্যাক সফটওয়্যার ও হিউম্যান-সুপারভাইজড AI-এর সমন্বয়',
+    headline: 'ফুল-স্ট্যাক সফটওয়্যার ও হিউম্যান-সুপারভাইজড AI-এর সমন্বয়',
     subheadline:
-      'সাধারণ থার্ড-পার্টি চ্যাটবট বা বিচ্ছিন্ন গিগের বদলে TNVCore আপনার প্রতিষ্ঠানের জন্য নিজস্ব ব্যাকএন্ড, নিরাপদ ওয়েব পোর্টাল এবং রিয়েল-টাইম KPI ড্যাশবোর্ডের পূর্ণাঙ্গ সমাধান তৈরি করে।',
+      'সাধারণ থার্ড-পার্টি চ্যাটবট বা বিচ্ছিন্ন গিগের বদলে TNVCore আপনার প্রতিষ্ঠানের জন্য নিজস্ব ব্যাকএন্ড, নিরাপদ ওয়েব পোর্টাল এবং রিয়েল-টাইম KPI ড্যাশবোর্ডের পূর্ণাঙ্গ সমাধান তৈরি করে।',
     orbitalLabel: 'হাইব্রিড AI · হিউম্যান তত্ত্বাবধান',
     items: [
       {
@@ -74,28 +74,28 @@ const whyTnvCoreContent: Record<
         subtitle: 'নিরাপত্তা ও গভর্ন্যান্স',
         title: 'RBAC, AES-256 ও অডিট লগ',
         description:
-          'রোগী ও ব্যবসার তথ্যের সুরক্ষায় রোল-বেজড অ্যাক্সেস কন্ট্রোল (RBAC), AES-256 ও TLS 1.3 এনক্রিপশন, দৈনিক এনক্রিপ্টেড ব্যাকআপ এবং ক্লিনিক্যাল রিপোর্টে নিবন্ধিত চিকিৎসকের তত্ত্বাবধান।',
+          'রোগী ও ব্যবসার তথ্যের সুরক্ষায় রোল-বেজড অ্যাক্সেস কন্ট্রোল (RBAC), AES-256 ও TLS 1.3 এনক্রিপশন, দৈনিক এনক্রিপ্টেড ব্যাকআপ এবং ক্লিনিক্যাল রিপোর্টে নিবন্ধিত চিকিৎসকের তত্ত্বাবধান।',
       },
       {
         iconName: 'FileCheck2',
         subtitle: 'হাইব্রিড AI আর্কিটেকচার',
         title: 'লোকাল GPU ও ক্লাউড ফেইলওভার',
         description:
-          'বাংলা, Banglish ও ল্যাব রিপোর্ট OCR প্রসেসিংয়ের জন্য হাইব্রিড লোকাল ও ক্লাউড আর্কিটেকচার ব্যবহার করায় খরচ থাকে সাশ্রয়ী এবং সেবা থাকে নিরবচ্ছিন্ন।',
+          'বাংলা, Banglish ও ল্যাব রিপোর্ট OCR প্রসেসিংয়ের জন্য হাইব্রিড লোকাল ও ক্লাউড আর্কিটেকচার ব্যবহার করায় খরচ থাকে সাশ্রয়ী এবং সেবা থাকে নিরবচ্ছিন্ন।',
       },
       {
         iconName: 'Wrench',
         subtitle: 'সহজ ইন্টিগ্রেশন',
         title: 'আপনার বর্তমান টুলের সাথে যুক্ত',
         description:
-          'পুরোনো সফটওয়্যার বাদ না দিয়েই আপনার বিদ্যমান Excel, Google Sheets, POS ও CRM-এর সাথে সরাসরি অটোমেশন ও রিয়েল-টাইম ড্যাশবোর্ড সংযুক্ত করা হয়।',
+          'পুরোনো সফটওয়্যার বাদ না দিয়েই আপনার বিদ্যমান Excel, Google Sheets, POS ও CRM-এর সাথে সরাসরি অটোমেশন ও রিয়েল-টাইম ড্যাশবোর্ড সংযুক্ত করা হয়।',
       },
       {
         iconName: 'Activity',
         subtitle: 'সমন্বিত সলিউশন',
-        title: 'ওয়েব + AI + KPI ড্যাশবোর্ড',
+        title: 'ওয়েব + AI + KPI ড্যাশবোর্ড',
         description:
-          'কাস্টম Next.js/Python ওয়েব অ্যাপ্লিকেশন, ২৪/৭ হোয়াটসঅ্যাপ ও ফেসবুক অটোমেশন এবং বিক্রয় ও লাভ-ক্ষতির ড্যাশবোর্ড—সবকিছু এক জায়গায়।',
+          'কাস্টম Next.js/Python ওয়েব অ্যাপ্লিকেশন, ২৪/৭ হোয়াটসঅ্যাপ ও ফেসবুক অটোমেশন এবং বিক্রয় ও লাভ-ক্ষতির ড্যাশবোর্ড—সবকিছু এক জায়গায়।',
       },
     ],
   },
@@ -144,29 +144,31 @@ export function WhyTNVCoreSection() {
           </div>
         </RevealOnScroll>
 
-        <div className="mt-12 grid grid-cols-1 gap-x-7 gap-y-9 sm:grid-cols-2 xl:grid-cols-4">
+        <ul className="mt-12 grid grid-cols-1 gap-x-7 gap-y-9 sm:grid-cols-2 xl:grid-cols-4">
           {content.items.map((item, idx) => (
-            <RevealOnScroll key={item.title} delayMs={idx * 80} className="h-full">
-              <article className="h-full border-t border-[#D8D4CB] pt-5">
-                <div className="flex items-center justify-between">
-                  <DifferentiatorIcon name={item.iconName} />
-                  <span className="text-xs font-semibold tracking-[0.16em] text-[#98A2B3]">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                </div>
-                <p className="mt-5 text-[11px] font-semibold tracking-wide text-[#0E7490] uppercase">
-                  {item.subtitle}
-                </p>
-                <h3 className="mt-2 text-lg font-semibold leading-snug text-[#172033] sm:text-xl">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#526174]">
-                  {item.description}
-                </p>
-              </article>
-            </RevealOnScroll>
+            <li key={item.title} className="h-full">
+              <RevealOnScroll delayMs={idx * 80} className="h-full">
+                <article className="h-full border-t border-[#D8D4CB] pt-5">
+                  <div className="flex items-center justify-between">
+                    <DifferentiatorIcon name={item.iconName} />
+                    <span className="text-xs font-semibold tracking-[0.16em] text-[#526174]">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+                  <p className="mt-5 text-[11px] font-semibold tracking-wide text-[#0E7490] uppercase">
+                    {item.subtitle}
+                  </p>
+                  <h3 className="mt-2 text-lg font-semibold leading-snug text-[#172033] sm:text-xl">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[#526174]">
+                    {item.description}
+                  </p>
+                </article>
+              </RevealOnScroll>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
