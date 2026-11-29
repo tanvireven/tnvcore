@@ -140,6 +140,7 @@ export function ProblemSection() {
               <div className="relative aspect-[1.3] overflow-hidden rounded-[1.1rem] bg-[#F4F1EA]">
                 <Image
                   src="/images/manual-workflows.jpg"
+                  preload
                   alt={
                     lang === 'bn'
                       ? 'কাগজের ফাইল ও রেজিস্টারে ভরা একটি অফিস'

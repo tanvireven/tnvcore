@@ -1,9 +1,13 @@
 import type { Metadata, Viewport } from 'next';
+import { cookies, headers } from 'next/headers';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 import localFont from 'next/font/local';
 import './globals.css';
 import { LanguageProvider } from '@/components/LanguageProvider';
 import { contactEmail } from '@/config/contact';
+import { LANGUAGE_COOKIE, type Lang } from '@/config/translations';
+
+export const instant = false;
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -142,14 +146,29 @@ const structuredData = {
   ],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const [cookieStore, requestHeaders] = await Promise.all([cookies(), headers()]);
+  const savedLanguage = cookieStore.get(LANGUAGE_COOKIE)?.value;
+  const acceptedLanguages = requestHeaders.get('accept-language')?.toLowerCase() ?? '';
+  const isBengaliRequest =
+    requestHeaders.get('x-vercel-ip-country') === 'BD' ||
+    acceptedLanguages
+      .split(',')
+      .some((language) => /^bn(?:-|;|$)/.test(language.trim()));
+  const initialLang: Lang =
+    savedLanguage === 'bn' || savedLanguage === 'en'
+      ? savedLanguage
+      : isBengaliRequest
+        ? 'bn'
+        : 'en';
+
   return (
     <html
-      lang="en"
+      lang={initialLang}
       className={`${plusJakarta.variable} ${solaimanLipi.variable} scroll-smooth`}
     >
       <body className="min-h-screen bg-[#F6F9FC] font-sans text-[#1F2A44] antialiased">
@@ -159,7 +178,7 @@ export default function RootLayout({
             __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
           }}
         />
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider initialLang={initialLang}>{children}</LanguageProvider>
       </body>
     </html>
   );

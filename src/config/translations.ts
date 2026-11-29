@@ -1,5 +1,7 @@
 export type Lang = 'en' | 'bn';
 
+export const LANGUAGE_COOKIE = 'tnvcore_lang';
+
 export interface BannerSlide {
   id: string;
   badge: string;

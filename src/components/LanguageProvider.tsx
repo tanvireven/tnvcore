@@ -6,7 +6,7 @@ import React, {
   useEffect,
   useSyncExternalStore,
 } from 'react';
-import { translations, type Lang } from '@/config/translations';
+import { LANGUAGE_COOKIE, translations, type Lang } from '@/config/translations';
 
 interface LanguageContextValue {
   lang: Lang;
@@ -17,11 +17,10 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-const STORAGE_KEY = 'tnvcore_lang';
+const STORAGE_KEY = LANGUAGE_COOKIE;
 const LANGUAGE_CHANGE_EVENT = 'tnvcore-language-change';
 
-let currentLang: Lang = 'en';
-let manualPreferenceRevision = 0;
+let currentLang: Lang | null = null;
 
 function getStoredLang(): Lang | null {
   if (typeof window === 'undefined') return null;
@@ -34,17 +33,13 @@ function getStoredLang(): Lang | null {
   }
 }
 
-function getLanguageSnapshot(): Lang {
-  return getStoredLang() ?? currentLang;
+function getLanguageSnapshot(initialLang: Lang): Lang {
+  return getStoredLang() ?? currentLang ?? initialLang;
 }
 
-function getServerLanguageSnapshot(): Lang {
-  return 'en';
-}
-
-function subscribeToLanguageChanges(listener: () => void) {
+function subscribeToLanguageChanges(listener: () => void, initialLang: Lang) {
   const notify = () => {
-    document.documentElement.lang = getLanguageSnapshot();
+    document.documentElement.lang = getLanguageSnapshot(initialLang);
     listener();
   };
   const handleStorage = (event: StorageEvent) => {
@@ -64,65 +59,34 @@ function publishLanguage(next: Lang, persist: boolean) {
   currentLang = next;
 
   if (persist) {
-    manualPreferenceRevision += 1;
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
       // Keep the in-memory preference when storage is unavailable.
     }
+    document.cookie = `${LANGUAGE_COOKIE}=${next}; Path=/; Max-Age=31536000; SameSite=Lax`;
   }
 
   document.documentElement.lang = next;
   window.dispatchEvent(new Event(LANGUAGE_CHANGE_EVENT));
 }
 
-function detectLocalLang(): Lang {
-  try {
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-    const browserLang = navigator.language?.toLowerCase() || '';
-    return tz === 'Asia/Dhaka' || browserLang.startsWith('bn') ? 'bn' : 'en';
-  } catch {
-    return 'en';
-  }
-}
-
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
+export function LanguageProvider({
+  children,
+  initialLang,
+}: {
+  children: React.ReactNode;
+  initialLang: Lang;
+}) {
   const lang = useSyncExternalStore(
-    subscribeToLanguageChanges,
-    getLanguageSnapshot,
-    getServerLanguageSnapshot
+    (listener) => subscribeToLanguageChanges(listener, initialLang),
+    () => getLanguageSnapshot(initialLang),
+    () => initialLang
   );
 
   useEffect(() => {
-    const revisionAtStart = manualPreferenceRevision;
-    if (getStoredLang()) {
-      document.documentElement.lang = getLanguageSnapshot();
-      return;
-    }
-
-    let cancelled = false;
-
-    fetch('/api/geo')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { defaultLang?: Lang | null } | null) => {
-        if (cancelled || revisionAtStart !== manualPreferenceRevision) return;
-
-        if (data?.defaultLang === 'bn' || data?.defaultLang === 'en') {
-          publishLanguage(data.defaultLang, false);
-          return;
-        }
-
-        publishLanguage(detectLocalLang(), false);
-      })
-      .catch(() => {
-        if (cancelled || revisionAtStart !== manualPreferenceRevision) return;
-        publishLanguage(detectLocalLang(), false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   const setLang = (next: Lang) => {
     publishLanguage(next, true);
