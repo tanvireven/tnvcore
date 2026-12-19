@@ -54,7 +54,7 @@ The interface follows a clean **Light Enterprise** visual system with alternatin
 
 | Services & Solutions | Workflow Demo & Product Showcase |
 | :---: | :---: |
-| <img width="1216" height="983" alt="Screenshot 2026-12-19 223804" src="https://github.com/user-attachments/assets/08887fa1-81d8-4faa-89be-797f66ed9ec3" /> | ![TNVCore Workflow Demo and Showcase] <img width="1238" height="978" alt="Screenshot 2026-12-19 223838" src="https://github.com/user-attachments/assets/9a0da7d8-cb1c-4265-ae0c-21141f64e9cd" /> |
+| <img width="1216" height="983" alt="Screenshot 2026-12-19 223804" src="https://github.com/user-attachments/assets/08887fa1-81d8-4faa-89be-797f66ed9ec3" /> |  <img width="1238" height="978" alt="Screenshot 2026-12-19 223838" src="https://github.com/user-attachments/assets/9a0da7d8-cb1c-4265-ae0c-21141f64e9cd" /> |
 
 ### Lighthouse Audits
 
