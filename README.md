@@ -45,23 +45,26 @@ The interface follows a clean **Light Enterprise** visual system with alternatin
 
 ## Screenshots
 
-> Add your exported PNG/JPG images under `docs/screenshots/` using the filenames below so they render automatically on GitHub.
 
 ### Desktop & Bilingual Views
 
 | Hero Section (Bangla) | Hero Section (English) |
 | :---: | :---: |
-| ![TNVCore Hero Section in Bangla](docs/screenshots/hero-bn.png) | ![TNVCore Hero Section in English](docs/screenshots/hero-en.png) |
+| <img width="1357" height="836" alt="Screenshot 2026-12-19 223637" src="https://github.com/user-attachments/assets/a45a3725-7750-4faa-bbfb-4c3225eeb38c" /> | <img width="1394" height="879" alt="Screenshot 2026-12-19 223713" src="https://github.com/user-attachments/assets/4e97a773-ce21-46c9-a0f1-2fdc71c0ee5c" /> |
 
 | Services & Solutions | Workflow Demo & Product Showcase |
 | :---: | :---: |
-| ![TNVCore Services Section](docs/screenshots/services.png) | ![TNVCore Workflow Demo and Showcase](docs/screenshots/workflow-showcase.png) |
+| <img width="1216" height="983" alt="Screenshot 2026-12-19 223804" src="https://github.com/user-attachments/assets/08887fa1-81d8-4faa-89be-797f66ed9ec3" /> | ![TNVCore Workflow Demo and Showcase] <img width="1238" height="978" alt="Screenshot 2026-12-19 223838" src="https://github.com/user-attachments/assets/9a0da7d8-cb1c-4265-ae0c-21141f64e9cd" /> |
 
 ### Lighthouse Audits
 
-| Desktop (100 / 100 / 100 / 100) | Mobile (92 / 100 / 100 / 100) |
+| Desktop (100 / 100 / 100 / 100) | |
 | :---: | :---: |
-| ![Lighthouse Desktop Report](docs/screenshots/lighthouse-desktop.png) | ![Lighthouse Mobile Report](docs/screenshots/lighthouse-mobile.png) |
+| <img width="1920" height="1080" alt="Screenshot (275)" src="https://github.com/user-attachments/assets/f2a79a57-69f7-4119-8349-946ed99688c3" /> |
+
+| Mobile (93 / 100 / 100 / 100) | |
+| :---: | :---: |
+| <img width="1920" height="1080" alt="Screenshot (276)" src="https://github.com/user-attachments/assets/64c110cb-d76d-478b-adc0-47495c380a52" /> |
 
 ---
 
@@ -71,7 +74,7 @@ Measured in **Chrome Guest Mode** (no extensions active) against the live Vercel
 
 | Metric / Category | Desktop | Mobile |
 | :--- | :---: | :---: |
-| **Performance** | **100** | **92** |
+| **Performance** | **100** | **93** |
 | **Accessibility** | **100** | **100** |
 | **Best Practices** | **100** | **100** |
 | **SEO** | **100** | **100** |
